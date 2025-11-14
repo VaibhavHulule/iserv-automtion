@@ -1,0 +1,22 @@
+<testsuites id="" name="" tests="5" failures="0" skipped="0" errors="0" time="153.02061799999998">
+<testsuite name="01_Login\tc_01_valid_login.spec.js" timestamp="2025-11-14T11:06:55.567Z" hostname="chromium" tests="1" failures="0" skipped="0" time="34.659" errors="0">
+<testcase name="Verify login with valid admin username and password" classname="01_Login\tc_01_valid_login.spec.js" time="34.659">
+</testcase>
+</testsuite>
+<testsuite name="01_Login\tc_02_blank_email_blank_password.spec.js" timestamp="2025-11-14T11:06:55.567Z" hostname="chromium" tests="1" failures="0" skipped="0" time="29.738" errors="0">
+<testcase name="Verify login with valid admin username and password" classname="01_Login\tc_02_blank_email_blank_password.spec.js" time="29.738">
+</testcase>
+</testsuite>
+<testsuite name="01_Login\tc_03_valid_email_invalid_password.spec.js" timestamp="2025-11-14T11:06:55.567Z" hostname="chromium" tests="1" failures="0" skipped="0" time="31.302" errors="0">
+<testcase name="Verify login with valid admin username and password" classname="01_Login\tc_03_valid_email_invalid_password.spec.js" time="31.302">
+</testcase>
+</testsuite>
+<testsuite name="01_Login\tc_04_invalid_email_valid_password.spec.js" timestamp="2025-11-14T11:06:55.567Z" hostname="chromium" tests="1" failures="0" skipped="0" time="25.072" errors="0">
+<testcase name="Verify login with valid admin username and password" classname="01_Login\tc_04_invalid_email_valid_password.spec.js" time="25.072">
+</testcase>
+</testsuite>
+<testsuite name="01_Login\tc_05_invalid_login.spec.js" timestamp="2025-11-14T11:06:55.567Z" hostname="chromium" tests="1" failures="0" skipped="0" time="29.203" errors="0">
+<testcase name="Verify for the incorrect credentials (wrong username/password)" classname="01_Login\tc_05_invalid_login.spec.js" time="29.203">
+</testcase>
+</testsuite>
+</testsuites>
