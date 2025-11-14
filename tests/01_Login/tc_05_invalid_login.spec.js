@@ -9,11 +9,6 @@ test('Verify for the incorrect credentials (wrong username/password)', async({pa
     await login.loginSE(process.env.invalidSEUSERNAME,process.env.invalidPASSWORD);
 
     await page.waitForTimeout(5000);
-
-   // const proposal = new ProposalPage(page)
-
-    // await proposal.addNewProposal();
-
-
+    await expect(page.getByRole('alert')).toContainText('Service Engineer/Manager not found');
 
 });
