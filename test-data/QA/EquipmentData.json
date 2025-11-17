@@ -1,0 +1,65 @@
+{
+  "welcomeMessage": "Welcome back, John Doe",
+  "newEquipmentName": "ITH / New Conveyor",
+  "equipmentHeading": "New Conveyor",
+  "searchKeyword": "ITH",
+  "paginationOptions": {
+    "rows5": "5",
+    "rows10": "10",
+    "rows25": "25",
+    "rows50": "50",
+    "rows100": "100"
+  },
+ "sortingColumns": {
+    "level": "Level column menu"
+},
+"sortOptions": {
+    "asc": "Sort by ASC",
+    "desc": "Sort by DESC",
+    "unsort": "Unsort"
+},
+  "filterOptions": {
+    "filterButton": "Filter",
+    "columns": {
+      "equipmentName": "Equipment Name (Family / Make / Model)",
+      "level": "Level"
+    },
+    "operators": {
+      "contains": "contains",
+      "doesNotContain": "does not contain",
+      "equals": "equals"
+    },
+    "testValues": {
+      "value1": "ITH",
+      "value2": "DISACTIVE"
+    }
+  }
+  ,
+  "newEquipment": {
+    "name": "Conveyor New",
+    "type": "Make",
+    "family": "ITH",
+    "notes": "Equipment for Conveyor new",
+    "status": "Active"
+  },
+  "successMessages": {
+    "title": "Success",
+    "created": "Equipment created",
+    "details": "Equipment created successfully."
+  },
+  
+  "newDocument": {
+    "category": "User Manuals",
+    "title": "User document ",
+    "description": "This is user document for reference",
+    "listingType": "Public",
+    "internalNotes": "Document",
+    "attachmentType": "URL",
+    "attachmentUrl": "https://docs.google.com/spreadsheets/d/1O46P9XeEv_CVV3j6EBkY9TXiQjhAHw4h8ZapGvvXbao/edit?hl=en&forcehl=1&gid=0#gid=0"
+  },
+
+  "docSuccessMsg": "Document \"User document \" has been created successfully.",
+  "requiredFieldAlert": "Please fill all required fields.",
+  "addDocumentInfoAlert": "You are now on the Add new Document form. Please provide required values to proceed."
+}
+
