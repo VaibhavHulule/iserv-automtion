@@ -1,0 +1,20 @@
+{
+  "RoleForm": {
+    "roleName": "Limited Access",
+    "roleButton": "Agent Role",
+    "entityOption": "Agent",
+    "agentType": "Service Manager",
+    "createButton": "Create Role",
+    "successMessage": "The role has been created successfully.",
+    "okButton": "OK"
+  },
+  
+ 
+  
+  "RolePermission": {
+    "roleName": "Limited Access",
+    "agentType": "Service Manager",
+    "created": "11/18/2025 12:11 PM"
+  }
+
+}

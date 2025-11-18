@@ -1,0 +1,22 @@
+{
+  "SLAForm": {
+    "name": "Premium Response SLA",
+    "status": "Active",
+    "duration": "20",
+    "schedule": "System Default",
+    "notes": "Applicable only for customer support tickets.",
+    "createButton": "Create SLA",
+    "successMessage": "The Sla has been successfully created.",
+    "okButton": "OK"
+  },
+  
+  "SLAEdit": {
+    "editStatus": "Disabled",
+    "editDuration": "4",
+    "updateButton": "Update SLA",
+    "updateSuccessMessage": "The Sla has been successfully updated.",
+    "okButton": "OK"
+  }
+
+
+}
