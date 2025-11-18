@@ -58,8 +58,38 @@
     "attachmentUrl": "https://docs.google.com/spreadsheets/d/1O46P9XeEv_CVV3j6EBkY9TXiQjhAHw4h8ZapGvvXbao/edit?hl=en&forcehl=1&gid=0#gid=0"
   },
 
+  "documentSearch": {
+    "searchPlaceholder": "Search...",
+    "searchKeyword": "User document",
+    "expectedResult": "User document"
+  },
+
   "docSuccessMsg": "Document \"User document \" has been created successfully.",
   "requiredFieldAlert": "Please fill all required fields.",
-  "addDocumentInfoAlert": "You are now on the Add new Document form. Please provide required values to proceed."
+  "addDocumentInfoAlert": "You are now on the Add new Document form. Please provide required values to proceed.",
+  "duplicateDocumentAlert": "A record with the same User document -active () already exists.",
+  "duplicateProvisionAlert": "A record with the same 1-SR5621378-active () already exists.",
+  "provisionForm": {
+    "dialogTitle": "Add New Equipment Provision",
+    "buttonLabel": "New Provision",
+    "customerDropdown": "Select customer",
+    "expectedCustomers": ["Acme Corp", "Beta LLC", "Gamma iNC","Test Customer", "RTest"],
+     "validSerialNumber": "SR5621378",
+    "provisionStatus": "Commission",              
+    "saveButton": "Save",                         
+    "saveAndNewButton": "Save & New"              
+  },
+  "serialNumberConfirmationFormat": "Serial No: {serial} | Site: {site}",
+  
+  
+  "customerSites": {
+    "Acme Corp": ["Acme HQ"]
+  },
+  "equipmentProvision": {
+  "addNewButton": "Add New Equipment", 
+  "cancelButton": "Cancel",            
+  "confirmButton": "Yes"              
+}
+ 
 }
 
