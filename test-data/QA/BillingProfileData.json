@@ -1,0 +1,26 @@
+{
+  "NewBillingProfile": {
+    "profileCode": "B02003",
+    "name": "Standard billing profile",
+    "description": "default billing setup for regular customers",
+    "rate": "200",
+    "cost": "10000",
+    "unit": "Hour",
+    "currency": "EUR",
+    "notes": "billing profile",
+    "status": "Active",
+    "saveButton": "Save",
+    "successMessage": "Billing Profile created",
+    "okButton": "OK"
+  },
+  
+  "assignment": {
+    "billingProfileCode": "B02003",
+    "agentName": "Omar Bennett",
+    "assignmentDay": "21",
+    "status": "Active",
+    "successButton": "OK"
+  }
+
+
+}

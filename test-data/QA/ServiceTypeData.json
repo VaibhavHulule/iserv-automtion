@@ -1,0 +1,10 @@
+{
+  "ServiceTypeForm": {
+    "serviceType": "Safety",
+    "visibility": "Public",
+    "notes": "This is an auto-created service type.",
+    "createButton": "Create Service Type",
+    
+    "okButton": "OK"
+  }
+}

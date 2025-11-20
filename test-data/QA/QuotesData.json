@@ -1,0 +1,79 @@
+{
+  "createQuote": {
+    "menuLabel": "Quotes",
+    "addQuoteButton": "Quote",
+    "quoteTypeCombobox": "Time & Material Quote",
+    "quoteTypeOption": "Fixed Fee & Materials Quote",
+    "nameTextbox": "Please enter name for the",
+    "quoteName": "Quote for data supply",
+    "chooseDateButton": "Choose date, selected date is",
+    "dateGridcell": "21",
+    "ticketCombobox": "Select Ticket",
+    "ticketOption": "1125400044 - Ticket for data",
+    "descriptionTextbox": "Please enter description...",
+    "description": "data supply quote",
+    "nextButton": "Next",
+    "addScopeItemButton": "Add Scope Item",
+    "scopeAutocompleteLocator": ".MuiAutocomplete-inputRoot",
+    "scopeOption": "Site Survey & Feasibility",
+    "saveScopeButton": "save",
+    "addItemButton": "Add Item",
+    "itemCombobox": "Select Item",
+    "itemOptionText": "Travel Reimbursement (per km)",
+    "ratePlaceholder": "Rate",
+    "rateValue": "10",
+    "qtyPlaceholder": "Qty",
+    "qtyValue": "0100",
+    "saveItemButton": "save",
+    "canvasClicks": [
+      { "x": 115, "y": 14 },
+      { "x": 146, "y": 48 }
+    ],
+    "saveAndSendButton": "Save & Send",
+    "alertRole": "alert",
+    "successMessage": "Quote has been sent successfully."
+  },
+
+   "createQuoteWithResource": {
+    "menuLabel": "Quotes",
+    "primaryQuotesMenu": "Quotes",
+    "addQuoteButton": "Quote",
+    "quoteTypeCombobox": "Time & Material Quote",
+    "quoteTypeOption": "Time & Material Quote",
+    "nameTextbox": "Please enter name for the",
+    "quoteName": "Quote for data issue ticket",
+    "chooseDateButton": "Choose date, selected date is",
+    "dateGridcell": "22",
+    "ticketCombobox": "Select Ticket",
+    "ticketOption": "1125400044 - Ticket for data",
+    "descriptionTextbox": "Please enter description...",
+    "description": "data issue quote",
+    "nextButton": "Next",
+    "addResourceButton": "Add Resource",
+    "resourceOpenButton": "Open",
+    "resourceListText": "JDJohn Doe",
+    "resourceSaveButton": "save",
+    "addItemButton": "Add Item",
+    "itemOpenButton": "Open",
+    "itemOptionText": "Accommodation (per night)",
+    "itemSaveButton": "save",
+    "canvasClicks": [
+      { "x": 137, "y": 34 }
+    ],
+    "saveAndSendButton": "Save & Send",
+    "alertRole": "alert",
+    "successMessage": "Quote has been sent successfully."
+  },
+   "overrideQuoteApproval": {
+    "menuLabel": "Quotes",
+    "quoteIdText": "Q1125100001",
+    "overrideApprovalButton": "Override Approval",
+    "canvasClicks": [
+      { "x": 154, "y": 67 },
+      { "x": 154, "y": 67 }
+    ],
+    "approveButton": "Approve",
+    "alertRole": "alert",
+    "successMessage": "Quote Approved!"
+  }
+}

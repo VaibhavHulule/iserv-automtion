@@ -1,0 +1,20 @@
+{
+  "CreateChecklist": {
+    "checklistName": "Requirement reviewed",
+    "checklistDesc": "checklist for requirement review",
+    "serviceType": "Preventive Maintenance",
+    "equipment": "ITH / Conveyor",
+    "sectionTitle": "checklist for review",
+    "fieldLabel": "name",
+    "fieldHint": "name",
+    "successMessage": "Checklist \"Requirement reviewed\" has been created successfully."
+  },
+  "UpdateChecklist": {
+    "actionIndex": 1,
+    "fieldIndex": 1,
+    "fieldType": "Integer",
+    "fieldLabel": "Number",
+    "fieldHint": "no",
+    "successMessage": "has been updated successfully"
+  }
+}

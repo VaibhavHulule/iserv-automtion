@@ -1,0 +1,31 @@
+{
+  "DepartmentForm": {
+    "name": "IT",
+    "type": "Public",
+    "status": "Active",
+    "sla": "Standard OEM SLA",
+    "lead": "John Doe",
+    "signature": "John Doe",
+    "access": "All Access",
+    "createButton": "Create Department",
+    "successMessage": "The department has been successfully created.",
+    "okButton": "OK"
+  },
+  "AddAgent": {
+    "firstname": "Jonny",
+    "lastname": "Doe",
+    "email": "jonny@gmail.com",
+    "phone": "8319415048",
+    "username": "jonny",
+    "internalNotes": "new member added to department",
+    "primaryRole": "Service Engineer",
+    "permission": "Limited Access",
+    "primaryDepartment": "Technical Support",
+    "ticketAccess": "Limited Access",
+    "createButton": "Create agent",
+    "successMessage": "Staff created successfully",
+    "okButton": "OK"
+  }
+
+
+}

@@ -1,0 +1,17 @@
+{
+  "NewAgent": {
+    "firstname": "Elara",
+    "lastname": "Tia",
+    "email": "elara@gmail.com",
+    "phone": "8721389210",
+    "username": "elara",
+    "internalNotes": "new agent",
+    "primaryRole": "Service Manager",
+    "permission": "All Access",
+    "primaryDepartment": "Electrical",
+    "ticketAccess": "All Access",
+    "createButton": "Create agent",
+    "successMessage": "Staff created successfully",
+    "okButton": "OK"
+  }
+}

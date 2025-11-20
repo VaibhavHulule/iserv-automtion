@@ -1,0 +1,33 @@
+import { test, expect } from '@playwright/test';
+import { LoginPage } from '../../pages/LoginPage.js';
+import { TicketPage } from '../../pages/TicketPage.js';
+import ticketData from '../../test-data/QA/ticketData.json' assert { type: "json" };
+
+test('TC_Update Ticket Status', async ({ page }) => {
+  const login = new LoginPage(page);
+  const ticket = new TicketPage(page);
+
+  // 1. Login workflow (Service Engineer)
+  await login.gotoLoginPage();
+  await login.loginSE(process.env.SEUSERNAME, process.env.PASSWORD);
+
+  // 2. Open ticket menu (sidebar and landing page)
+  await ticket.openTicketsMenu(
+    ticketData.updateTicketStatus.menuLabel,
+    ticketData.updateTicketStatus.menuText
+  );
+
+  // 3. Open the ticket by its title
+  await ticket.openTicketByTitle(ticketData.updateTicketStatus.ticketTitle);
+
+  // 4. Change ticket status to Closed
+  await ticket.changeStatus(
+    ticketData.updateTicketStatus.statusLabel,
+    ticketData.updateTicketStatus.statusOption
+  );
+
+  // 5. Assert status update alert
+  await expect(
+    ticket.getSuccessMessage(ticketData.updateTicketStatus.alertRole)
+  ).toContainText(ticketData.updateTicketStatus.successMessage);
+});

@@ -1,0 +1,32 @@
+{
+  "scheduleCreate": {
+    "menuText": "Schedules",
+    "menuLabel": "Schedules",
+    "addButton": "Schedule",
+    "title": "Schedule for data information collection",
+    "customerCombo": "Select Customer",
+    "customer": "Acme Corp",
+    "userCombo": "Select User",
+    "user": "Alice Smith",
+    "equipmentCombo": "Select Provisioned Equipment",
+    "equipment": "Conveyor: Serial # ACME-",
+    "supportCombo": "Technical Support",
+    "supportType": "Electrical",
+    "assigneeCombo": "Select Assignee",
+    "assignee": "John Doe",
+    "accountableCombo": "Select Accountable",
+    "accountable": "John Doe",
+    "serviceTypeCombo": "Select Service Type",
+    "serviceType": "Breakdown Repair",
+    "slaCombo": "Select SLA",
+    "sla": "Standard OEM SLA",
+    "recurrenceCombo": "Monthly",
+    "recurrenceOption": "Daily",
+    "dateButton": "Choose date, selected date is Nov 21,",
+    "dateToPick": "23",
+    "submitButton": "Submit",
+    "successSelector": "#swal2-html-container",
+    "successMessage": "Schedule created successfully. 6 tickets were generated.",
+    "okButton": "OK"
+  }
+}

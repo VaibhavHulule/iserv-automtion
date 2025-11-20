@@ -1,0 +1,57 @@
+{
+  "createTimeMaterialServiceReport": {
+    "menuLabel": "Service Reports",
+    "createButton": "Service Report",
+    "reportTypeCombobox": "Time & Material Service Report",
+    "reportTypeOption": "Time & Material Service Report",
+    "nameTextbox": "Please enter name for the",
+    "reportName": "SR for data issue",
+    "chooseDateButton": "Choose date, selected date is",
+    "dateGridcell": "21",
+    "ticketCombobox": "Select Ticket",
+    "ticketOption": "1125400044 - Ticket for data",
+    "descriptionTextbox": "Please enter description...",
+    "description": "SR for data issue ",
+    "saveButton": "Save"
+  },
+  "addWorkLogHours": {
+    "menuLabel": "Service Reports",
+    "addWorkLogButton": "Add Work Log Hours",
+    "hoursPlaceholder": "Please enter hours for the",
+    "hoursValue": "200",
+    "descriptionTextbox": "Please enter description...",
+    "description": "200 hours are required",
+    "saveCloseButton": "Save & Close",
+    "alertRole": "alert",
+    "successMessage": "Work Log added successfully!"
+  },
+  "addMaterialsToExistingReport": {
+    "menuLabel": "Service Reports",
+    "filterLocator": "div",
+    "filterText": "/^All8$/",
+    "reportTitle": "SR for conveyor repair issue",
+    "addMaterialsButton": "Add Materials / Expenses Log",
+    "itemCombobox": "select an item",
+    "itemOption": "Conveyor Assembly",
+    "quantityPlaceholder": "Please enter quantity for the",
+    "quantityValue": "200",
+    "descriptionTextbox": "Please enter description...",
+    "description": "200 hours are required",
+    "saveCloseButton": "Save & Close",
+    "rootLocator": "#root",
+    "successMessage": "Work Log added successfully!"
+  },
+
+  "submitServiceReport": {
+    "menuLabel": "Service Reports",
+    "filterText": "^All8$",
+    "filterLocator": "div",
+    "reportTitle": "SR for data issue problem",
+    "canvasClicks": [
+      { "x": 143, "y": 18 }
+    ],
+    "submitButton": "Submit For Approval",
+    "alertRole": "alert",
+    "successMessage": "Report Submitted Successfully!"
+  }
+}

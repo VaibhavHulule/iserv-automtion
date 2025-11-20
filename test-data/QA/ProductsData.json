@@ -1,0 +1,34 @@
+{
+  "AddScopeItem": {
+    "name": "Billing and invoicing",
+    "number": "NO2003",
+    "description": "for billing and invoice management",
+    "pricePerHr": "100",
+    "costPerHr": "200",
+    "timeDuration": "10",
+    "unit": "Hour(s)",
+    "status": "Active",
+    "successMessage": "Items_master created successfully"
+  },
+  "AddMaterialItem": {
+    "name": "Safety Glasses",
+    "number": "NO2004",
+    "description": "for safety used",
+    "pricePerPc": "200",
+    "costPerPc": "200",
+    "unit": "Each",
+    "status": "Active",
+    "successMessage": "Items_master created successfully"
+  },
+ "AddExpenseItem": {
+  "name": "Office Supplies",
+  "number": "No2005",
+  "description": "Expenses for stationery,printing materials and general office items",
+  "priceForExpense": "2002",
+  "costForExpense": "100",
+  "unit": "Per Piece",
+  "status": "Active",
+  "successMessage": "Items_master created successfully"
+}
+
+}

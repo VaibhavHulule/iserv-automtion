@@ -1,0 +1,28 @@
+{
+  "AddCustomer": {
+    "name": "Apex Logistics",
+    "phone": "7219415060",
+    "website": "www.apexlogistics.com",
+    "country": "India",
+    "street1": "Balewadi High street",
+    "state": "Maharashtra",
+    "city": "Hadapsar Pune",
+    "zip": "415120",
+    "successMessage": "Organization created successfully"
+  },
+ "EditCustomer": {
+    "name": "Apex Logistics Data",
+    "website": "www.apexlogistics.datacom",
+    "street1": "Balewadi High street baner pimpari chinchwad",
+    "status": "Inactive",
+    "successMessage": "Organization updated successfully"
+  },
+   "AddCustomerSite": {
+    "site_name": "balewadi site",
+    "country": "India",
+    "street1": "high street baner",
+    "state": "Maharashtra",
+    "city": "Pune",
+    "zip": "412190"
+  }
+}

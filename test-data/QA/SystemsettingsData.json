@@ -1,0 +1,25 @@
+{
+  "timezoneUpdate": {
+    "userMenuText": "JD",
+    "systemSettingsText": "System Settings",
+    "applicationSettingsLabel": "Application Settings",
+    "comboboxName": "Select Default Time Zone",
+    "searchValue": "asia/cal",
+    "optionName": "Asia/Calcutta - UTC+05:",
+    "saveButtonName": "Save",
+    "successDialogSelector": "#swal2-html-container",
+    "successMessage": "The system settings have been saved successfully.",
+    "okButtonName": "OK"
+  },
+  "branding": {
+    "userMenuText": "JD",
+    "systemSettingsText": "System Settings",
+    "logosTab": "Logos",
+    "chooseImageButton": "Choose Image",
+    "imageFilePath": "test-data/files/logo.png",
+    "uploadButton": "Upload",
+    "successDialogSelector": "#swal2-html-container",
+    "successMessage": "The new logo has been uploaded and set as active.",
+    "okButtonName": "OK"
+  }
+}

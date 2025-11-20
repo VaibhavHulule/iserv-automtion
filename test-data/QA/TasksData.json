@@ -1,0 +1,31 @@
+{"task": {
+    "label": "Tasks",
+    "addTaskButton": "Task",
+    "titleFieldName": "Please specify the title for",
+    "titleText": "Task for financial management",
+    "descriptionSelector": ".jodit-wysiwyg",
+    "descriptionText": "financial management task for customers",
+    "assigneeCombobox": "Select Assignee",
+    "assigneeOption": "JD John Doe",
+    "ticketCombobox": "Select Ticket",
+    "ticketOption": "- Test checklist",
+    "dateButton": "Choose date, selected date is",
+    "gridcell": "21",
+    "saveButton": "Save",
+    "successDialogSelector": "#swal2-html-container",
+    "successMessage": "Task created successfully!",
+    "okButtonName": "OK"
+  },
+  "taskUpdate": {
+    "tasksLabel": "Tasks",
+    "rowText": "Select row T400014 View Task",
+    "viewTaskDetailsLabel": "View Task Details",
+    "editButton": "Edit",
+    "editButtonIndex": 1,
+    "assigneeCombobox": "Select",
+    "assigneeOption": "DC David Collins Access:",
+    "saveButton": "Save",
+    "alertRole": "alert",
+    "successMessage": "Assignee updated"
+  }
+}

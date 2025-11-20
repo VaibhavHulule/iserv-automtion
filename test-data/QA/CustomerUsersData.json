@@ -1,0 +1,15 @@
+{
+  "AddCustomerUser": {
+    "customer": "Global tech solutions",
+    "first_name": "Jonny",
+    "last_name": "Bob",
+    "email": "jonny123@gmail.com",
+    "phone": "8219415037",
+    "status": "Active",
+    "notes": "New customer user",
+    "username": "jonny",
+    "successMsg": "User \"Jonny Bob\" has been created successfully.",
+    "uniqueUsernameErrorMsg": "A record with the same jonny123@gmail.com-active () already exists."
+
+  }
+}
