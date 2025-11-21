@@ -3,21 +3,35 @@ export class ServiceHubPage {
     this.page = page;
   }
 
+  // Open the Service Hub section
   async goToServiceHub() {
+    // Click the main Service Hub button
     await this.page.getByRole('button', { name: 'Service Hub' }).click();
-    // After navigation, ensure unique element present (like a sidebar or parent heading)
+
+    // Wait for Service Hub page to load by checking the page heading
     await this.page.getByRole('heading', { name: 'Service Hub' }).waitFor();
   }
 
+  // Navigate to the SLA module inside Service Hub
   async goToSLAModule() {
-    // Navigate to the SLA tile or menu item—update if another selector is needed
-    await this.page.getByLabel('Service Level Agreement(SLA)').getByText('Service Level Agreement(SLA)').click();
+    // Click the SLA tile (dashboard card)
+    await this.page
+      .getByLabel('Service Level Agreement(SLA)')
+      .getByText('Service Level Agreement(SLA)')
+      .click();
+
+    // Click the SLA button (inside sidebar or header)
     await this.page.getByRole('button', { name: 'SLA' }).click();
-    // Wait for the **actual data grid or table** to appear before continuing
-    await this.page.locator('.MuiDataGrid-row').first().waitFor({ state: 'visible' });
+
+    // Wait for the SLA grid rows to appear to ensure the module is fully loaded
+    await this.page
+      .locator('.MuiDataGrid-row')
+      .first()
+      .waitFor({ state: 'visible' });
   }
 
+  // Expose the main SLA grid for validation or interaction
   get slaGrid() {
-    return this.page.locator('.SLA-data-grid-root'); // Adjust this if necessary
+    return this.page.locator('.SLA-data-grid-root'); // Update selector if grid root changes
   }
 }

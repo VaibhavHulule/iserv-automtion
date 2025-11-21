@@ -4,51 +4,57 @@ export class EquipmentPage {
         this.page = page;
     }
 
+    // Navigate to Equipment page and wait for grid
     async navigateToEquipment() {
         await this.page.getByLabel('Equipment').getByText('Equipment').click();
-        // Wait for the data grid to be visible instead of networkidle
-        await this.page.locator('.MuiDataGrid-root').waitFor();
+        await this.dataGrid.waitFor(); // Use getter instead of duplicate locator
     }
 
+    // Search equipment by entering text
     async searchEquipment(searchTerm) {
-        const searchBox = this.page.getByRole('textbox', { name: 'Search...' });
-        await searchBox.click();
-        await searchBox.fill(searchTerm);
-        await searchBox.press('Enter');
-        // Wait for grid to update
-        await this.page.waitForTimeout(1000);
+        await this.searchBox.click();
+        await this.searchBox.fill(searchTerm);
+        await this.searchBox.press('Enter');
+        await this.page.waitForTimeout(1000); // Allow grid to refresh
     }
 
+    // Clear search field
     async clearSearch() {
-        const searchBox = this.page.getByRole('textbox', { name: 'Search...' });
-        await searchBox.click();
-        await searchBox.press('ControlOrMeta+a');
-        await searchBox.fill('');
+        await this.searchBox.click();
+        await this.searchBox.press('ControlOrMeta+a');
+        await this.searchBox.fill('');
     }
 
+    // Change rows per page
     async setRowsPerPage(rows) {
-        await this.page.getByRole('combobox', { name: 'Rows per page:' }).click();
+        await this.rowsPerPageDropdown.click();
         await this.page.getByRole('option', { name: rows, exact: true }).click();
         await this.page.waitForTimeout(1000);
     }
 
+    // Navigate to next page in the grid
     async goToNextPage() {
-        await this.page.getByRole('button', { name: 'Go to next page' }).click();
+        await this.nextPageButton.click();
         await this.page.waitForTimeout(1000);
     }
 
+    // Navigate to previous page
     async goToPreviousPage() {
-        await this.page.getByRole('button', { name: 'Go to previous page' }).click();
+        await this.previousPageButton.click();
         await this.page.waitForTimeout(1000);
     }
 
+    // Click on the first column separator (for resizing validation)
     async clickColumnSeparator() {
-        await this.page.locator('.MuiDataGrid-columnSeparator.MuiDataGrid-columnSeparator--resizable').first().click();
+        await this.columnSeparator.click();
     }
 
+    // Return count of visible rows in the grid
     async getVisibleRowCount() {
         return await this.page.locator('.MuiDataGrid-row').count();
     }
+
+    // ------------------ GETTERS (no duplicates above) ------------------
 
     get dataGrid() {
         return this.page.locator('.MuiDataGrid-root');
