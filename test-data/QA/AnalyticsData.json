@@ -1,17 +1,9 @@
 {
-  "analytics": {
-    "analyticsLabel": "Analytics",
-    "analyticsText": "Analytics",
-    "reportsLabel": "Reports",
-    "reportsText": "Reports",
-    "rootSelector": "#root",
-    "analyticsPageText": "Analytics",
-    "chartsHeaderText": "Visualize key metrics and performance trends",
-    "chartLoadedHeading": "Tickets by Status",
-    "chartLoadedHeadingLevel": 5,
+   "analytics": {
+    "analyticsButtonName": "Analytics",
     "selectButtonName": "Select",
-    "firstDateText": "30",
-    "firstDateNth": 2,
+    "firstDateLabel": "Thursday, November 27,",
+    "firstDateText": "27",
     "secondDateText": "31",
     "secondDateNth": 4,
     "okButtonName": "OK"

@@ -3,43 +3,38 @@ import { LoginPage } from '../../pages/LoginPage';
 import { AnalyticsPage } from '../../pages/AnalyticsPage';
 import analyticsData from '../../test-data/QA/AnalyticsData.json' assert { type: "json" };
 
-test('TC_Analytics date filter', async ({ page }) => {
+test('TC_Analytics Date Filter Basic', async ({ page }) => {
   const login = new LoginPage(page);
   const analytics = new AnalyticsPage(page);
 
-  // Login steps
+  // Login
   await login.gotoLoginPage();
   await login.loginSE(process.env.SEUSERNAME, process.env.PASSWORD);
 
-  // Wait for and click Analytics button
-  await expect(page.getByRole('button', { name: analyticsData.analytics.analyticsText })).toBeVisible({ timeout: 10000 });
-  await analytics.openAnalytics(analyticsData.analytics.analyticsText);
+  // Click Analytics button
+  await analytics.openAnalytics(analyticsData.analytics.analyticsButtonName);
 
-  // Wait for and click Reports button
-  await expect(page.getByRole('button', { name: analyticsData.analytics.reportsText })).toBeVisible({ timeout: 10000 });
-  await analytics.openReports(analyticsData.analytics.reportsText);
+  // Click Select (open date picker)
+  await analytics.openDatePicker(analyticsData.analytics.selectButtonName);
 
-  // Wait for Select button, then open the date picker
-  await expect(page.getByRole('button', { name: analyticsData.analytics.selectButtonName })).toBeVisible({ timeout: 10000 });
-  await analytics.clickSelectButton(analyticsData.analytics.selectButtonName);
+  // Pick the first date
+  await analytics.pickFirstDate(
+    analyticsData.analytics.firstDateLabel,
+    analyticsData.analytics.firstDateText
+  );
 
-  // Wait for calendar dates to be visible before clicking
-  await expect(page.getByText(analyticsData.analytics.firstDateText).nth(analyticsData.analytics.firstDateNth)).toBeVisible({ timeout: 10000 });
-  await expect(page.getByText(analyticsData.analytics.secondDateText, { exact: true }).nth(analyticsData.analytics.secondDateNth)).toBeVisible({ timeout: 10000 });
-  await analytics.pickDateRange(
-    analyticsData.analytics.firstDateText,
-    analyticsData.analytics.firstDateNth,
+  // Pick the second date
+  await analytics.pickSecondDate(
     analyticsData.analytics.secondDateText,
     analyticsData.analytics.secondDateNth
   );
 
-  // Confirm date selection
-  await expect(page.getByRole('button', { name: analyticsData.analytics.okButtonName })).toBeVisible({ timeout: 10000 });
+  // Confirm selection
   await analytics.confirmSelection(analyticsData.analytics.okButtonName);
 
-  // Assert analytics content loads (optional, based on your dashboard)
-  await expect(page.locator(analyticsData.analytics.rootSelector))
-    .toContainText(analyticsData.analytics.analyticsPageText);
-  await expect(page.locator(analyticsData.analytics.rootSelector))
-    .toContainText(analyticsData.analytics.chartsHeaderText);
+  // Assert that the date range is displayed
+await expect(page.getByText('11/27/2025 - 12/31/2025', { exact: true })).toBeVisible({ timeout: 10000 });
+
+
+  // Optionally, add assertions for date picker close, chart load, etc.
 });

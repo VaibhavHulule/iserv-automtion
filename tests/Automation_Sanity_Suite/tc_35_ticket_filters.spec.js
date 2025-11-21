@@ -8,21 +8,21 @@ test('TC_Filter Ticket Customer Column', async ({ page }) => {
   const ticket = new TicketPage(page);
 
   await login.gotoLoginPage();
-  await login.loginSE(process.env.SEUSERNAME, process.env.PASSWORD);
+  await login.loginSE('johndoe', '123456');
 
   await ticket.openTicketsMenu(ticketData.filterCustomerColumn.menuLabel);
   await ticket.switchToTableView(ticketData.filterCustomerColumn.tableViewButton);
-
-  // Use exact aria-label to target MUI grid's column menu (three dots)
-  await ticket.openCustomerColumnMenu(ticketData.filterCustomerColumn.customerColumnMenuAria);
-
-  await ticket.openFilterDialog(ticketData.filterCustomerColumn.filterText);
-  await ticket.selectOperator(
-    ticketData.filterCustomerColumn.operatorCombobox,
-    ticketData.filterCustomerColumn.operatorOption
+  await ticket.openCustomerColumnHeader(
+    ticketData.filterCustomerColumn.customerColumnHeaderText,
+    ticketData.filterCustomerColumn.customerColumnHeaderIndex
   );
+  await ticket.openCustomerColumnMenu(ticketData.filterCustomerColumn.customerColumnMenuButton);
+  await ticket.openFilterDialog(ticketData.filterCustomerColumn.filterText);
   await ticket.fillFilterValue(
-    ticketData.filterCustomerColumn.filterTextbox,
+    ticketData.filterCustomerColumn.filterValueTextbox,
     ticketData.filterCustomerColumn.filterValue
   );
+
+  await expect(page.getByRole(ticketData.filterCustomerColumn.gridRole))
+    .toContainText(ticketData.filterCustomerColumn.noResultsText);
 });

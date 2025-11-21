@@ -20,7 +20,8 @@ test('TC_30 Upload company logo', async ({ page }) => {
 
   // Step 4: Company logo upload steps
   await settings.clickChooseImage(brandingData.branding.chooseImageButton);
-  await settings.setLogoFile(brandingData.branding.chooseImageButton, brandingData.branding.imageFilePath);
+  await settings.setLogoFile(brandingData.branding.imageFilePath);
+
   await settings.clickUpload(brandingData.branding.uploadButton);
 
   // Step 5: Assert success dialog and confirm

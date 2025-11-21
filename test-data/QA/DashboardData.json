@@ -1,0 +1,12 @@
+{
+  "notifications": {
+    "menuLabel": "No unread notifications",
+    "menuButtonRole": "button",
+    "allTab": "All",
+    "closeButton": "Close Notifications"
+  },
+  "dashboard": {
+    "ticketsTab": "My tickets"
+  }
+
+}

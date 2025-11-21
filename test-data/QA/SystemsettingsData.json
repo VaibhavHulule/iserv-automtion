@@ -17,6 +17,7 @@
     "logosTab": "Logos",
     "chooseImageButton": "Choose Image",
     "imageFilePath": "test-data/files/logo.png",
+
     "uploadButton": "Upload",
     "successDialogSelector": "#swal2-html-container",
     "successMessage": "The new logo has been uploaded and set as active.",

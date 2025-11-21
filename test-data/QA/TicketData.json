@@ -76,5 +76,42 @@
     "successMessage": "View Updated Successfully!",
     "boardViewButton": "Board View",
     "tableViewButton": "Table View"
+  },
+  "filterCustomerColumn": {
+    "menuLabel": "Tickets",
+    "tableViewButton": "Table View",
+    "customerColumnHeaderText": "Customer",
+    "customerColumnHeaderIndex": 2,
+    "customerColumnMenuButton": "Customer column menu",
+    "filterText": "Filter",
+    "filterValueTextbox": "Value",
+    "filterValue": "data",
+    "gridRole": "grid",
+    "noResultsText": "No results found."
+  },
+  "uploadAttachment": {
+    "menuLabel": "Tickets",
+    "tableViewButton": "Table View",
+    "ticketNumber": "1125400062",
+    "attachmentsTabLabel": "Attachments",
+    "attachmentsTabText": "Attachments",
+    "attachmentButton": "Attachment",
+    "dropText": "Drag and drop files here, or",
+    "filePath": "test-data/files/machine.jpg",
+    "uploadButton": "Upload Attachments",
+    "successMessage": "Successfully uploaded 1 attachment"
+  },
+  "postInternalNotes": {
+    "menuLabel": "Tickets",
+    "tableViewButton": "Table View",
+    "ticketNumber": "1125400062",
+    "threadsTabLabel": "Threads",
+    "threadsTabText": "Threads",
+    "editorSelector": ".jodit-wysiwyg",
+    "firstNote": "Hi user",
+    "secondNote": "I will schedule appointment with u today itself so feel free to reach out to me.",
+    "postButton": "Post Internal Note"
   }
+
+  
 }

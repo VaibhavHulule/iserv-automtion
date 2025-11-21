@@ -1,0 +1,33 @@
+{
+  "createInvoice": {
+    "menuLabel": "Invoices",
+    "createInvoiceButton": "Invoice",
+    "ticketCombobox": "Select Ticket",
+    "ticketOption": "1125400000 - Conveyor Repair",
+    "serviceReportCombobox": "Select Service Reports to Bill",
+    "serviceReportOption": "SR1125100008: SR for conveyor repair issue",
+    "chooseDateButton": "Choose date, selected date is",
+    "dateGridcell": "23",
+    "billingAddressCombobox": "Select Customer Billing",
+    "billingAddressOption": "Acme HQ : 144 Main St,",
+    "poNumberTextbox": "Please enter po number for",
+    "poNumber": "PO2004",
+    "notesTextbox": "Please enter notes for the",
+    "notes": "invoice for conveyor repair issue",
+    "nextButton": "Next",
+    "canvasClicks": [
+      { "x": 65, "y": 34 }
+    ],
+    "saveAndSendButton": "Save & Send",
+    "confirmSendButton": "Yes, Send",
+    "rowgroupRole": "rowgroup",
+    "successText": "Invoice For Ticket #1125400000"
+  },
+  "sendInvoice": {
+    "menuLabel": "Invoices",
+    "invoiceTitle": "Invoice For Ticket #1125400041 - 01:45 PM",
+    "sendInvoiceButton": "Send Invoice",
+    "sendWithSupportingOption": "Send Invoice with Supporting",
+    "successMessage": "Invoice Sent to the Customer"
+  }
+}
