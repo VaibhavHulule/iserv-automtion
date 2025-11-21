@@ -1,12 +1,16 @@
 export class TicketPage {
-  constructor(page) { this.page = page; }
-
-  async openTicketsMenu(menuLabel, menuText) {
-    await this.page.getByLabel(menuLabel).getByText(menuText).click();
+  constructor(page) { 
+    this.page = page; 
   }
 
-  async clickNewTicket(newTicketButton) {
-    await this.page.getByRole('button', { name: newTicketButton }).click();
+  // ---------- MENU ----------
+  async openTicketsMenu(menuLabel) {
+    await this.page.getByLabel(menuLabel, { exact: true }).click();
+  }
+
+  // ---------- CREATE TICKET ----------
+  async clickNewTicket(buttonName) {
+    await this.page.getByRole('button', { name: buttonName }).click();
   }
 
   async selectCustomer(customerCombo, customer) {
@@ -53,8 +57,8 @@ export class TicketPage {
     await this.page.locator(descriptionSelector).fill(description);
   }
 
-  async submit(submitButton) {
-    await this.page.getByRole('button', { name: submitButton }).click();
+  async submit(buttonName) {
+    await this.page.getByRole('button', { name: buttonName }).click();
   }
 
   getSuccessMessage(alertRole) {
@@ -65,32 +69,22 @@ export class TicketPage {
     await this.page.getByRole('button', { name: okButton }).click();
   }
 
-   async openTicketsMenu(menuLabel, menuText) {
-    await this.page.getByText(menuText).click();
-    await this.page.getByLabel(menuLabel).click();
-  }
-
+  // ---------- TICKET LIST ----------
   async openTicketByTitle(ticketTitle) {
     await this.page.getByText(ticketTitle).first().click();
   }
 
+  async openTicketByNumber(ticketNumber) {
+    await this.page.getByText(ticketNumber, { exact: true }).click();
+  }
+
+  // ---------- UPDATE STATUS ----------
   async changeStatus(statusLabel, statusOption) {
     await this.page.getByLabel(statusLabel).click();
     await this.page.getByText(statusOption, { exact: true }).click();
   }
 
-  getSuccessMessage(alertRole) {
-    return this.page.getByRole(alertRole);
-  }
-
-  async openTicketsMenu(menuLabel) {
-    await this.page.getByLabel(menuLabel, { exact: true }).click();
-  }
-
-  async openTicketByTitle(ticketTitle) {
-    await this.page.getByText(ticketTitle).first().click();
-  }
-
+  // ---------- EDIT ASSIGNEE ----------
   async clickEditAssignee(editBtnIndex) {
     await this.page.getByRole('button', { name: 'Edit' }).nth(editBtnIndex).click();
   }
@@ -100,62 +94,28 @@ export class TicketPage {
     await this.page.getByRole('option', { name: assigneeOption }).click();
   }
 
-  async saveTicket(saveButton) {
-    await this.page.getByRole('button', { name: saveButton }).click();
+  async saveTicket(buttonName) {
+    await this.page.getByRole('button', { name: buttonName }).click();
   }
 
-  getSuccessMessage(alertRole) {
-    return this.page.getByRole(alertRole);
+  // ---------- MANAGE VIEW ----------
+  async clickManageView(buttonName) {
+    await this.page.getByRole('button', { name: buttonName }).click();
   }
 
-   async openTicketsMenu(menuLabel) {
-    await this.page.getByLabel(menuLabel, { exact: true }).click();
+  async openGroupByCombobox(comboboxName) {
+    await this.page.getByRole('combobox', { name: comboboxName }).click();
   }
 
-  async clickNewTicket(newTicketButton) {
-    await this.page.getByRole('button', { name: newTicketButton }).click();
+  async selectGroupByOption(optionName) {
+    await this.page.getByRole('option', { name: optionName }).click();
   }
 
-  async submit(submitButton) {
-    await this.page.getByRole('button', { name: submitButton }).click();
+  async saveManageView(buttonName) {
+    await this.page.getByRole('button', { name: buttonName, exact: true }).click();
   }
 
-  getSuccessMessage(alertRole) {
-    return this.page.getByRole(alertRole);
-  }
-
-  async openTicketsMenu(menuLabel) {
-    await this.page.getByLabel(menuLabel, { exact: true }).click();
-  }
-
-  async clickManageView(manageViewButton) {
-    await this.page.getByRole('button', { name: manageViewButton }).click();
-  }
-
-  async openGroupByCombobox(groupByCombobox) {
-    await this.page.getByRole('combobox', { name: groupByCombobox }).click();
-  }
-
-  async selectGroupByOption(groupByOption) {
-    await this.page.getByRole('option', { name: groupByOption }).click();
-  }
-
-  async saveManageView(saveButton) {
-    await this.page.getByRole('button', { name: saveButton, exact: true }).click();
-  }
-
-  getSuccessMessage(alertRole) {
-    return this.page.getByRole(alertRole);
-  }
-
-  async openTicketsMenu(menuLabel) {
-    await this.page.getByLabel(menuLabel).click();
-  }
-
-  async clickManageView(manageViewButton) {
-    await this.page.getByRole('button', { name: manageViewButton }).click();
-  }
-
+  // ---------- MANAGE COLUMNS ----------
   async openColumnsCombobox(columnsCombobox) {
     await this.page.getByRole('combobox', { name: columnsCombobox }).click();
   }
@@ -174,49 +134,37 @@ export class TicketPage {
     await this.page.getByRole('option', { name: optionName }).click();
   }
 
-  async saveManageView(saveButton) {
-    await this.page.getByRole('button', { name: saveButton, exact: true }).click();
+  // ---------- VIEW SWITCH ----------
+  async switchToBoardView(buttonName) {
+    await this.page.getByRole('button', { name: buttonName }).click();
   }
 
-  getSuccessMessage(alertRole) {
-    return this.page.getByRole(alertRole);
+  async switchToTableView(buttonName) {
+    await this.page.getByRole('button', { name: buttonName }).click();
   }
 
-  async switchToBoardView(boardViewButton) {
-    await this.page.getByRole('button', { name: boardViewButton }).click();
+  // ---------- COLUMN FILTER ----------
+  async openCustomerColumnMenu(ariaLabel) {
+    await this.page.getByLabel(ariaLabel, { exact: true }).click();
   }
 
-  async switchToTableView(tableViewButton) {
-    await this.page.getByRole('button', { name: tableViewButton }).click();
-  }
-
-  async openCustomerColumnMenu(customerColumnMenuAria) {
-    await this.page.getByLabel(customerColumnMenuAria, { exact: true }).click();
-  }
   async openCustomerColumnHeader(headerText, headerIndex) {
-    await this.page.locator('div').filter({ hasText: new RegExp(`^${headerText}$`) }).nth(headerIndex).click();
+    await this.page.locator('div')
+      .filter({ hasText: new RegExp(`^${headerText}$`) })
+      .nth(headerIndex)
+      .click();
   }
+
   async openFilterDialog(filterText) {
-  await this.page.getByText(filterText).click();
-}
-
-async fillFilterValue(filterTextbox, filterValue) {
-  await this.page.getByRole('textbox', { name: filterTextbox }).click();
-  await this.page.getByRole('textbox', { name: filterTextbox }).fill(filterValue);
-}
-
-async openTicketsMenu(menuLabel) {
-    await this.page.getByLabel(menuLabel, { exact: true }).click();
+    await this.page.getByText(filterText).click();
   }
 
-  async switchToTableView(buttonLabel) {
-    await this.page.getByRole('button', { name: buttonLabel }).click();
+  async fillFilterValue(textboxName, filterValue) {
+    await this.page.getByRole('textbox', { name: textboxName }).click();
+    await this.page.getByRole('textbox', { name: textboxName }).fill(filterValue);
   }
 
-  async openTicketByNumber(ticketNumber) {
-    await this.page.getByText(ticketNumber, { exact: true }).click();
-  }
-
+  // ---------- ATTACHMENTS ----------
   async goToAttachmentsTab(tabLabel, tabText) {
     await this.page.getByLabel(tabLabel).getByText(tabText).click();
   }
@@ -236,21 +184,18 @@ async openTicketsMenu(menuLabel) {
   async clickUpload(uploadButton) {
     await this.page.getByRole('button', { name: uploadButton }).click();
   }
-async openTicketByNumber(ticketNumber) {
-    await this.page.getByText(ticketNumber, { exact: true }).click();
-  }
 
+  // ---------- THREADS ----------
   async goToThreadsTab(tabLabel, tabText) {
     await this.page.getByLabel(tabLabel).getByText(tabText).click();
   }
 
-  async fillNoteEditor(editorSelector, noteText) {
-    await this.page.locator(editorSelector).click();
-    await this.page.locator(editorSelector).fill(noteText);
+  async fillNoteEditor(selector, noteText) {
+    await this.page.locator(selector).click();
+    await this.page.locator(selector).fill(noteText);
   }
 
   async postInternalNote(postButton) {
     await this.page.getByRole('button', { name: postButton }).click();
   }
-
 }
