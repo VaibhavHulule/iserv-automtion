@@ -1,0 +1,9 @@
+{
+  "csMenu": "CS",
+  "profileMenu": "Profile",
+  "editProfileButton": "Edit Profile",
+  "phoneTextbox": "Phone",
+  "phoneValue": "8210452865",
+  "submitButton": "Submit Changes",
+  "successAlert": "Profile updated successfully!"
+}

@@ -1,98 +1,79 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../../pages/LoginPage.js';
 import { AppointmentsPage } from '../../pages/AppointmentsPage.js';
-import appointmentsData from '../../test-data/QA/AppointmentData.json' assert { type: "json" };
+import data from '../../test-data/QA/AppointmentData.json' assert { type: "json" };
 
-test('TC_Create Appointment', async ({ page }) => {
+test('Negative: create appointment with unavailable agent', async ({ page }) => {
   const login = new LoginPage(page);
   const appointments = new AppointmentsPage(page);
+  const negative = data.negativeAppointment;
 
-  // Login
   await login.gotoLoginPage();
   await login.loginSE(process.env.SEUSERNAME, process.env.PASSWORD);
 
-  // Open Appointments menu
-  await appointments.openAppointmentsMenu(
-    appointmentsData.createAppointment.menuLabel,
-    appointmentsData.createAppointment.menuText
-  );
-
-  // Create Appointment
-  await appointments.clickCreateAppointment(appointmentsData.createAppointment.createAppointmentButton);
+  // Open menu, click Add
+  await appointments.openAppointmentsMenu(data.appointmentsMenu);
+  await appointments.clickAddAppointment(data.addAppointmentButton);
 
   // Fill Title
-  await appointments.fillTitle(
-    appointmentsData.createAppointment.titleTextbox,
-    appointmentsData.createAppointment.appointmentTitle
-  );
+  await appointments.fillTitle(data.titleInput, negative.title, negative.title);
 
   // Fill Description
-  await appointments.fillDescription(
-    appointmentsData.createAppointment.descriptionEditor,
-    appointmentsData.createAppointment.description
+  await appointments.fillDescription(data.descriptionEditor, negative.description, negative.description);
+
+  // Select Start Date
+  await appointments.selectStartDate(
+    negative.startDateButton,
+    negative.startDateGridcell,
+    negative.startMinutesOption || negative.startHoursOption,
+    negative.startOkButton
   );
 
-  // Select Start Date & Time
-  await appointments.selectStartDate(
-  appointmentsData.createAppointment.startDateButton,
-  appointmentsData.createAppointment.startDateGridcell,
-  appointmentsData.createAppointment.startMinutesOption,
-  appointmentsData.createAppointment.okButton
-);
-
-
- await appointments.selectEndDate(
-  appointmentsData.createAppointment.endDateButton,
-  appointmentsData.createAppointment.endHoursOption,
-  appointmentsData.createAppointment.endMinutesOption,
-  appointmentsData.createAppointment.endPeriodOption,
-  appointmentsData.createAppointment.okButton
-);
-
+  // Select End Date
+  await appointments.selectEndDate(
+    negative.endDateButton,
+    negative.endHoursOption,
+    negative.endMinutesOption,
+    negative.endAmPmOption,
+    negative.endOkButton
+  );
 
   // Select Time Zone
   await appointments.selectTimeZone(
-    appointmentsData.createAppointment.timeZoneCombobox,
-    appointmentsData.createAppointment.timeZoneSearch,
-    appointmentsData.createAppointment.timeZoneOption
+    negative.timeZoneCombo,
+    negative.timeZoneFill,
+    negative.timeZoneOption
   );
 
   // Select Ticket
   await appointments.selectTicket(
-    appointmentsData.createAppointment.ticketCombobox,
-    appointmentsData.createAppointment.ticketOption
+    negative.ticketDiv,
+    negative.ticketOption
   );
 
   // Select Service Report
   await appointments.selectServiceReport(
-    appointmentsData.createAppointment.serviceReportCombobox,
-    appointmentsData.createAppointment.serviceReportOption
+    negative.serviceReportCombo,
+    negative.serviceReportOption
   );
 
-  // Select Location
-  await appointments.selectLocation(
-    appointmentsData.createAppointment.locationCombobox,
-    appointmentsData.createAppointment.locationOption
+  // Select Customer Location
+  await appointments.selectCustomerLocation(
+    negative.customerLocationCombo,
+    negative.customerLocationOption
   );
 
   // Select Assignee
   await appointments.selectAssignee(
-    appointmentsData.createAppointment.assigneeCombobox,
-    appointmentsData.createAppointment.assigneeOption
+    negative.assigneeCombo,
+    negative.assigneeOption
   );
 
-  // Submit
-  await appointments.submit(appointmentsData.createAppointment.submitButton);
+  // Submit the appointment
+  await appointments.clickSubmit(negative.submitButton);
 
- // Wait for *any* dialog, alert, or similar visible container with the expected text
-await expect(
-  page.getByText(appointmentsData.createAppointment.staffConflictMessage, { exact: true })
-).toBeVisible({ timeout: 15000 });
+  // Assert unavailability error
+  await expect(appointments.getErrorDialog(negative.errorDialogRole))
+  .toContainText(negative.errorMessage);
 
-
-  
 });
-
-
-
-

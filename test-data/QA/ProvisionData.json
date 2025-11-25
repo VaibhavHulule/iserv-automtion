@@ -1,7 +1,7 @@
 {
   "downloadQRCode": {
-    "assetId": "PV100008",
-    "successMessage": "Downloading QR Code for Asset ID: PV100008",
+    "assetId": "PV100007",
+    "successMessage": "Downloading QR Code for Asset ID: PV100007",
     "tabName": "QR Code",
     "downloadButtonName": "Download QR Code",
     "okButtonName": "OK"

@@ -10,6 +10,8 @@
     "username": "jonny",
     "successMsg": "User \"Jonny Bob\" has been created successfully.",
     "uniqueUsernameErrorMsg": "A record with the same jonny123@gmail.com-active () already exists."
-
-  }
+  },
+  
+    "expectedUserFullName": "Charlie Brown"
+  
 }

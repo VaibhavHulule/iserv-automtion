@@ -9,7 +9,7 @@ test('TC_Post Internal Notes and Verify Notification', async ({ page }) => {
 
   // Login
   await login.gotoLoginPage();
-  await login.loginSE('johndoe', '123456');
+  await login.loginSE(process.env.SEUSERNAME, process.env.PASSWORD);
 
   // Navigate to Tickets and open specific ticket
   await ticket.openTicketsMenu(ticketData.postInternalNotes.menuLabel);

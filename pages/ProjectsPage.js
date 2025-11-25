@@ -58,12 +58,4 @@ class ProjectsPage {
         await this.page.waitForTimeout(3000);
     };
 
-
-
-
-
-
-
-
-
 }

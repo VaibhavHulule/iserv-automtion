@@ -8,9 +8,9 @@
     "userCombo": "Select User",
     "userOption": "Alice Smith",
     "equipmentCombo": "Select Provisioned Equipment",
-    "equipmentOption": "Conveyor: Serial # ACME-",
+    "equipmentOption": "Test Family: Serial # 765432",
     "assigneeCombo": "Select Assignee",
-    "assigneeOption": "John Doe",
+    "assigneeOption": "Carlos Silva",
     "dateButton": "Choose date, selected date is",
     "dateToPick": "28",
     "priorityCombo": "Normal",
@@ -41,7 +41,7 @@
     "ticketTitle": "Ticket for data failure issue",
     "editButtonIndex": 3,
     "assigneeCombobox": "Select",
-    "assigneeOption": "JS Jane Smith Access:",
+    "assigneeOption": "John Doe",
     "saveButton": "Save",
     "alertRole": "alert",
     "successMessage": "Assignee updated successfully!"
@@ -92,7 +92,7 @@
   "uploadAttachment": {
     "menuLabel": "Tickets",
     "tableViewButton": "Table View",
-    "ticketNumber": "1125400062",
+    "ticketNumber": "TCT-ACME400091",
     "attachmentsTabLabel": "Attachments",
     "attachmentsTabText": "Attachments",
     "attachmentButton": "Attachment",
@@ -104,7 +104,7 @@
   "postInternalNotes": {
     "menuLabel": "Tickets",
     "tableViewButton": "Table View",
-    "ticketNumber": "1125400062",
+    "ticketNumber": "TCT-ACME400091",
     "threadsTabLabel": "Threads",
     "threadsTabText": "Threads",
     "editorSelector": ".jodit-wysiwyg",

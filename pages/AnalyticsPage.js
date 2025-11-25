@@ -1,11 +1,16 @@
 export class AnalyticsPage {
   constructor(page) {
     this.page = page;
+    this.analyticsMenu = page.getByLabel('Analytics');
+    this.reportsMenu = page.getByLabel('Reports', { exact: true });
   }
 
-  // Open Analytics page
-  async openAnalytics(analyticsButtonName) {
-    await this.page.getByRole('button', { name: analyticsButtonName }).click();
+  async openAnalytics() {
+    await this.analyticsMenu.click();
+  }
+
+  async openReports() {
+    await this.reportsMenu.click();
   }
 
   // Open Start or End date picker

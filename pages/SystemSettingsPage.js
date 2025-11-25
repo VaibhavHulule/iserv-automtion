@@ -3,54 +3,57 @@ export class SystemSettingsPage {
     this.page = page;
   }
 
-  async openUserMenu(userMenuText) {
-    await this.page.getByText(userMenuText).first().click();
+  // ---------------------- NAVIGATION ----------------------
+  async openUserMenu(menuText) {
+    await this.page.getByText(menuText).first().click();
   }
 
-  async openSystemSettings(systemSettingsText) {
-    await this.page.getByText(systemSettingsText).click();
+  async openSystemSettings(settingsText) {
+    await this.page.getByText(settingsText).click();
   }
 
-  async openApplicationSettings(applicationSettingsLabel) {
-    await this.page.getByLabel(applicationSettingsLabel).getByText(applicationSettingsLabel).click();
+  async openApplicationSettings(labelText) {
+    await this.page.getByLabel(labelText, { exact: true }).click();
   }
 
+  // ---------------------- TIMEZONE SETTINGS ----------------------
   async openTimezoneDropdown(comboboxName) {
     await this.page.getByRole('combobox', { name: comboboxName }).click();
   }
 
-  async searchAndSelectTimezone(comboboxName, searchValue, optionName) {
-    await this.page.getByRole('combobox', { name: comboboxName }).fill(searchValue);
+  async searchAndSelectTimezone(comboboxName, searchText, optionName) {
+    const dropdown = this.page.getByRole('combobox', { name: comboboxName });
+    await dropdown.click();
+    await dropdown.fill(searchText);
     await this.page.getByRole('option', { name: optionName }).click();
   }
 
-  async saveSettings(saveButtonName) {
-    await this.page.getByRole('button', { name: saveButtonName }).click();
+  async saveSettings(buttonName) {
+    await this.page.getByRole('button', { name: buttonName }).click();
   }
 
-  getSuccessMessage(successDialogSelector) {
-    return this.page.locator(successDialogSelector);
+  getSuccessMessage(selector) {
+    return this.page.locator(selector);
   }
 
   async clickOK(okButtonName) {
     await this.page.getByRole('button', { name: okButtonName }).click();
   }
 
-  // --- Logo upload ---
-  async openBrandingLogosTab(logosTabName) {
-    await this.page.getByRole('tab', { name: logosTabName }).click();
+  // ---------------------- BRANDING LOGO UPLOAD ----------------------
+  async openBrandingLogosTab(tabName) {
+    await this.page.getByRole('tab', { name: tabName }).click();
   }
 
-  async clickChooseImage(chooseImageButtonName) {
-    await this.page.getByRole('button', { name: chooseImageButtonName }).click();
+  async clickChooseImage(buttonName) {
+    await this.page.getByRole('button', { name: buttonName }).click();
   }
 
- async setLogoFile(imageFilePath) {
-  await this.page.locator('input[type="file"]').setInputFiles(imageFilePath);
-}
+  async setLogoFile(imagePath) {
+    await this.page.locator('input[type="file"]').setInputFiles(imagePath);
+  }
 
-
-  async clickUpload(uploadButtonName) {
-    await this.page.getByRole('button', { name: uploadButtonName }).click();
+  async clickUpload(buttonName) {
+    await this.page.getByRole('button', { name: buttonName }).click();
   }
 }

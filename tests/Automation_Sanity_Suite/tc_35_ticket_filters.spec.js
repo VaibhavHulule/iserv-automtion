@@ -8,7 +8,7 @@ test('TC_Filter Ticket Customer Column', async ({ page }) => {
   const ticket = new TicketPage(page);
 
   await login.gotoLoginPage();
-  await login.loginSE('johndoe', '123456');
+  await login.loginSE(process.env.SEUSERNAME, process.env.PASSWORD);
 
   await ticket.openTicketsMenu(ticketData.filterCustomerColumn.menuLabel);
   await ticket.switchToTableView(ticketData.filterCustomerColumn.tableViewButton);

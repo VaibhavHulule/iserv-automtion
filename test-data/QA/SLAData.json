@@ -16,5 +16,11 @@
     "updateButton": "Update SLA",
     "updateSuccessMessage": "The Sla has been successfully updated.",
     "okButton": "OK"
+  },
+
+  "_comment": "for SE ",
+
+  "SLAForm": {
+    "name": "Default SLA"
   }
 }

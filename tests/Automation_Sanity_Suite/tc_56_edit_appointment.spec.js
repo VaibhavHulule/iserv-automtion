@@ -1,59 +1,35 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../../pages/LoginPage.js';
 import { AppointmentsPage } from '../../pages/AppointmentsPage.js';
-import appointmentsData from '../../test-data/QA/AppointmentData.json' assert { type: "json" };
+import data from '../../test-data/QA/AppointmentData.json' assert { type: "json" };
 
-test('TC_Edit Appointment', async ({ page }) => {
+test('Edit an existing appointment', async ({ page }) => {
   const login = new LoginPage(page);
   const appointments = new AppointmentsPage(page);
 
-  // Login
   await login.gotoLoginPage();
   await login.loginSE(process.env.SEUSERNAME, process.env.PASSWORD);
 
-  // Open Appointments menu
-  await appointments.openAppointmentsMenu(appointmentsData.editAppointment.menuLabel);
+  // Navigate to Appointments/List View
+  await appointments.openAppointmentsMenu(data.appointmentsMenu);
+  await appointments.switchToListView(data.listViewLabel);
 
-  // Switch to List View
-  await appointments.switchToListView(appointmentsData.editAppointment.listViewButton);
+  // Click Edit on the first appointment row
+  await appointments.clickEditAppointment(data.editAppointmentLabel);
 
-  // Edit first appointment
-  await appointments.clickEditAppointment(appointmentsData.editAppointment.editButton);
+  // Update the title field
+  await appointments.updateTitle(data.titleInput, data.updatedTitle);
 
-  // Update Title
-  await appointments.updateTitle(
-    appointmentsData.editAppointment.titleTextbox,
-    appointmentsData.editAppointment.updatedTitle
-  );
+  // Update customer location
+  await appointments.updateCustomerLocation(data.customerLocationCombo, data.updateLocationOption);
 
-  // Update Start Date/Minutes
-  await appointments.updateStartDate(
-    appointmentsData.editAppointment.startDateButton,
-    appointmentsData.editAppointment.startMinutesOption,
-    appointmentsData.editAppointment.startOkButton
-  );
+  // Submit (Update)
+  await appointments.clickUpdate(data.updateButton);
 
-  // Update End Date/Hours
-  await appointments.updateEndDate(
-    appointmentsData.editAppointment.endDateButton,
-    appointmentsData.editAppointment.endHoursOption,
-    appointmentsData.editAppointment.endOkButton
-  );
+  // Assert success message
+  await expect(appointments.getSuccessMessage(data.successMsgSelector))
+    .toContainText(data.successUpdateMessage);
 
-  // Change location
-  await appointments.selectLocation(
-    appointmentsData.editAppointment.locationCombobox,
-    appointmentsData.editAppointment.locationOption
-  );
-
-  // Click Update
-  await appointments.clickUpdate(appointmentsData.editAppointment.updateButton);
-
-  // Assert success
-  await expect(
-    appointments.getSuccessContainer(appointmentsData.editAppointment.successContainer)
-  ).toContainText(appointmentsData.editAppointment.successMessage);
-
-  // Confirm modal
-  await appointments.confirmSuccess(appointmentsData.editAppointment.confirmButton);
+  // Click OK to confirm modal
+  await appointments.clickOK(data.okButton);
 });

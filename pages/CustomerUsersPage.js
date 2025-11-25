@@ -89,4 +89,15 @@ export class CustomerUsersPage {
     async getDuplicateUserAlert() {
         return this.page.getByRole('alert');
     }
+
+     // Verify that a specific user exists in the Users table
+  async verifyUserExists(fullName) {
+    const usersTable = this.page.getByRole('rowgroup');
+    await expect(usersTable).toContainText(fullName);
+  }
+
+  // Optional: Wait for Users table to load
+  async waitForUsersTable() {
+    await this.page.getByRole('rowgroup').waitFor({ state: 'visible', timeout: 10000 });
+  }
 }

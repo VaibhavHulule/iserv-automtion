@@ -125,4 +125,12 @@ class KnowledgebasePage {
   async clickUploadButton(uploadButtonName = 'Upload') {
     await this.page.getByRole('button', { name: uploadButtonName, exact: true }).click();
   }
+
+  // for SE
+  
+  // In KnowledgebasePage class
+async navigateToDocuments() {
+  await this.page.getByLabel('Documents').getByText('Documents').click();
+}
+
 };

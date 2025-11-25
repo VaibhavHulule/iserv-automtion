@@ -1,8 +1,8 @@
-const { test, expect } = require('@playwright/test');
-const { LoginPage } = require('../../pages/LoginPage');
-const { ServiceHubPage } = require('../../pages/ServicehubPage');
-const { BillingProfilesPage } = require('../../pages/BillingProfilesPage');
-const BillingProfileData = require('../../test-data/QA/BillingProfileData.json');
+import { test, expect } from '@playwright/test';
+import { LoginPage } from '../../pages/LoginPage';
+import { ServiceHubPage } from '../../pages/ServicehubPage';
+import { BillingProfilesPage } from '../../pages/BillingProfilesPage';
+import BillingProfileData from '../../test-data/QA/BillingProfileData.json';
 
 test('TC_11 Create billing profile', async ({ page }) => {
     const login = new LoginPage(page);

@@ -8,7 +8,8 @@ test('TC_Update Task Assignee', async ({ page }) => {
   const tasks = new TasksPage(page);
 
   // Login
- 
+ await login.gotoLoginPage();
+  await login.loginSE(process.env.SEUSERNAME, process.env.PASSWORD);
 
   // Navigate to Tasks
   await tasks.openTasks(taskData.taskUpdate.tasksLabel);

@@ -24,5 +24,14 @@
     "state": "Maharashtra",
     "city": "Pune",
     "zip": "412190"
+  },
+   
+  "SEViewCustomer": {
+    "customerName": "Global Snacks Corp.",
+    "expectedText": "Customer: Global Snacks Corp.",
+    "siteName": "Sites2",
+    "siteAddress": "400 Snack Blvd, Chicago, Chicago, Illinois, 60606, United States"
   }
+
+
 }

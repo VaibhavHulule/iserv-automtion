@@ -73,4 +73,17 @@ export class SLAPage {
 
     await this.page.locator('.MuiDataGrid-row').first().waitFor({ state: 'visible' });
   }
+
+//for SE 
+async goToSLAModule() {
+    // Click the SLA menu item visible to SE
+    await this.page.getByText('Service Level Agreement(SLA)').click();
+
+    // Wait for the SLA grid to load
+    await this.page.locator('.MuiDataGrid-row').first().waitFor({ state: 'visible' });
+}
+
+
+
+
 }

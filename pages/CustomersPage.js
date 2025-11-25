@@ -134,4 +134,33 @@ export class CustomersPage {
     async assertSiteListed(site_name) {
         return this.page.getByRole('dialog');
     }
+
+    // for SE 
+    // Select a customer by name
+    async selectCustomer(name) {
+        await this.page.getByText(name).click();
+    }
+
+    // Verify customer details page contains expected text
+    async verifyCustomerDisplayed(expectedText) {
+        await expect(this.page.locator('#root')).toContainText(expectedText);
+    }
+
+    async verifyCustomerDisplayed() {
+    return this.page.locator('#root');
+}
+
+// In CustomersPage.js
+
+// Select site by name (case/exact match for label)
+async selectSiteByName(siteName) {
+    await this.page.getByText(siteName, { exact: true }).click();
+}
+
+async verifySiteAddress(addressText) {
+    return this.page.locator(`text=${addressText}`);
+}
+
+
+   
 }

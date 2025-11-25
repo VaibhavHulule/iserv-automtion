@@ -5,8 +5,8 @@ class AgentsPage {
         this.page = page;
 
         // Menu
-        this.agentsMenu = page.getByRole('button', { name: 'Agent' });
-
+        this.agentsMenu = page.getByText('Agents', { exact: true });
+        
         // Basic Info fields
         this.firstnameInput = page.locator('input[name="firstname"]');
         this.lastnameInput = page.locator('input[name="lastname"]');
@@ -40,8 +40,9 @@ class AgentsPage {
 
     // Navigate to Agents menu
     async goToAgents() {
+        await this.agentsMenu.waitFor({ state: 'visible' });
         await this.agentsMenu.click();
-        await this.page.getByText('Name', { exact: true }).waitFor(); // Wait until grid loads
+        await this.page.getByText('Name', { exact: true }).waitFor();
     }
 
     // Fill agent creation form
