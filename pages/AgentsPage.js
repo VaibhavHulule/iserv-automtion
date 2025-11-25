@@ -36,13 +36,15 @@ class AgentsPage {
         // Success popup
         this.successMessageContainer = page.locator('#swal2-html-container');
         this.okButton = page.getByRole('button', { name: 'OK' });
+
+        this.agentsMenuEntry = page.locator('.MuiBox-root.css-8atqhb > div > div').first();
     }
 
     // Navigate to Agents menu
     async goToAgents() {
-        await this.agentsMenu.waitFor({ state: 'visible' });
-        await this.agentsMenu.click();
-        await this.page.getByText('Name', { exact: true }).waitFor();
+        // await this.agentsMenu.waitFor({ state: 'visible' });
+        // await this.agentsMenu.click();
+        // await this.page.getByText('Name', { exact: true }).waitFor();
     }
 
     // Fill agent creation form
@@ -92,5 +94,13 @@ class AgentsPage {
     // Close success popup
     async closeSuccessPopup(okButtonName) {
         await this.page.getByRole('button', { name: okButtonName }).click();
+    }
+
+     async openAgentsMenu() {
+        await this.agentsMenuEntry.click();
+    }
+
+    async expectAgentsGridVisible() {
+        await expect(this.page.locator('.MuiDataGrid-root').first()).toBeVisible();
     }
 }

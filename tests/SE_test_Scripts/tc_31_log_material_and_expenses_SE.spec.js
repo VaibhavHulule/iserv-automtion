@@ -3,49 +3,32 @@ import { LoginPage } from '../../pages/LoginPage.js';
 import { ServiceReportsPage } from '../../pages/ServiceReportsPage.js';
 import serviceReportsData from '../../test-data/QA/ServiceReportData.json' assert { type: "json" };
 
-test('TC_31 Add Materials To Existing Service Report', async ({ page }) => {
+test('TC_31 Add Materials / Expenses Log to Service Report', async ({ page }) => {
   const login = new LoginPage(page);
   const sr = new ServiceReportsPage(page);
 
-  // Login
+  // Use the addMaterialsLog block from your JSON
+  const ml = serviceReportsData.addMaterialsLog;
+
   await login.gotoLoginPage();
   await login.loginSE(process.env.SERVICEENGINEERUSERNAME, process.env.PASSWORD);
 
-  // Go to Service Reports
-  await sr.openServiceReportsMenu(serviceReportsData.addMaterialsToExistingReport.menuLabel);
+  // Open Service Reports and filter
+  await sr.openServiceReportsMenu(ml.menuLabel);
+  await sr.clickFilterByText(ml.filterLocator, ml.filterText);
 
-  // Click filter (All 8)
- await sr.clickFilterByText(serviceReportsData.addMaterialsToExistingReport.filterText);
+  // Open the relevant report
+  await sr.openReportByTitle(ml.reportTitle);
 
-  // Open existing report by title
-  await sr.openReportByTitle(serviceReportsData.addMaterialsToExistingReport.reportTitle);
+  // Add materials/expenses log entry
+  await sr.clickAddMaterialsLog(ml.addMaterialsLogButton);
+  await sr.selectMaterial(ml.materialCombobox, ml.materialOption);
+  await sr.fillMaterialQuantity(ml.quantityPlaceholder, ml.materialQuantity);
+  await sr.fillLogDescription(ml.descriptionTextbox, ml.logDescription);
+  await sr.clickSaveMaterialsLog(ml.saveButton);
 
-  // Add Materials / Expenses Log
-  await sr.clickAddMaterialsExpenses(serviceReportsData.addMaterialsToExistingReport.addMaterialsButton);
-
-  // Select Item
-  await sr.selectExpenseItem(
-    serviceReportsData.addMaterialsToExistingReport.itemCombobox,
-    serviceReportsData.addMaterialsToExistingReport.itemOption
-  );
-
-  // Fill Quantity
-  await sr.fillExpenseQuantity(
-    serviceReportsData.addMaterialsToExistingReport.quantityPlaceholder,
-    serviceReportsData.addMaterialsToExistingReport.quantityValue
-  );
-
-  // Fill Description
-  await sr.fillDescription(
-    serviceReportsData.addMaterialsToExistingReport.descriptionTextbox,
-    serviceReportsData.addMaterialsToExistingReport.description
-  );
-
-  // Save and Close
-  await sr.saveAndClose(serviceReportsData.addMaterialsToExistingReport.saveCloseButton);
-
-  // Assert success message in root
+  // Expect "Work Log added successfully!" confirmation message
   await expect(
-    sr.getSuccessMessageInRoot(serviceReportsData.addMaterialsToExistingReport.rootLocator)
-  ).toContainText(serviceReportsData.addMaterialsToExistingReport.successMessage);
+    sr.getMaterialsLogSuccessMessage(ml.successSelector)
+  ).toContainText(ml.successMessage);
 });

@@ -34,86 +34,7 @@ export class ServiceReportsPage {
     const textbox = this.page.getByRole('textbox', { name: descriptionTextbox });
     await textbox.click();
     await textbox.fill(description);
-  }
-
-  async save(saveButton) {
-    await this.page.getByRole('button', { name: saveButton }).click();
-  }
-
-  async openServiceReportsMenu(menuLabel) {
-    await this.page.getByLabel(menuLabel, { exact: true }).click();
-  }
-
-  async clickAddWorkLog(addWorkLogButton) {
-    await this.page.getByRole('button', { name: addWorkLogButton }).click();
-  }
-
-  async fillWorkLogHours(hoursPlaceholder, hoursValue) {
-    await this.page.getByPlaceholder(hoursPlaceholder).click();
-    await this.page.getByPlaceholder(hoursPlaceholder).fill(hoursValue);
-  }
-
-  async fillDescription(descriptionTextbox, description) {
-    const textbox = this.page.getByRole('textbox', { name: descriptionTextbox });
-    await textbox.click();
-    await textbox.fill(description);
-  }
-
-  async saveAndClose(saveCloseButton) {
-    await this.page.getByRole('button', { name: saveCloseButton }).click();
-  }
-
-  getSuccessMessage(alertRole) {
-    return this.page.getByRole(alertRole);
-  }
-  async openServiceReportsMenu(menuLabel) {
-    await this.page.getByLabel(menuLabel, { exact: true }).click();
-  }
-
-  async clickFilterByText(filterLocator, filterText) {
-  const regexPattern = filterText.startsWith('/') && filterText.endsWith('/')
-    ? filterText.slice(1, -1) // Remove slashes if present
-    : filterText;
-  await this.page.locator(filterLocator).filter({ hasText: new RegExp(regexPattern) }).first().click();
-}
-
-
-  async openReportByTitle(reportTitle) {
-    await this.page.getByText(reportTitle).click();
-  }
-
-  async clickAddMaterialsExpenses(addMaterialsButton) {
-    await this.page.getByRole('button', { name: addMaterialsButton }).click();
-  }
-
- async selectExpenseItem(itemCombobox, itemOption) {
-  await this.page.getByRole('combobox', { name: itemCombobox }).first().click();
-  // Only search for the item in an actual dropdown (listbox)
-  await this.page.getByRole('listbox').getByText(itemOption, { exact: true }).click();
-}
-
-
-  async fillExpenseQuantity(quantityPlaceholder, quantityValue) {
-    await this.page.getByPlaceholder(quantityPlaceholder).click();
-    await this.page.getByPlaceholder(quantityPlaceholder).fill(quantityValue);
-  }
-
-  async fillDescription(descriptionTextbox, description) {
-    const textbox = this.page.getByRole('textbox', { name: descriptionTextbox });
-    await textbox.click();
-    await textbox.fill(description);
-  }
-
-  async saveAndClose(saveCloseButton) {
-    await this.page.getByRole('button', { name: saveCloseButton }).click();
-  }
-
-  getSuccessMessageInRoot(rootLocator) {
-    return this.page.locator(rootLocator);
-  }
-  async openServiceReportsMenu(menuLabel) {
-    await this.page.getByLabel(menuLabel, { exact: true }).click();
-  }
+  } 
 
   async clickFilterByText(filterLocator, filterText) {
     await this.page.locator(filterLocator).filter({ hasText: new RegExp(filterText) }).first().click();
@@ -136,4 +57,56 @@ export class ServiceReportsPage {
   getSuccessMessage(alertRole) {
     return this.page.getByRole(alertRole);
   }
+  async clickAddWorkLog(addWorkLogButton) {
+  await this.page.getByRole('button', { name: addWorkLogButton }).click();
+}
+
+async fillWorkHours(hoursPlaceholder, workHours) {
+  await this.page.getByPlaceholder(hoursPlaceholder).click();
+  await this.page.getByPlaceholder(hoursPlaceholder).fill(workHours);
+}
+
+async fillWorkLogDescription(descriptionTextbox, workLogDescription) {
+  const textbox = this.page.getByRole('textbox', { name: descriptionTextbox });
+  await textbox.click();
+  await textbox.fill(workLogDescription);
+}
+
+async clickSaveWorkLog(saveButton) {
+  await this.page.getByRole('button', { name: saveButton }).click();
+}
+
+getWorkLogSuccessMessage(successSelector) {
+  return this.page.locator(successSelector);
+}
+async clickAddMaterialsLog(addMaterialsLogButton) {
+  await this.page.getByRole('button', { name: addMaterialsLogButton }).click();
+}
+
+async selectMaterial(materialCombobox, materialOption) {
+  await this.page.getByRole('combobox', { name: materialCombobox }).first().click();
+  await this.page.getByRole('option', { name: materialOption, exact: true }).click();
+}
+
+
+async fillMaterialQuantity(quantityPlaceholder, materialQuantity) {
+  await this.page.getByPlaceholder(quantityPlaceholder).click();
+  await this.page.getByPlaceholder(quantityPlaceholder).fill(materialQuantity);
+}
+
+async fillLogDescription(descriptionTextbox, logDescription) {
+  const textbox = this.page.getByRole('textbox', { name: descriptionTextbox });
+  await textbox.click();
+  await textbox.fill(logDescription);
+}
+
+async clickSaveMaterialsLog(saveButton) {
+  await this.page.getByRole('button', { name: saveButton }).click();
+}
+
+getMaterialsLogSuccessMessage(successSelector) {
+  return this.page.locator(successSelector);
+}
+
+
 }
