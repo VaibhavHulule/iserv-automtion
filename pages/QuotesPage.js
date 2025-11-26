@@ -1,135 +1,150 @@
 export class QuotesPage {
   constructor(page) {
-    this.page = page;
+    this.page=page;
+
+    // ---------- MAIN NAV ----------
+    this.menuLabel=(label)=>page.getByLabel(label,{exact:true});
+
+    // ---------- BUTTONS ----------
+    this.roleButton=(btn)=>page.getByRole('button',{name:btn});
+    this.nextButton=(btn)=>page.getByRole('button',{name:btn});
+    this.saveItemButton=(btn)=>page.getByRole('button',{name:btn});
+    this.saveAndSendButton=(btn)=>page.getByRole('button',{name:btn});
+    this.overrideApprovalButton=(btn)=>page.getByRole('button',{name:btn});
+    this.approveButton=(btn)=>page.getByRole('button',{name:btn});
+
+    // ---------- COMBOBOXES & OPTIONS ----------
+    this.combobox=(name)=>page.getByRole('combobox',{name});
+    this.option=(value)=>page.getByRole('option',{name:value});
+    this.listboxText=(text)=>page.getByRole('listbox').getByText(text);
+
+    // ---------- TEXTBOXES & PLACEHOLDERS ----------
+    this.textbox=(name)=>page.getByRole('textbox',{name});
+    this.placeholder=(ph)=>page.getByPlaceholder(ph);
+
+    // ---------- GRID & DIALOGS ----------
+    this.gridcell=(cell)=>page.getByRole('gridcell',{name:cell});
+    this.scopeAutocomplete=(locator)=>page.locator(locator);
+    this.dialogText=(text)=>page.getByText(text);
+
+    // ---------- SUCCESS MSG ----------
+    this.successMsg=(role)=>page.getByRole(role);
+
+    // ---------- OTHER LOCATORS ----------
+    this.canvas=page.locator('canvas');
+
+    // ---------- QUOTE OPEN ----------
+    this.quoteById=(id)=>page.getByText(id);
   }
 
-  // Open Quotes menu using label
+  // ---------- MENU ----------
   async openQuotesMenu(menuLabel) {
-    await this.page.getByLabel(menuLabel, { exact: true }).click();
+    await this.menuLabel(menuLabel).click();
   }
 
-  // Click Add Quote button
+  // ---------- CREATE QUOTE ----------
   async clickAddQuote(addQuoteButton) {
-    await this.page.getByRole('button', { name: addQuoteButton }).click();
+    await this.roleButton(addQuoteButton).click();
   }
 
-  // Select Quote Type from combobox
   async selectQuoteType(quoteTypeCombobox, quoteTypeOption) {
-    await this.page.getByRole('combobox', { name: quoteTypeCombobox }).click();
-    await this.page.getByRole('option', { name: quoteTypeOption }).click();
+    await this.combobox(quoteTypeCombobox).click();
+    await this.option(quoteTypeOption).click();
   }
 
-  // Fill Quote Name textbox
   async fillQuoteName(nameTextbox, quoteName) {
-    const textbox = this.page.getByRole('textbox', { name: nameTextbox });
-    await textbox.click();
-    await textbox.fill(quoteName);
+    await this.textbox(nameTextbox).click();
+    await this.textbox(nameTextbox).fill(quoteName);
   }
 
-  // Pick date from date picker gridcell
   async pickDate(chooseDateButton, dateGridcell) {
-    await this.page.getByRole('button', { name: chooseDateButton }).click();
-    await this.page.getByRole('gridcell', { name: dateGridcell }).click();
+    await this.roleButton(chooseDateButton).click();
+    await this.gridcell(dateGridcell).click();
   }
 
-  // Select ticket from dropdown
   async selectTicket(ticketCombobox, ticketOption) {
-    await this.page.getByRole('combobox', { name: ticketCombobox }).click();
-    await this.page.getByRole('option', { name: ticketOption }).click();
+    await this.combobox(ticketCombobox).click();
+    await this.option(ticketOption).click();
   }
 
-  // Fill description field
   async fillDescription(descriptionTextbox, description) {
-    const textbox = this.page.getByRole('textbox', { name: descriptionTextbox });
-    await textbox.click();
-    await textbox.fill(description);
+    await this.textbox(descriptionTextbox).click();
+    await this.textbox(descriptionTextbox).fill(description);
   }
 
-  // Click Next button
   async clickNext(nextButton) {
-    await this.page.getByRole('button', { name: nextButton }).click();
+    await this.nextButton(nextButton).click();
   }
 
-  // Add Scope Item (scope modal flow)
+  // ---------- SCOPE ITEM ----------
   async addScopeItem(addScopeItemButton, scopeAutocompleteLocator, scopeOption, saveScopeButton) {
-    await this.page.getByRole('button', { name: addScopeItemButton }).click();
-    await this.page.locator(scopeAutocompleteLocator).click();
-    await this.page.getByText(scopeOption).click();
-    await this.page.getByRole('button', { name: saveScopeButton }).click();
+    await this.roleButton(addScopeItemButton).click();
+    await this.scopeAutocomplete(scopeAutocompleteLocator).click();
+    await this.dialogText(scopeOption).click();
+    await this.saveItemButton(saveScopeButton).click();
   }
 
-  // Click Add Item button
   async addItem(addItemButton) {
-    await this.page.getByRole('button', { name: addItemButton }).click();
+    await this.roleButton(addItemButton).click();
   }
 
-  // Select Line Item
   async selectItem(itemCombobox, itemOptionText) {
-    await this.page.getByRole('combobox', { name: itemCombobox }).click();
-    await this.page.getByText(itemOptionText).click();
+    await this.combobox(itemCombobox).click();
+    await this.dialogText(itemOptionText).click();
   }
 
-  // Fill rate input
   async fillRate(ratePlaceholder, rateValue) {
-    await this.page.getByPlaceholder(ratePlaceholder).click();
-    await this.page.getByPlaceholder(ratePlaceholder).fill(rateValue);
+    await this.placeholder(ratePlaceholder).click();
+    await this.placeholder(ratePlaceholder).fill(rateValue);
   }
 
-  // Fill quantity input
   async fillQty(qtyPlaceholder, qtyValue) {
-    await this.page.getByPlaceholder(qtyPlaceholder).fill(qtyValue);
+    await this.placeholder(qtyPlaceholder).fill(qtyValue);
   }
 
-  // Save item inside dialog
   async saveItem(saveItemButton) {
-    await this.page.getByRole('button', { name: saveItemButton }).click();
+    await this.saveItemButton(saveItemButton).click();
   }
 
-  // Perform multiple canvas clicks
   async canvasClicks(clicks) {
-    for (const pos of clicks) {
-      await this.page.locator('canvas').click({ position: pos });
+    for(const pos of clicks) {
+      await this.canvas.click({position:pos});
     }
   }
 
-  // Save & Send Quote
   async saveAndSend(saveAndSendButton) {
-    await this.page.getByRole('button', { name: saveAndSendButton }).click();
+    await this.saveAndSendButton(saveAndSendButton).click();
   }
 
-  // Success message locator
   getSuccessMessage(alertRole) {
-    return this.page.getByRole(alertRole);
+    return this.successMsg(alertRole);
   }
 
-  // Add Resource (resource modal flow)
+  // ---------- RESOURCE ITEM ----------
   async addResource(addResourceButton, openButton, resourceListText, resourceSaveButton) {
-    await this.page.getByRole('button', { name: addResourceButton }).click();
-    await this.page.getByRole('button', { name: openButton }).click();
-    await this.page.getByRole('listbox').getByText(resourceListText).click();
-    await this.page.getByRole('button', { name: resourceSaveButton }).click();
+    await this.roleButton(addResourceButton).click();
+    await this.roleButton(openButton).click();
+    await this.listboxText(resourceListText).click();
+    await this.roleButton(resourceSaveButton).click();
   }
 
-  // Add Item using dialog flow
+  // ---------- ADD ITEM DIALOG ----------
   async addItemViaDialog(addItemButton, openButton, itemOptionText, itemSaveButton) {
-    await this.page.getByRole('button', { name: addItemButton }).click();
-    await this.page.getByRole('button', { name: openButton }).click();
-    await this.page.getByText(itemOptionText).click();
-    await this.page.getByRole('button', { name: itemSaveButton }).click();
+    await this.roleButton(addItemButton).click();
+    await this.roleButton(openButton).click();
+    await this.dialogText(itemOptionText).click();
+    await this.roleButton(itemSaveButton).click();
   }
 
-  // Open a specific Quote by ID
   async openQuoteById(quoteIdText) {
-    await this.page.getByText(quoteIdText).click();
+    await this.quoteById(quoteIdText).click();
   }
 
-  // Click Override Approval
   async clickOverrideApproval(overrideApprovalButton) {
-    await this.page.getByRole('button', { name: overrideApprovalButton }).click();
+    await this.overrideApprovalButton(overrideApprovalButton).click();
   }
 
-  // Click Approve button
   async clickApprove(approveButton) {
-    await this.page.getByRole('button', { name: approveButton }).click();
+    await this.approveButton(approveButton).click();
   }
 }
