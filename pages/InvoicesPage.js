@@ -1,105 +1,119 @@
 export class InvoicesPage {
   constructor(page) {
     this.page = page;
+
+    // ---------- MAIN NAV ----------
+    this.menuLabel = (label) => page.getByLabel(label, { exact: true });
+
+    // ---------- BUTTONS ----------
+    this.roleButton = (btn) => page.getByRole('button', { name: btn });
+    this.saveAndSendButton = (btn) => page.getByRole('button', { name: btn });
+    this.nextButton = (btn) => page.getByRole('button', { name: btn });
+
+    // ---------- COMBOBOXES & OPTIONS ----------
+    this.combobox = (name) => page.getByRole('combobox', { name });
+    this.option = (value) => page.getByRole('option', { name: value });
+
+    // ---------- TEXTBOXES & PLACEHOLDERS ----------
+    this.textbox = (name) => page.getByRole('textbox', { name });
+    this.placeholder = (ph) => page.getByPlaceholder(ph);
+
+    // ---------- GRID & DATE PICKER ----------
+    this.gridcell = (cell) => page.getByRole('gridcell', { name: cell });
+
+    // ---------- GENERAL LOCATORS ----------
+    this.textByContent = (content) => page.getByText(content);
+
+    // ---------- CANVAS (for signature, etc.) ----------
+    this.canvas = () => page.locator('canvas');
+
+    // ---------- SUCCESS MESSAGE ----------
+    this.successMsg = (msg) => page.getByText(msg);
+    this.successRoleMsg = (role) => page.getByRole(role);
+
+    // ---------- TABLE ROWGROUP ----------
+    this.rowgroupByRole = (role) => page.getByRole(role);
   }
 
-  // Open invoices menu using label
+  // ---------- MENU ----------
   async openInvoicesMenu(menuLabel) {
-    await this.page.getByLabel(menuLabel, { exact: true }).click();
+    await this.menuLabel(menuLabel).click();
   }
 
-  // Open invoice by clicking invoice title text
+  // ---------- INVOICE WORKFLOW ----------
   async openInvoiceByTitle(invoiceTitle) {
-    await this.page.getByText(invoiceTitle).click();
+    await this.textByContent(invoiceTitle).click();
   }
 
-  // Click "Create Invoice" button
   async clickCreateInvoice(createInvoiceButton) {
-    await this.page.getByRole('button', { name: createInvoiceButton }).click();
+    await this.roleButton(createInvoiceButton).click();
   }
 
-  // Select ticket from dropdown
   async selectTicket(ticketCombobox, ticketOption) {
-    await this.page.getByRole('combobox', { name: ticketCombobox }).click();
-    await this.page.getByRole('option', { name: ticketOption }).click();
+    await this.combobox(ticketCombobox).click();
+    await this.option(ticketOption).click();
   }
 
-  // Select service report from dropdown
   async selectServiceReport(serviceReportCombobox, serviceReportOption) {
-    await this.page.getByRole('combobox', { name: serviceReportCombobox }).click();
-    await this.page.getByRole('option', { name: serviceReportOption }).click();
+    await this.combobox(serviceReportCombobox).click();
+    await this.option(serviceReportOption).click();
   }
 
-  // Pick a date from date picker
   async pickDate(chooseDateButton, dateGridcell) {
-    await this.page.getByRole('button', { name: chooseDateButton }).click();
-    await this.page.getByRole('gridcell', { name: dateGridcell }).click();
+    await this.roleButton(chooseDateButton).click();
+    await this.gridcell(dateGridcell).click();
   }
 
-  // Select billing address from dropdown
   async selectBillingAddress(billingAddressCombobox, billingAddressOption) {
-    await this.page.getByRole('combobox', { name: billingAddressCombobox }).click();
-    await this.page.getByRole('option', { name: billingAddressOption }).click();
+    await this.combobox(billingAddressCombobox).click();
+    await this.option(billingAddressOption).click();
   }
 
-  // Fill PO number input field
   async fillPONumber(poNumberTextbox, poNumber) {
-    const textbox = this.page.getByRole('textbox', { name: poNumberTextbox });
-    await textbox.click();
-    await textbox.fill(poNumber);
+    await this.textbox(poNumberTextbox).click();
+    await this.textbox(poNumberTextbox).fill(poNumber);
   }
 
-  // Fill notes field
   async fillNotes(notesTextbox, notes) {
-    const textbox = this.page.getByRole('textbox', { name: notesTextbox });
-    await textbox.click();
-    await textbox.fill(notes);
+    await this.textbox(notesTextbox).click();
+    await this.textbox(notesTextbox).fill(notes);
   }
 
-  // Click 'Next' button
   async clickNext(nextButton) {
-    await this.page.getByRole('button', { name: nextButton }).click();
+    await this.nextButton(nextButton).click();
   }
 
-  // Perform multiple canvas clicks
   async canvasClicks(canvasClicks) {
     for (const pos of canvasClicks) {
-      await this.page.locator('canvas').click({ position: pos });
+      await this.canvas().click({ position: pos });
     }
   }
 
-  // Click Save & Send button
   async saveAndSend(saveAndSendButton) {
-    await this.page.getByRole('button', { name: saveAndSendButton }).click();
+    await this.saveAndSendButton(saveAndSendButton).click();
   }
 
-  // Confirm send action in popup
   async confirmSend(confirmSendButton) {
-    await this.page.getByRole('button', { name: confirmSendButton }).click();
+    await this.roleButton(confirmSendButton).click();
   }
 
-  // Click Send Invoice button
   async clickSendInvoice(sendInvoiceButton) {
-    await this.page.getByRole('button', { name: sendInvoiceButton }).click();
+    await this.roleButton(sendInvoiceButton).click();
   }
 
-  // Choose "Send with Supporting" option
   async selectSendWithSupporting(sendWithSupportingOption) {
-    await this.page.getByText(sendWithSupportingOption).click();
+    await this.textByContent(sendWithSupportingOption).click();
   }
 
-  // Wait for a success message to appear
   async waitForSuccessMessage(successMessage) {
-    await this.page.getByText(successMessage).click();
+    await this.successMsg(successMessage).click();
   }
 
-  // Get success message locator (for expect check)
   getSuccessText(successMessage) {
-    return this.page.getByText(successMessage);
+    return this.successMsg(successMessage);
   }
 
-  // Return rowgroup section (table rows)
   getRowgroup(rowgroupRole) {
-    return this.page.getByRole(rowgroupRole);
+    return this.rowgroupByRole(rowgroupRole);
   }
 }

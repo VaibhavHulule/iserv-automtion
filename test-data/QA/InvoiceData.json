@@ -3,9 +3,9 @@
     "menuLabel": "Invoices",
     "createInvoiceButton": "Invoice",
     "ticketCombobox": "Select Ticket",
-    "ticketOption": "1125400000 - Conveyor Repair",
+    "ticketOption": "1125400000 - Data failure issue",
     "serviceReportCombobox": "Select Service Reports to Bill",
-    "serviceReportOption": "SR1125100008: SR for conveyor repair issue",
+    "serviceReportOption": "SR1125100000: SR for data",
     "chooseDateButton": "Choose date, selected date is",
     "dateGridcell": "23",
     "billingAddressCombobox": "Select Customer Billing",
@@ -25,7 +25,7 @@
   },
   "sendInvoice": {
     "menuLabel": "Invoices",
-    "invoiceTitle": "Invoice For Ticket #1125400041 - 01:45 PM",
+    "invoiceTitle": "Invoice For Ticket #1125400001 - 12:56 PM",
     "sendInvoiceButton": "Send Invoice",
     "sendWithSupportingOption": "Send Invoice with Supporting",
     "successMessage": "Invoice Sent to the Customer"
