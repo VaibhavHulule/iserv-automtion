@@ -1,201 +1,260 @@
 export class TicketPage {
-  constructor(page) { 
-    this.page = page; 
+  constructor(page) {
+    this.page=page;
+
+    // ---------- MENU ----------
+    this.ticketsMenu=(menuLabel)=>page.getByLabel(menuLabel,{exact:true});
+
+    // ---------- CREATE TICKET ----------
+    this.newTicketBtn=(buttonName)=>page.getByRole('button',{name:buttonName});
+    this.customerCombo=(comboName)=>page.getByRole('combobox',{name:comboName});
+    this.comboOption=(optionName)=>page.getByRole('option',{name:optionName});
+    this.ticketTitleTextbox=page.getByRole('textbox');
+    this.ticketDescription=(selector)=>page.locator(selector);
+
+    // ---------- SUBMIT & RESULT ----------
+    this.submitBtn=(buttonName)=>page.getByRole('button',{name:buttonName});
+    this.successMsg=(alertRole)=>page.getByRole(alertRole);
+    this.okBtn=(okButton)=>page.getByRole('button',{name:okButton});
+
+    // ---------- TICKET LIST ----------
+    this.ticketByTitle=(title)=>page.getByText(title).first();
+    this.ticketByNumber=(number)=>page.getByText(number,{exact:true});
+
+    // ---------- UPDATE STATUS ----------
+    this.statusLabel=(label)=>page.getByLabel(label);
+    this.statusOption=(option)=>page.getByText(option,{exact:true});
+
+    // ---------- ASSIGNEE ----------
+    this.editAssigneeBtn=(index)=>page.getByRole('button',{name:'Edit'}).nth(index);
+    this.assigneeCombo=(combo)=>page.getByRole('combobox',{name:combo});
+    this.assigneeOption=(option)=>page.getByRole('option',{name:option});
+    this.saveBtn=(buttonName)=>page.getByRole('button',{name:buttonName});
+
+    // ---------- MANAGE VIEW ----------
+    this.manageViewBtn=(buttonName)=>page.getByRole('button',{name:buttonName});
+    this.groupByCombo=(comboName)=>page.getByRole('combobox',{name:comboName});
+    this.groupByOption=(optionName)=>page.getByRole('option',{name:optionName});
+    this.saveManageViewBtn=(buttonName)=>page.getByRole('button',{name:buttonName,exact:true});
+
+    // ---------- MANAGE COLUMNS ----------
+    this.columnsCombo=(columnsCombobox)=>page.getByRole('combobox',{name:columnsCombobox});
+    this.columnOption=(optionName)=>page.getByRole('option',{name:optionName});
+    this.columnCheckbox=(optionName)=>this.columnOption(optionName).getByRole('checkbox');
+
+    // ---------- VIEW SWITCH ----------
+    this.boardViewBtn=(buttonName)=>page.getByRole('button',{name:buttonName});
+    this.tableViewBtn=(buttonName)=>page.getByRole('button',{name:buttonName});
+
+    // ---------- COLUMN FILTER ----------
+    this.customerColumnMenu=(ariaLabel)=>page.getByLabel(ariaLabel,{exact:true});
+    this.customerColumnHeader=(headerText,headerIndex)=>
+      page.locator('div')
+        .filter({hasText:new RegExp(`^${headerText}$`)})
+        .nth(headerIndex);
+
+    this.filterDialog=(filterText)=>page.getByText(filterText);
+    this.filterTextbox=(textboxName)=>page.getByRole('textbox',{name:textboxName});
+
+    // ---------- ATTACHMENTS ----------
+    this.attachmentsTab=(tabLabel,tabText)=>page.getByLabel(tabLabel).getByText(tabText);
+    this.attachmentBtn=(buttonLabel)=>page.getByRole('button',{name:buttonLabel});
+    this.dropRegion=(dropText)=>page.getByText(dropText);
+    this.fileInput=page.locator('input[type="file"]');
+    this.uploadBtn=(uploadButton)=>page.getByRole('button',{name:uploadButton});
+
+    // ---------- THREADS ----------
+    this.threadsTab=(tabLabel,tabText)=>page.getByLabel(tabLabel).getByText(tabText);
+    this.noteEditor=(selector)=>page.locator(selector);
+    this.postNoteBtn=(postButton)=>page.getByRole('button',{name:postButton});
   }
 
   // ---------- MENU ----------
   async openTicketsMenu(menuLabel) {
-    await this.page.getByLabel(menuLabel, { exact: true }).click();
+    await this.ticketsMenu(menuLabel).click();
   }
 
   // ---------- CREATE TICKET ----------
   async clickNewTicket(buttonName) {
-    await this.page.getByRole('button', { name: buttonName }).click();
+    await this.newTicketBtn(buttonName).click();
   }
 
-  async selectCustomer(customerCombo, customer) {
-    await this.page.getByRole('combobox', { name: customerCombo }).click();
-    await this.page.getByRole('option', { name: customer }).click();
+  async selectCustomer(customerCombo,customer) {
+    await this.customerCombo(customerCombo).click();
+    await this.comboOption(customer).click();
   }
 
-  async selectUser(userCombo, userOption) {
-    await this.page.getByRole('combobox', { name: userCombo }).click();
-    await this.page.getByRole('option', { name: userOption }).click();
+  async selectUser(userCombo,userOption) {
+    await this.customerCombo(userCombo).click();
+    await this.comboOption(userOption).click();
   }
 
-  async selectEquipment(equipmentCombo, equipmentOption) {
-    await this.page.getByRole('combobox', { name: equipmentCombo }).click();
-    await this.page.getByRole('option', { name: equipmentOption }).click();
+  async selectEquipment(equipmentCombo,equipmentOption) {
+    await this.customerCombo(equipmentCombo).click();
+    await this.comboOption(equipmentOption).click();
   }
 
-  async selectAssignee(assigneeCombo, assigneeOption) {
-    await this.page.getByRole('combobox', { name: assigneeCombo }).click();
-    await this.page.getByRole('option', { name: assigneeOption }).click();
+  async selectAssignee(assigneeCombo,assigneeOption) {
+    await this.assigneeCombo(assigneeCombo).click();
+    await this.assigneeOption(assigneeOption).click();
   }
 
   async openDatePicker(dateButton) {
-    await this.page.getByRole('button', { name: dateButton }).click();
+    await this.newTicketBtn(dateButton).click();
   }
 
   async pickDate(date) {
-    await this.page.getByRole('gridcell', { name: String(date) }).click();
+    await this.page.getByRole('gridcell',{name:String(date)}).click();
   }
 
-  async selectPriority(priorityCombo, priorityOption) {
-    await this.page.getByRole('combobox', { name: priorityCombo }).click();
-    await this.page.getByRole('option', { name: priorityOption }).click();
+  async selectPriority(priorityCombo,priorityOption) {
+    await this.customerCombo(priorityCombo).click();
+    await this.comboOption(priorityOption).click();
   }
 
   async enterTicketTitle(ticketTitle) {
-    const textbox = this.page.getByRole('textbox');
-    await textbox.click();
-    await textbox.fill(ticketTitle);
+    await this.ticketTitleTextbox.click();
+    await this.ticketTitleTextbox.fill(ticketTitle);
   }
 
-  async enterTicketDescription(descriptionSelector, description) {
-    await this.page.locator(descriptionSelector).click();
-    await this.page.locator(descriptionSelector).fill(description);
+  async enterTicketDescription(descriptionSelector,description) {
+    await this.ticketDescription(descriptionSelector).click();
+    await this.ticketDescription(descriptionSelector).fill(description);
   }
 
   async submit(buttonName) {
-    await this.page.getByRole('button', { name: buttonName }).click();
+    await this.submitBtn(buttonName).click();
   }
 
   getSuccessMessage(alertRole) {
-    return this.page.getByRole(alertRole);
+    return this.successMsg(alertRole);
   }
 
   async clickOK(okButton) {
-    await this.page.getByRole('button', { name: okButton }).click();
+    await this.okBtn(okButton).click();
   }
 
   // ---------- TICKET LIST ----------
   async openTicketByTitle(ticketTitle) {
-    await this.page.getByText(ticketTitle).first().click();
+    await this.ticketByTitle(ticketTitle).click();
   }
 
   async openTicketByNumber(ticketNumber) {
-    await this.page.getByText(ticketNumber, { exact: true }).click();
+    await this.ticketByNumber(ticketNumber).click();
   }
 
   // ---------- UPDATE STATUS ----------
-  async changeStatus(statusLabel, statusOption) {
-    await this.page.getByLabel(statusLabel).click();
-    await this.page.getByText(statusOption, { exact: true }).click();
+  async changeStatus(statusLabel,statusOption) {
+    await this.statusLabel(statusLabel).click();
+    await this.statusOption(statusOption).click();
   }
 
   // ---------- EDIT ASSIGNEE ----------
   async clickEditAssignee(editBtnIndex) {
-    await this.page.getByRole('button', { name: 'Edit' }).nth(editBtnIndex).click();
+    await this.editAssigneeBtn(editBtnIndex).click();
   }
 
-  async changeAssignee(assigneeCombobox, assigneeOption) {
-    await this.page.getByRole('combobox', { name: assigneeCombobox }).click();
-    await this.page.getByRole('option', { name: assigneeOption }).click();
+  async changeAssignee(assigneeCombobox,assigneeOption) {
+    await this.assigneeCombo(assigneeCombobox).click();
+    await this.assigneeOption(assigneeOption).click();
   }
 
   async saveTicket(buttonName) {
-    await this.page.getByRole('button', { name: buttonName }).click();
+    await this.saveBtn(buttonName).click();
   }
 
   // ---------- MANAGE VIEW ----------
   async clickManageView(buttonName) {
-    await this.page.getByRole('button', { name: buttonName }).click();
+    await this.manageViewBtn(buttonName).click();
   }
 
   async openGroupByCombobox(comboboxName) {
-    await this.page.getByRole('combobox', { name: comboboxName }).click();
+    await this.groupByCombo(comboboxName).click();
   }
 
   async selectGroupByOption(optionName) {
-    await this.page.getByRole('option', { name: optionName }).click();
+    await this.groupByOption(optionName).click();
   }
 
   async saveManageView(buttonName) {
-    await this.page.getByRole('button', { name: buttonName, exact: true }).click();
+    await this.saveManageViewBtn(buttonName).click();
   }
 
   // ---------- MANAGE COLUMNS ----------
   async openColumnsCombobox(columnsCombobox) {
-    await this.page.getByRole('combobox', { name: columnsCombobox }).click();
+    await this.columnsCombo(columnsCombobox).click();
   }
 
-  async toggleColumnCheckbox(optionName, shouldCheck = true) {
-    const option = this.page.getByRole('option', { name: optionName });
-    const checkbox = option.getByRole('checkbox');
-    if (shouldCheck) {
-      await checkbox.check();
-    } else {
-      await checkbox.uncheck();
-    }
+  async toggleColumnCheckbox(optionName,shouldCheck=true) {
+    const checkbox=this.columnCheckbox(optionName);
+    if(shouldCheck) { await checkbox.check(); }
+    else { await checkbox.uncheck(); }
   }
 
   async clickColumnOption(optionName) {
-    await this.page.getByRole('option', { name: optionName }).click();
+    await this.columnOption(optionName).click();
   }
 
   // ---------- VIEW SWITCH ----------
   async switchToBoardView(buttonName) {
-    await this.page.getByRole('button', { name: buttonName }).click();
+    await this.boardViewBtn(buttonName).click();
   }
 
   async switchToTableView(buttonName) {
-    await this.page.getByRole('button', { name: buttonName }).click();
+    await this.tableViewBtn(buttonName).click();
   }
 
   // ---------- COLUMN FILTER ----------
   async openCustomerColumnMenu(ariaLabel) {
-    await this.page.getByLabel(ariaLabel, { exact: true }).click();
+    await this.customerColumnMenu(ariaLabel).click();
   }
 
-  async openCustomerColumnHeader(headerText, headerIndex) {
-    await this.page.locator('div')
-      .filter({ hasText: new RegExp(`^${headerText}$`) })
-      .nth(headerIndex)
-      .click();
+  async openCustomerColumnHeader(headerText,headerIndex) {
+    await this.customerColumnHeader(headerText,headerIndex).click();
   }
 
   async openFilterDialog(filterText) {
-    await this.page.getByText(filterText).click();
+    await this.filterDialog(filterText).click();
   }
 
-  async fillFilterValue(textboxName, filterValue) {
-    await this.page.getByRole('textbox', { name: textboxName }).click();
-    await this.page.getByRole('textbox', { name: textboxName }).fill(filterValue);
+  async fillFilterValue(textboxName,filterValue) {
+    const textbox=this.filterTextbox(textboxName);
+    await textbox.click();
+    await textbox.fill(filterValue);
   }
 
   // ---------- ATTACHMENTS ----------
-  async goToAttachmentsTab(tabLabel, tabText) {
-    await this.page.getByLabel(tabLabel).getByText(tabText).click();
+  async goToAttachmentsTab(tabLabel,tabText) {
+    await this.attachmentsTab(tabLabel,tabText).click();
   }
 
   async clickAttachmentButton(buttonLabel) {
-    await this.page.getByRole('button', { name: buttonLabel }).click();
+    await this.attachmentBtn(buttonLabel).click();
   }
 
   async activateDropRegion(dropText) {
-    await this.page.getByText(dropText).click();
+    await this.dropRegion(dropText).click();
   }
 
   async uploadAttachment(filePath) {
-    await this.page.locator('input[type="file"]').setInputFiles(filePath);
+    await this.fileInput.setInputFiles(filePath);
   }
 
   async clickUpload(uploadButton) {
-    await this.page.getByRole('button', { name: uploadButton }).click();
+    await this.uploadBtn(uploadButton).click();
   }
 
   // ---------- THREADS ----------
-  async goToThreadsTab(tabLabel, tabText) {
-    await this.page.getByLabel(tabLabel).getByText(tabText).click();
+  async goToThreadsTab(tabLabel,tabText) {
+    await this.threadsTab(tabLabel,tabText).click();
   }
 
-  async fillNoteEditor(selector, noteText) {
-    await this.page.locator(selector).click();
-    await this.page.locator(selector).fill(noteText);
+  async fillNoteEditor(selector,noteText) {
+    await this.noteEditor(selector).click();
+    await this.noteEditor(selector).fill(noteText);
   }
 
   async postInternalNote(postButton) {
-    await this.page.getByRole('button', { name: postButton }).click();
+    await this.postNoteBtn(postButton).click();
   }
 }

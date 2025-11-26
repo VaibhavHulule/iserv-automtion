@@ -8,7 +8,7 @@
     "userCombo": "Select User",
     "userOption": "Alice Smith",
     "equipmentCombo": "Select Provisioned Equipment",
-    "equipmentOption": "Test Family: Serial # 765432",
+    "equipmentOption": "Conveyor: Serial # ACME-1001",
     "assigneeCombo": "Select Assignee",
     "assigneeOption": "Carlos Silva",
     "dateButton": "Choose date, selected date is",
@@ -92,7 +92,7 @@
   "uploadAttachment": {
     "menuLabel": "Tickets",
     "tableViewButton": "Table View",
-    "ticketNumber": "TCT-ACME400091",
+    "ticketNumber": "1125400009",
     "attachmentsTabLabel": "Attachments",
     "attachmentsTabText": "Attachments",
     "attachmentButton": "Attachment",
@@ -104,7 +104,7 @@
   "postInternalNotes": {
     "menuLabel": "Tickets",
     "tableViewButton": "Table View",
-    "ticketNumber": "TCT-ACME400091",
+    "ticketNumber": "1125400001",
     "threadsTabLabel": "Threads",
     "threadsTabText": "Threads",
     "editorSelector": ".jodit-wysiwyg",
