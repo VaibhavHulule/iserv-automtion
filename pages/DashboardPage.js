@@ -1,25 +1,33 @@
 export class DashboardPage {
   constructor(page) {
-    this.page = page;
+    this.page=page;
+
+    // Notification bell main menu (label and menu role are parametrized for robustness)
+    this.notificationsLabelMenu=(label,role)=>page.getByLabel(label).getByRole(role);
+
+    // Tabs in the notifications panel
+    this.notificationsTab=(tabName)=>page.getByRole('tab',{name:tabName});
+
+    // Close notifications drawer/popup
+    this.closeNotificationsBtn=(buttonName)=>page.getByRole('button',{name:buttonName});
+
+    // "My Tickets" link or widget
+    this.myTicketsTab=(tabText)=>page.getByText(tabText,{exact:true});
   }
 
-  // Opens the notifications menu (bell icon or menu inside a label)
-  async openNotificationsMenu(menuLabel, menuButtonRole) {
-    await this.page.getByLabel(menuLabel).getByRole(menuButtonRole).click();
+  async openNotificationsMenu(menuLabel,menuButtonRole) {
+    await this.notificationsLabelMenu(menuLabel,menuButtonRole).click();
   }
 
-  // Switches to the "All" tab inside notifications panel
-  async switchToAllTab(allTab) {
-    await this.page.getByRole('tab', { name: allTab }).click();
+  async switchToAllTab(allTabName) {
+    await this.notificationsTab(allTabName).click();
   }
 
-  // Closes the notifications popup/drawer
-  async closeNotifications(closeButton) {
-    await this.page.getByRole('button', { name: closeButton }).click();
+  async closeNotifications(closeButtonName) {
+    await this.closeNotificationsBtn(closeButtonName).click();
   }
 
-  // Navigates to "My Tickets" from Dashboard widgets
-  async goToMyTickets(ticketsTab) {
-    await this.page.getByText(ticketsTab, { exact: true }).click();
+  async goToMyTickets(ticketsTabText) {
+    await this.myTicketsTab(ticketsTabText).click();
   }
 }
