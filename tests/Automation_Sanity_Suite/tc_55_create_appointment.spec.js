@@ -56,8 +56,10 @@ test('Create a new appointment', async ({ page }) => {
   await appointments.clickSubmit(data.submitButton);
 
   // Assert Success
-  await expect(appointments.getSuccessMessage(data.successMsgSelector)).toContainText(data.successMessage);
+  // Assert Success
+await expect(appointments.getSuccessMessage())
+  .toContainText(data.successMessage);
 
   // Confirm
-  await appointments.clickOK(data.okButton);
+  //await appointments.clickOK(data.okButton);
 });

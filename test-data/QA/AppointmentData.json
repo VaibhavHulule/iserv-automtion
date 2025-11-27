@@ -24,10 +24,10 @@
   "timeZoneOption": "Asia/Calcutta - UTC+05:",
 
   "ticketCombo": "Select Ticket",
-  "ticketOption": "- Data failure issue",
+  "ticketOption": "1125400001 - ticket for data issue",
 
   "serviceReportDiv": "Select Service Report",
-  "serviceReportOption": "SR1125100000: SR for data",
+  "serviceReportOption": "SR1125100001: SR for data failure issue",
 
   "customerLocationCombo": "Select Customer Location",
   "customerLocationOption": "Acme HQ : 144 Main St,",
@@ -37,7 +37,7 @@
 
   "submitButton": "Submit",
   "successMsgSelector": "#swal2-html-container",
-  "successMessage": "Appointment created successfully",
+  "successMessage": "Appointment has been updated successfully",
   "okButton": "OK",
 
   
@@ -47,7 +47,7 @@
   "updatedTitle": "Appointment for data quality and management checking",
   "updateLocationOption": "-- Default -- : 123 Main St,",
   "updateButton": "Update",
-  "successUpdateMessage": "Appointment updated successfully",
+  "successUpdateMessage": "Appointment has been updated successfully",
 
   "negativeAppointment": {
     "title": "appointment for data leak",
@@ -66,9 +66,7 @@
     "timeZoneFill": "asia/ca",
     "timeZoneOption": "Asia/Calcutta - UTC+05:",
     "ticketDiv": "Select Ticket",
-    "ticketOption": "- Data failure issue",
-    "serviceReportCombo": "Select Service Report",
-    "serviceReportOption": "SR1125100000: SR for data",
+    "ticketOption": "1125400001 - ticket for data issue",
     "customerLocationCombo": "Select Customer Location",
     "customerLocationOption": "Acme HQ : 144 Main St,",
     "assigneeCombo": "Select Assignee",

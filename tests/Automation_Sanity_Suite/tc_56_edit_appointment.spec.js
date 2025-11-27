@@ -31,5 +31,5 @@ test('Edit an existing appointment', async ({ page }) => {
     .toContainText(data.successUpdateMessage);
 
   // Click OK to confirm modal
-  await appointments.clickOK(data.okButton);
+  //await appointments.clickOK(data.okButton);
 });

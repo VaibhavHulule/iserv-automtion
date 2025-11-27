@@ -1,121 +1,158 @@
 export class AppointmentsPage {
   constructor(page) {
     this.page = page;
+
+    // ---------- MAIN NAV / VIEWS ----------
+    this.appointmentsMenuByLabel = (label) => page.getByLabel(label);
+    this.listViewByLabel = (label) => page.getByLabel(label);
+    this.editAppointmentByLabel = (label) => page.getByLabel(label);
+
+    // ---------- GENERIC CONTROLS ----------
+    this.buttonByName = (name, opts) =>
+      page.getByRole('button', { name, ...opts });
+    this.textboxByLabel = (name) =>
+      page.getByRole('textbox', { name });
+    this.comboboxByLabel = (name) =>
+      page.getByRole('combobox', { name });
+    this.optionByName = (name, opts) =>
+      page.getByRole('option', { name, ...opts });
+    this.gridcellByName = (name) =>
+      page.getByRole('gridcell', { name });
+
+    this.descriptionBySelector = (selector) => page.locator(selector);
+    this.divByExactText = (text) =>
+      page.locator('div').filter({ hasText: new RegExp(`^${text}$`) });
+
+    this.listboxByIndex = (index) =>
+      page.locator('[role=listbox]').nth(index);
+
+    this.successMessageBySelector = (selector) => page.locator(selector);
+    this.dialogByRole = (role) => page.getByRole(role);
   }
 
+  // ---------- NAVIGATION / OPEN FORMS ----------
+
   async openAppointmentsMenu(label) {
-    await this.page.getByLabel(label).click();
+    await this.appointmentsMenuByLabel(label).click();
   }
 
   async clickAddAppointment(buttonText) {
-    await this.page.getByRole('button', { name: buttonText, exact: true }).click();
+    await this.buttonByName(buttonText, { exact: true }).click();
   }
 
+  // ---------- TITLE & DESCRIPTION ----------
+
   async fillTitle(titleLabel, valueA, valueFinal) {
-    await this.page.getByRole('textbox', { name: titleLabel }).click();
-    await this.page.getByRole('textbox', { name: titleLabel }).press('CapsLock');
-    await this.page.getByRole('textbox', { name: titleLabel }).fill(valueA);
-    await this.page.getByRole('textbox', { name: titleLabel }).press('CapsLock');
-    await this.page.getByRole('textbox', { name: titleLabel }).fill(valueFinal);
+    const titleInput = this.textboxByLabel(titleLabel);
+    await titleInput.click();
+    await titleInput.press('CapsLock');
+    await titleInput.fill(valueA);
+    await titleInput.press('CapsLock');
+    await titleInput.fill(valueFinal);
   }
 
   async fillDescription(selector, valueA, valueFinal) {
-    await this.page.locator(selector).click();
-    await this.page.locator(selector).press('CapsLock');
-    await this.page.locator(selector).fill(valueA);
-    await this.page.locator(selector).press('CapsLock');
-    await this.page.locator('div').filter({ hasText: new RegExp(`^${valueA}$`) }).nth(1).fill(valueFinal);
+    const desc = this.descriptionBySelector(selector);
+    await desc.click();
+    await desc.press('CapsLock');
+    await desc.fill(valueA);
+    await desc.press('CapsLock');
+    await this.divByExactText(valueA).nth(1).fill(valueFinal);
   }
 
+  // ---------- START / END DATE-TIME ----------
+
   async selectStartDate(startDateButton, startDateGridcell, startMinutesOption, okButton) {
-  await this.page.getByLabel(startDateButton).first().click();
-  await this.page.getByRole('gridcell', { name: startDateGridcell }).click();
-  await this.page.getByRole('option', { name: startMinutesOption, exact: true }).click();
-  await this.page.getByRole('button', { name: okButton }).click();
-}
+    await this.appointmentsMenuByLabel(startDateButton).first().click();
+    await this.gridcellByName(startDateGridcell).click();
+    await this.optionByName(startMinutesOption, { exact: true }).click();
+    await this.buttonByName(okButton).click();
+  }
 
-async selectEndDate(endDateButton, endHoursOption, endMinutesOption, endPeriodOption, okButton) {
-  await this.page.getByLabel(endDateButton).nth(1).click();
+  async selectEndDate(endDateButton, endHoursOption, endMinutesOption, endPeriodOption, okButton) {
+    await this.appointmentsMenuByLabel(endDateButton).nth(1).click();
 
-  const hourListbox = this.page.locator('[role=listbox]').first();
-  await hourListbox.getByRole('option', { name: endHoursOption, exact: true }).click();
+    const hourListbox = this.listboxByIndex(0);
+    await hourListbox.getByRole('option', { name: endHoursOption, exact: true }).click();
 
-  const minuteListbox = this.page.locator('[role=listbox]').nth(1);
-  await minuteListbox.getByRole('option', { name: endMinutesOption, exact: true }).click();
+    const minuteListbox = this.listboxByIndex(1);
+    await minuteListbox.getByRole('option', { name: endMinutesOption, exact: true }).click();
 
-  const meridiemListbox = this.page.locator('[role=listbox]').nth(2);
-  await meridiemListbox.getByRole('option', { name: endPeriodOption }).click();
+    const meridiemListbox = this.listboxByIndex(2);
+    await meridiemListbox.getByRole('option', { name: endPeriodOption }).click();
 
-  await this.page.getByRole('button', { name: okButton }).click();
-}
+    await this.buttonByName(okButton).click();
+  }
 
+  // ---------- DROPDOWNS / COMBOBOXES ----------
 
   async selectTimeZone(comboBoxLabel, fillValue, optionValue) {
-    await this.page.getByRole('combobox', { name: comboBoxLabel }).click();
-    await this.page.getByRole('combobox', { name: comboBoxLabel }).fill(fillValue);
-    await this.page.getByRole('option', { name: optionValue }).click();
+    const combo = this.comboboxByLabel(comboBoxLabel);
+    await combo.click();
+    await combo.fill(fillValue);
+    await this.optionByName(optionValue).click();
   }
 
   async selectTicket(comboBoxLabel, optionValue) {
-    await this.page.getByRole('combobox', { name: comboBoxLabel }).click();
-    await this.page.getByRole('option', { name: optionValue }).click();
+    await this.comboboxByLabel(comboBoxLabel).click();
+    await this.optionByName(optionValue).click();
   }
 
   async selectServiceReport(divLabel, optionValue) {
-    await this.page.locator('div').filter({ hasText: new RegExp(`^${divLabel}$`) }).click();
-    await this.page.getByRole('option', { name: optionValue }).click();
+    await this.divByExactText(divLabel).click();
+    await this.optionByName(optionValue).click();
   }
 
   async selectCustomerLocation(comboBoxLabel, optionValue) {
-    await this.page.getByRole('combobox', { name: comboBoxLabel }).click();
-    await this.page.getByRole('option', { name: optionValue }).click();
+    await this.comboboxByLabel(comboBoxLabel).click();
+    await this.optionByName(optionValue).click();
   }
 
   async selectAssignee(comboBoxLabel, optionValue) {
-  await this.page.getByRole('combobox', { name: comboBoxLabel }).click();
-  await this.page.getByRole('option', { name: optionValue }).click();
-}
+    await this.comboboxByLabel(comboBoxLabel).click();
+    await this.optionByName(optionValue).click();
+  }
 
+  // ---------- SUBMIT / DIALOGS ----------
 
   async clickSubmit(buttonName) {
-    await this.page.getByRole('button', { name: buttonName }).click();
+    await this.buttonByName(buttonName).click();
   }
 
   getSuccessMessage(selector) {
-    return this.page.locator(selector);
+    return this.successMessageBySelector(selector);
   }
 
   async clickOK(buttonName) {
-    await this.page.getByRole('button', { name: buttonName }).click();
+    await this.buttonByName(buttonName).click();
   }
-async switchToListView(listViewLabel) {
-    await this.page.getByLabel(listViewLabel).click();
+
+  getErrorDialog(role) {
+    return this.dialogByRole(role);
+  }
+
+  // ---------- LIST VIEW / EDIT ----------
+
+  async switchToListView(listViewLabel) {
+    await this.listViewByLabel(listViewLabel).click();
   }
 
   async clickEditAppointment(editLabel) {
-    await this.page.getByLabel(editLabel).first().click();
+    await this.editAppointmentByLabel(editLabel).first().click();
   }
 
   async updateTitle(titleLabel, newTitle) {
-    await this.page.getByRole('textbox', { name: titleLabel }).click();
-    await this.page.getByRole('textbox', { name: titleLabel }).fill(newTitle);
+    const titleInput = this.textboxByLabel(titleLabel);
+    await titleInput.click();
+    await titleInput.fill(newTitle);
   }
 
   async updateCustomerLocation(comboLabel, option) {
-    await this.page.getByRole('combobox', { name: comboLabel }).click();
-    await this.page.getByRole('option', { name: option }).click();
+    await this.comboboxByLabel(comboLabel).click();
+    await this.optionByName(option).click();
   }
 
   async clickUpdate(updateButton) {
-    await this.page.getByRole('button', { name: updateButton }).click();
+    await this.buttonByName(updateButton).click();
   }
-
-  getSuccessMessage(selector) {
-    return this.page.locator(selector);
-  }
-
-getErrorDialog(role) {
-  return this.page.getByRole(role);
-}
-
 }
