@@ -14,6 +14,8 @@ test('TC_Analytics Date Filter Basic', async ({ page }) => {
   // Click Analytics button
   await analytics.openAnalytics(analyticsData.analytics.analyticsButtonName);
 
+  await analytics.openReports();
+
   // Click Select (open date picker)
   await analytics.openDatePicker(analyticsData.analytics.selectButtonName);
 

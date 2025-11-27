@@ -1,8 +1,20 @@
 export class AnalyticsPage {
   constructor(page) {
     this.page = page;
-    this.analyticsMenu = page.getByLabel('Analytics');
-    this.reportsMenu = page.getByLabel('Reports', { exact: true });
+
+    // ---------- MAIN NAV ----------
+    this.menuByLabel = (label) => page.getByLabel(label, { exact: true });
+
+    // ---------- BUTTONS ----------
+    this.roleButton = (name) => page.getByRole('button', { name });
+
+    // ---------- GENERAL LOCATORS ----------
+    this.textByContent = (content, opts) => page.getByText(content, opts);
+    this.labelByName = (label) => page.getByLabel(label);
+
+    // Example: Define prebuilt menu locators if you like
+    this.analyticsMenu = this.menuByLabel('Analytics');
+    this.reportsMenu = this.menuByLabel('Reports');
   }
 
   async openAnalytics() {
@@ -13,23 +25,19 @@ export class AnalyticsPage {
     await this.reportsMenu.click();
   }
 
-  // Open Start or End date picker
   async openDatePicker(selectButtonName) {
-    await this.page.getByRole('button', { name: selectButtonName }).click();
+    await this.roleButton(selectButtonName).click();
   }
 
-  // Select date from first calendar
   async pickFirstDate(dateLabel, dateText) {
-    await this.page.getByLabel(dateLabel).getByText(dateText, { exact: true }).click();
+    await this.labelByName(dateLabel).getByText(dateText, { exact: true }).click();
   }
 
-  // Select date from second calendar (when two date pickers appear)
   async pickSecondDate(secondDateText, index = 1) {
-    await this.page.getByText(secondDateText, { exact: true }).nth(index).click();
+    await this.textByContent(secondDateText, { exact: true }).nth(index).click();
   }
 
-  // Confirm date selection
   async confirmSelection(okButtonName) {
-    await this.page.getByRole('button', { name: okButtonName }).click();
+    await this.roleButton(okButtonName).click();
   }
 }
