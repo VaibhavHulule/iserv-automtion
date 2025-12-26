@@ -67,21 +67,21 @@
     ],
     "shard": null,
     "updateSnapshots": "missing",
-    "updateSourceMethod": "patch",
+    "updateSourceMethod": "3way",
     "version": "1.56.1",
-    "workers": 1,
+    "workers": 4,
     "webServer": null
   },
   "suites": [
     {
-      "title": "01_Login\\tc_01_valid_login.spec.js",
-      "file": "01_Login/tc_01_valid_login.spec.js",
+      "title": "Automation_Sanity_Suite\\tc_22_add_customer_user.spec.js",
+      "file": "Automation_Sanity_Suite/tc_22_add_customer_user.spec.js",
       "column": 0,
       "line": 0,
       "specs": [
         {
-          "title": "Verify login with valid admin username and password",
-          "ok": true,
+          "title": "TC_22 Add customer user",
+          "ok": false,
           "tags": [],
           "tests": [
             {
@@ -92,193 +92,60 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 0,
+                  "workerIndex": 3,
                   "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 34659,
-                  "errors": [],
+                  "status": "failed",
+                  "duration": 3137,
+                  "error": {
+                    "message": "Error: page.goto: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - navigating to \"https://iservna.ithena.io:3005/login\", waiting until \"load\"\u001b[22m\n",
+                    "stack": "Error: page.goto: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - navigating to \"https://iservna.ithena.io:3005/login\", waiting until \"load\"\u001b[22m\n\n    at LoginPage.gotoLoginPage (D:\\iSERV-QA-Automation\\pages\\LoginPage.js:20:25)\n    at D:\\iSERV-QA-Automation\\tests\\Automation_Sanity_Suite\\tc_22_add_customer_user.spec.js:15:15",
+                    "location": {
+                      "file": "D:\\iSERV-QA-Automation\\pages\\LoginPage.js",
+                      "column": 25,
+                      "line": 20
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m..\\pages\\LoginPage.js:20\n\n\u001b[0m \u001b[90m 18 |\u001b[39m\n \u001b[90m 19 |\u001b[39m     \u001b[36masync\u001b[39m gotoLoginPage() {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m         \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgoto(process\u001b[33m.\u001b[39menv\u001b[33m.\u001b[39m\u001b[33mURL\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m     }\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m\n \u001b[90m 23 |\u001b[39m     \u001b[90m// for admin \u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\iSERV-QA-Automation\\pages\\LoginPage.js",
+                        "column": 25,
+                        "line": 20
+                      },
+                      "message": "Error: page.goto: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - navigating to \"https://iservna.ithena.io:3005/login\", waiting until \"load\"\u001b[22m\n\n\n\u001b[90m   at \u001b[39m..\\pages\\LoginPage.js:20\n\n\u001b[0m \u001b[90m 18 |\u001b[39m\n \u001b[90m 19 |\u001b[39m     \u001b[36masync\u001b[39m gotoLoginPage() {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m         \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgoto(process\u001b[33m.\u001b[39menv\u001b[33m.\u001b[39m\u001b[33mURL\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m     }\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m\n \u001b[90m 23 |\u001b[39m     \u001b[90m// for admin \u001b[39m\u001b[0m\n\u001b[2m    at LoginPage.gotoLoginPage (D:\\iSERV-QA-Automation\\pages\\LoginPage.js:20:25)\u001b[22m\n\u001b[2m    at D:\\iSERV-QA-Automation\\tests\\Automation_Sanity_Suite\\tc_22_add_customer_user.spec.js:15:15\u001b[22m"
+                    }
+                  ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2025-11-14T11:06:56.959Z",
+                  "startTime": "2025-12-24T12:57:57.818Z",
                   "annotations": [],
-                  "attachments": []
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "D:\\iSERV-QA-Automation\\test-results\\Automation_Sanity_Suite-tc-b92d6-ser-TC-22-Add-customer-user-chromium\\video.webm"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\iSERV-QA-Automation\\test-results\\Automation_Sanity_Suite-tc-b92d6-ser-TC-22-Add-customer-user-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\iSERV-QA-Automation\\pages\\LoginPage.js",
+                    "column": 25,
+                    "line": 20
+                  }
                 }
               ],
-              "status": "expected"
+              "status": "unexpected"
             }
           ],
-          "id": "206fc416ac033c4bd3e8-ef4d40f1f0e060022a29",
-          "file": "01_Login/tc_01_valid_login.spec.js",
-          "line": 5,
-          "column": 5
-        }
-      ]
-    },
-    {
-      "title": "01_Login\\tc_02_blank_email_blank_password.spec.js",
-      "file": "01_Login/tc_02_blank_email_blank_password.spec.js",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "Verify login with valid admin username and password",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "chromium",
-              "projectName": "chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 29738,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2025-11-14T11:07:32.277Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "6feb44e44b67cff67b26-7d8cf805d771858f5767",
-          "file": "01_Login/tc_02_blank_email_blank_password.spec.js",
-          "line": 5,
-          "column": 5
-        }
-      ]
-    },
-    {
-      "title": "01_Login\\tc_03_valid_email_invalid_password.spec.js",
-      "file": "01_Login/tc_03_valid_email_invalid_password.spec.js",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "Verify login with valid admin username and password",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "chromium",
-              "projectName": "chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 31302,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2025-11-14T11:08:02.107Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "0e45df537d0615fa2355-dba4f334395560e9e667",
-          "file": "01_Login/tc_03_valid_email_invalid_password.spec.js",
-          "line": 5,
-          "column": 5
-        }
-      ]
-    },
-    {
-      "title": "01_Login\\tc_04_invalid_email_valid_password.spec.js",
-      "file": "01_Login/tc_04_invalid_email_valid_password.spec.js",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "Verify login with valid admin username and password",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "chromium",
-              "projectName": "chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 25072,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2025-11-14T11:08:33.524Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "51462fff8fe7d867c285-459c607cbb5bbb13e0f3",
-          "file": "01_Login/tc_04_invalid_email_valid_password.spec.js",
-          "line": 5,
-          "column": 5
-        }
-      ]
-    },
-    {
-      "title": "01_Login\\tc_05_invalid_login.spec.js",
-      "file": "01_Login/tc_05_invalid_login.spec.js",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "Verify for the incorrect credentials (wrong username/password)",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "chromium",
-              "projectName": "chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 29203,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2025-11-14T11:08:58.677Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "127cc4662846fb327025-90f5c35b507d69b46ebe",
-          "file": "01_Login/tc_05_invalid_login.spec.js",
-          "line": 4,
+          "id": "d02105ebb35bc00e1896-98659a79483bb2bdf933",
+          "file": "Automation_Sanity_Suite/tc_22_add_customer_user.spec.js",
+          "line": 9,
           "column": 5
         }
       ]
@@ -286,11 +153,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2025-11-14T11:06:55.521Z",
-    "duration": 153020.618,
-    "expected": 5,
+    "startTime": "2025-12-24T12:57:54.414Z",
+    "duration": 7623.112000000081,
+    "expected": 0,
     "skipped": 0,
-    "unexpected": 0,
+    "unexpected": 1,
     "flaky": 0
   }
 }

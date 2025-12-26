@@ -11,11 +11,14 @@ test('TC_3 SLA: Create new SLA via Service Hub ', async ({ page }) => {
 
   await login.gotoLoginPage();
   await login.loginSE(process.env.SEUSERNAME, process.env.PASSWORD);
+  await login.closeShepherdIfPresent();
 
   await serviceHub.goToServiceHub();
   await serviceHub.goToSLAModule();
+  await login.closeShepherdIfPresent();
+  await serviceHub.addNewSLA();
 
-  await sla.clickAddSLA();
+  //await sla.clickAddSLA();
 
   await sla.fillSLAForm({
     name: SLAData.SLAForm.name,

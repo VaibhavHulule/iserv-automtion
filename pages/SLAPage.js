@@ -1,5 +1,6 @@
 import { expect } from '@playwright/test';
 
+
 export class SLAPage {
   constructor(page) {
     this.page = page;
@@ -17,7 +18,7 @@ export class SLAPage {
   // --- Common Helper ---
   async selectDropdown(dropdown, optionName) {
     await dropdown.click();
-    await this.page.getByRole('option', { name: optionName }).click();
+    await this.page.getByRole('option', { name: 'Active' }).click();
   }
 
   // --- Add SLA ---

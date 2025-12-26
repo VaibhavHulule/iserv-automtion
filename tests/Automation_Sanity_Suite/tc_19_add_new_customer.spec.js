@@ -16,6 +16,7 @@ test('TC_19 Add new customer', async ({ page }) => {
 
   await login.gotoLoginPage();
   await login.loginSE(username, password);
+  await login.closeShepherdIfPresent();
 
   await customers.gotoCustomers();
   await customers.startAddCustomer();
