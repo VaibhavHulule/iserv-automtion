@@ -1,22 +1,403 @@
-<testsuites id="" name="" tests="5" failures="0" skipped="0" errors="0" time="153.02061799999998">
-<testsuite name="01_Login\tc_01_valid_login.spec.js" timestamp="2025-11-14T11:06:55.567Z" hostname="chromium" tests="1" failures="0" skipped="0" time="34.659" errors="0">
-<testcase name="Verify login with valid admin username and password" classname="01_Login\tc_01_valid_login.spec.js" time="34.659">
+<testsuites id="" name="" tests="58" failures="1" skipped="56" errors="0" time="89.652276">
+<testsuite name="Automation_Sanity_Suite\tc_01_valid_login_suite.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="0" time="10.038" errors="0">
+<testcase name="TC_01 Verify login with valid admin username and password" classname="Automation_Sanity_Suite\tc_01_valid_login_suite.spec.js" time="10.038">
 </testcase>
 </testsuite>
-<testsuite name="01_Login\tc_02_blank_email_blank_password.spec.js" timestamp="2025-11-14T11:06:55.567Z" hostname="chromium" tests="1" failures="0" skipped="0" time="29.738" errors="0">
-<testcase name="Verify login with valid admin username and password" classname="01_Login\tc_02_blank_email_blank_password.spec.js" time="29.738">
+<testsuite name="Automation_Sanity_Suite\tc_02_invalid_login_suite.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="1" skipped="0" time="64.45" errors="0">
+<testcase name="TC_02 Verify for the incorrect credentials (wrong username/password)" classname="Automation_Sanity_Suite\tc_02_invalid_login_suite.spec.js" time="64.45">
+<failure message="tc_02_invalid_login_suite.spec.js:4:5 TC_02 Verify for the incorrect credentials (wrong username/password)" type="FAILURE">
+<![CDATA[  [Google Chrome] › Automation_Sanity_Suite\tc_02_invalid_login_suite.spec.js:4:5 › TC_02 Verify for the incorrect credentials (wrong username/password) 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('alert')
+    Expected substring: "Service Engineer/Manager not found"
+    Received string:    "Service Engineer / Service Manager not found"
+
+    Call log:
+      - Expect "toContainText" with timeout 60000ms
+      - waiting for getByRole('alert')
+        54 × locator resolved to <div role="alert" class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation0 MuiAlert-root MuiAlert-colorError MuiAlert-standardError MuiAlert-standard css-1nygujb">…</div>
+           - unexpected value "Service Engineer / Service Manager not found"
+
+
+      10 |
+      11 |     await page.waitForTimeout(5000);
+    > 12 |     await expect(page.getByRole('alert')).toContainText('Service Engineer/Manager not found');
+         |                                           ^
+      13 |
+      14 | });
+      15 |
+        at C:\Users\aftabalim_ithena\iSERV-QA-Automation\tests\Automation_Sanity_Suite\tc_02_invalid_login_suite.spec.js:12:43
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\Automation_Sanity_Suite-tc-827bc-ls-wrong-username-password--Google-Chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\Automation_Sanity_Suite-tc-827bc-ls-wrong-username-password--Google-Chrome\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\Automation_Sanity_Suite-tc-827bc-ls-wrong-username-password--Google-Chrome\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\test-results\Automation_Sanity_Suite-tc-827bc-ls-wrong-username-password--Google-Chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\test-results\Automation_Sanity_Suite-tc-827bc-ls-wrong-username-password--Google-Chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\Automation_Sanity_Suite-tc-827bc-ls-wrong-username-password--Google-Chrome\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\Automation_Sanity_Suite-tc-827bc-ls-wrong-username-password--Google-Chrome\video.webm]]
+
+[[ATTACHMENT|test-results\Automation_Sanity_Suite-tc-827bc-ls-wrong-username-password--Google-Chrome\error-context.md]]
+
+[[ATTACHMENT|test-results\Automation_Sanity_Suite-tc-827bc-ls-wrong-username-password--Google-Chrome\trace.zip]]
+]]>
+</system-out>
 </testcase>
 </testsuite>
-<testsuite name="01_Login\tc_03_valid_email_invalid_password.spec.js" timestamp="2025-11-14T11:06:55.567Z" hostname="chromium" tests="1" failures="0" skipped="0" time="31.302" errors="0">
-<testcase name="Verify login with valid admin username and password" classname="01_Login\tc_03_valid_email_invalid_password.spec.js" time="31.302">
+<testsuite name="Automation_Sanity_Suite\tc_03_new_SLA.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="10.043" errors="0">
+<testcase name="TC_3 SLA: Create new SLA via Service Hub " classname="Automation_Sanity_Suite\tc_03_new_SLA.spec.js" time="10.043">
+<skipped>
+</skipped>
 </testcase>
 </testsuite>
-<testsuite name="01_Login\tc_04_invalid_email_valid_password.spec.js" timestamp="2025-11-14T11:06:55.567Z" hostname="chromium" tests="1" failures="0" skipped="0" time="25.072" errors="0">
-<testcase name="Verify login with valid admin username and password" classname="01_Login\tc_04_invalid_email_valid_password.spec.js" time="25.072">
+<testsuite name="Automation_Sanity_Suite\tc_04_edit_sla.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_4 SLA: Edit existing SLA via Service Hub (POM, data-driven, direct row click)" classname="Automation_Sanity_Suite\tc_04_edit_sla.spec.js" time="0">
+<skipped>
+</skipped>
 </testcase>
 </testsuite>
-<testsuite name="01_Login\tc_05_invalid_login.spec.js" timestamp="2025-11-14T11:06:55.567Z" hostname="chromium" tests="1" failures="0" skipped="0" time="29.203" errors="0">
-<testcase name="Verify for the incorrect credentials (wrong username/password)" classname="01_Login\tc_05_invalid_login.spec.js" time="29.203">
+<testsuite name="Automation_Sanity_Suite\tc_05_create_new_role.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_5 Create new Role via Service Hub" classname="Automation_Sanity_Suite\tc_05_create_new_role.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_06_role_permission.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_6 Verify role permissions visibility by clicking role row" classname="Automation_Sanity_Suite\tc_06_role_permission.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_07_create_department.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_7 Create Department via Service Hub" classname="Automation_Sanity_Suite\tc_07_create_department.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_08_add_member_to_department.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_8 Add members to department" classname="Automation_Sanity_Suite\tc_08_add_member_to_department.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_09_create_new_agent.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_9 Create new agent" classname="Automation_Sanity_Suite\tc_09_create_new_agent.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_11_create_billing_profile.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_11 Create billing profile" classname="Automation_Sanity_Suite\tc_11_create_billing_profile.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_12_assign_BP_agent.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_12 Assign billing profile to agent" classname="Automation_Sanity_Suite\tc_12_assign_BP_agent.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_13_add_scope_item.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_13 Add scope item" classname="Automation_Sanity_Suite\tc_13_add_scope_item.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_14_add_material.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_14 Add material item" classname="Automation_Sanity_Suite\tc_14_add_material.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_15_add_expense.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_15 Add expense item" classname="Automation_Sanity_Suite\tc_15_add_expense.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_16_create_service_type.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_16 Create new Service Type via Service Hub" classname="Automation_Sanity_Suite\tc_16_create_service_type.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_17_create_checklist.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_17 Create checklist form" classname="Automation_Sanity_Suite\tc_17_create_checklist.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_18_add_field.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_18 Update checklist form - Add field" classname="Automation_Sanity_Suite\tc_18_add_field.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_19_add_new_customer.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_19 Add new customer" classname="Automation_Sanity_Suite\tc_19_add_new_customer.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_20_edit_customer_details.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_20 Edit customer details" classname="Automation_Sanity_Suite\tc_20_edit_customer_details.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_21_add_customer_site.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_21 Add customer site" classname="Automation_Sanity_Suite\tc_21_add_customer_site.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_22_add_customer_user.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_22 Add customer user" classname="Automation_Sanity_Suite\tc_22_add_customer_user.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_23_validate_unique_username.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_23 Validate unique username" classname="Automation_Sanity_Suite\tc_23_validate_unique_username.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_24_add_new_equipment.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_24  add new equipment with valid inputs" classname="Automation_Sanity_Suite\tc_24_add_new_equipment.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_25_provision_equipment.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_29 Verify Save &amp; New and Save buttons on Add New Provision form" classname="Automation_Sanity_Suite\tc_25_provision_equipment.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_26_download_QR_code.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Download QR Code for Provision" classname="Automation_Sanity_Suite\tc_26_download_QR_code.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_27_create_doc_category.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Add Knowledgebase Category" classname="Automation_Sanity_Suite\tc_27_create_doc_category.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_28_upload_doc_in_category.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Upload Document to Knowledgebase Category" classname="Automation_Sanity_Suite\tc_28_upload_doc_in_category.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_29_update_timezone.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Update Timezone in System Settings" classname="Automation_Sanity_Suite\tc_29_update_timezone.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_30_upload_company_logo.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_30 Upload company logo" classname="Automation_Sanity_Suite\tc_30_upload_company_logo.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_31_new_ticket.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Create Ticket" classname="Automation_Sanity_Suite\tc_31_new_ticket.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_32_validate_mandatory_fields.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Create Ticket Required Fields Validation" classname="Automation_Sanity_Suite\tc_32_validate_mandatory_fields.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_33_update_ticket_status.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Update Ticket Status" classname="Automation_Sanity_Suite\tc_33_update_ticket_status.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_34_assign_ticket_agent.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Edit Ticket Assignee" classname="Automation_Sanity_Suite\tc_34_assign_ticket_agent.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_35_ticket_filters.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Filter Ticket Customer Column" classname="Automation_Sanity_Suite\tc_35_ticket_filters.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_36_modify_visible_columns.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Manage View Toggle Columns" classname="Automation_Sanity_Suite\tc_36_modify_visible_columns.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_37_group_tickets.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Manage View Group By Status" classname="Automation_Sanity_Suite\tc_37_group_tickets.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_38_add-attachment_to_ticket.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Upload Ticket Attachment" classname="Automation_Sanity_Suite\tc_38_add-attachment_to_ticket.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_39_thread.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Post Internal Notes and Verify Notification" classname="Automation_Sanity_Suite\tc_39_thread.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_41_new_schedule.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Create new schedule" classname="Automation_Sanity_Suite\tc_41_new_schedule.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_42_create_fixed_fee_quote.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Create Quote" classname="Automation_Sanity_Suite\tc_42_create_fixed_fee_quote.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_43_time_and_material_quote.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Create Time &amp; Material Quote With Resource" classname="Automation_Sanity_Suite\tc_43_time_and_material_quote.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_44_review_and_sign_quote.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Quote Override Approval" classname="Automation_Sanity_Suite\tc_44_review_and_sign_quote.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_45_create_service_report.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Create Time &amp; Material Service Report" classname="Automation_Sanity_Suite\tc_45_create_service_report.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_46_log_service_hours.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Add Work Log Hours" classname="Automation_Sanity_Suite\tc_46_log_service_hours.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_47_log_material_or_expenses.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Add Materials To Existing Service Report" classname="Automation_Sanity_Suite\tc_47_log_material_or_expenses.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_48_and_49_submit_for_approval_and_se_sign.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Submit Service Report for Approval" classname="Automation_Sanity_Suite\tc_48_and_49_submit_for_approval_and_se_sign.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_50_create_invoice.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Create Invoice" classname="Automation_Sanity_Suite\tc_50_create_invoice.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_52_save_and_send_invoice.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Send Invoice with Supporting Documents" classname="Automation_Sanity_Suite\tc_52_save_and_send_invoice.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_53_create_task.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_53 Create new task" classname="Automation_Sanity_Suite\tc_53_create_task.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_54_reassign_task.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Update Task Assignee" classname="Automation_Sanity_Suite\tc_54_reassign_task.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_55_create_appointment.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="Create a new appointment" classname="Automation_Sanity_Suite\tc_55_create_appointment.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_56_edit_appointment.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="Edit an existing appointment" classname="Automation_Sanity_Suite\tc_56_edit_appointment.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_57_validate_unavailability_block.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="Create a new appointment - negative (agent not available)" classname="Automation_Sanity_Suite\tc_57_validate_unavailability_block.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_58_dashboard_widgets.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Notifications Menu Open/Close" classname="Automation_Sanity_Suite\tc_58_dashboard_widgets.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_59_dashboard_my_tickets.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Navigate to My Tickets" classname="Automation_Sanity_Suite\tc_59_dashboard_my_tickets.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_60_ticket_analytics_load.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="Ticket analytics load" classname="Automation_Sanity_Suite\tc_60_ticket_analytics_load.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_61_analytics_date_filters.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_Analytics Date Filter Basic" classname="Automation_Sanity_Suite\tc_61_analytics_date_filters.spec.js" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="Automation_Sanity_Suite\tc_62_update_profile.spec.js" timestamp="2026-03-31T07:36:40.549Z" hostname="Google Chrome" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="Profile update success" classname="Automation_Sanity_Suite\tc_62_update_profile.spec.js" time="0">
+<skipped>
+</skipped>
 </testcase>
 </testsuite>
 </testsuites>

@@ -1,9 +1,9 @@
 {
   "config": {
-    "configFile": "D:\\iSERV-QA-Automation\\playwright.config.ts",
-    "rootDir": "D:/iSERV-QA-Automation/tests",
+    "configFile": "C:\\Users\\aftabalim_ithena\\iSERV-QA-Automation\\playwright.config.ts",
+    "rootDir": "C:/Users/aftabalim_ithena/iSERV-QA-Automation/tests",
     "forbidOnly": false,
-    "fullyParallel": true,
+    "fullyParallel": false,
     "globalSetup": null,
     "globalTeardown": null,
     "globalTimeout": 0,
@@ -36,7 +36,7 @@
         }
       ],
       [
-        "D:\\iSERV-QA-Automation\\node_modules\\allure-playwright\\dist\\cjs\\index.js",
+        "C:\\Users\\aftabalim_ithena\\iSERV-QA-Automation\\node_modules\\allure-playwright\\dist\\cjs\\index.js",
         {
           "outputFolder": "my-allure-results"
         }
@@ -49,15 +49,15 @@
     "quiet": false,
     "projects": [
       {
-        "outputDir": "D:/iSERV-QA-Automation/test-results",
+        "outputDir": "C:/Users/aftabalim_ithena/iSERV-QA-Automation/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
-        "id": "chromium",
-        "name": "chromium",
-        "testDir": "D:/iSERV-QA-Automation/tests",
+        "id": "Google Chrome",
+        "name": "Google Chrome",
+        "testDir": "C:/Users/aftabalim_ithena/iSERV-QA-Automation/tests",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -74,13 +74,13 @@
   },
   "suites": [
     {
-      "title": "01_Login\\tc_01_valid_login.spec.js",
-      "file": "01_Login/tc_01_valid_login.spec.js",
+      "title": "Automation_Sanity_Suite\\tc_01_valid_login_suite.spec.js",
+      "file": "Automation_Sanity_Suite/tc_01_valid_login_suite.spec.js",
       "column": 0,
       "line": 0,
       "specs": [
         {
-          "title": "Verify login with valid admin username and password",
+          "title": "TC_01 Verify login with valid admin username and password",
           "ok": true,
           "tags": [],
           "tests": [
@@ -88,19 +88,19 @@
               "timeout": 60000,
               "annotations": [],
               "expectedStatus": "passed",
-              "projectId": "chromium",
-              "projectName": "chromium",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
               "results": [
                 {
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 34659,
+                  "duration": 10038,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2025-11-14T11:06:56.959Z",
+                  "startTime": "2026-03-31T07:36:41.841Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -108,177 +108,1710 @@
               "status": "expected"
             }
           ],
-          "id": "206fc416ac033c4bd3e8-ef4d40f1f0e060022a29",
-          "file": "01_Login/tc_01_valid_login.spec.js",
+          "id": "b52c228ad2d1f1af4f0f-82248cff5ccd9faed8fa",
+          "file": "Automation_Sanity_Suite/tc_01_valid_login_suite.spec.js",
           "line": 5,
           "column": 5
         }
       ]
     },
     {
-      "title": "01_Login\\tc_02_blank_email_blank_password.spec.js",
-      "file": "01_Login/tc_02_blank_email_blank_password.spec.js",
+      "title": "Automation_Sanity_Suite\\tc_02_invalid_login_suite.spec.js",
+      "file": "Automation_Sanity_Suite/tc_02_invalid_login_suite.spec.js",
       "column": 0,
       "line": 0,
       "specs": [
         {
-          "title": "Verify login with valid admin username and password",
-          "ok": true,
+          "title": "TC_02 Verify for the incorrect credentials (wrong username/password)",
+          "ok": false,
           "tags": [],
           "tests": [
             {
               "timeout": 60000,
               "annotations": [],
               "expectedStatus": "passed",
-              "projectId": "chromium",
-              "projectName": "chromium",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
               "results": [
                 {
                   "workerIndex": 0,
                   "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 29738,
-                  "errors": [],
+                  "status": "timedOut",
+                  "duration": 64450,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aftabalim_ithena\\iSERV-QA-Automation\\tests\\Automation_Sanity_Suite\\tc_02_invalid_login_suite.spec.js",
+                        "column": 43,
+                        "line": 12
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('alert')\nExpected substring: \u001b[32m\"Service Engineer\u001b[7m/\u001b[27mManager not found\"\u001b[39m\nReceived string:    \u001b[31m\"Service Engineer\u001b[7m / Service \u001b[27mManager not found\"\u001b[39m\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('alert')\u001b[22m\n\u001b[2m    54 × locator resolved to <div role=\"alert\" class=\"MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation0 MuiAlert-root MuiAlert-colorError MuiAlert-standardError MuiAlert-standard css-1nygujb\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"Service Engineer / Service Manager not found\"\u001b[22m\n\n\n\u001b[0m \u001b[90m 10 |\u001b[39m\n \u001b[90m 11 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m5000\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 12 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Service Engineer/Manager not found'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 13 |\u001b[39m\n \u001b[90m 14 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 15 |\u001b[39m\u001b[0m\n\u001b[2m    at C:\\Users\\aftabalim_ithena\\iSERV-QA-Automation\\tests\\Automation_Sanity_Suite\\tc_02_invalid_login_suite.spec.js:12:43\u001b[22m"
+                    }
+                  ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2025-11-14T11:07:32.277Z",
+                  "startTime": "2026-03-31T07:36:52.362Z",
                   "annotations": [],
-                  "attachments": []
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aftabalim_ithena\\iSERV-QA-Automation\\test-results\\Automation_Sanity_Suite-tc-827bc-ls-wrong-username-password--Google-Chrome\\test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Users\\aftabalim_ithena\\iSERV-QA-Automation\\test-results\\Automation_Sanity_Suite-tc-827bc-ls-wrong-username-password--Google-Chrome\\video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aftabalim_ithena\\iSERV-QA-Automation\\test-results\\Automation_Sanity_Suite-tc-827bc-ls-wrong-username-password--Google-Chrome\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aftabalim_ithena\\iSERV-QA-Automation\\test-results\\Automation_Sanity_Suite-tc-827bc-ls-wrong-username-password--Google-Chrome\\trace.zip"
+                    }
+                  ]
                 }
               ],
-              "status": "expected"
+              "status": "unexpected"
             }
           ],
-          "id": "6feb44e44b67cff67b26-7d8cf805d771858f5767",
-          "file": "01_Login/tc_02_blank_email_blank_password.spec.js",
-          "line": 5,
-          "column": 5
-        }
-      ]
-    },
-    {
-      "title": "01_Login\\tc_03_valid_email_invalid_password.spec.js",
-      "file": "01_Login/tc_03_valid_email_invalid_password.spec.js",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "Verify login with valid admin username and password",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "chromium",
-              "projectName": "chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 31302,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2025-11-14T11:08:02.107Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "0e45df537d0615fa2355-dba4f334395560e9e667",
-          "file": "01_Login/tc_03_valid_email_invalid_password.spec.js",
-          "line": 5,
-          "column": 5
-        }
-      ]
-    },
-    {
-      "title": "01_Login\\tc_04_invalid_email_valid_password.spec.js",
-      "file": "01_Login/tc_04_invalid_email_valid_password.spec.js",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "Verify login with valid admin username and password",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "chromium",
-              "projectName": "chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 25072,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2025-11-14T11:08:33.524Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "51462fff8fe7d867c285-459c607cbb5bbb13e0f3",
-          "file": "01_Login/tc_04_invalid_email_valid_password.spec.js",
-          "line": 5,
-          "column": 5
-        }
-      ]
-    },
-    {
-      "title": "01_Login\\tc_05_invalid_login.spec.js",
-      "file": "01_Login/tc_05_invalid_login.spec.js",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "Verify for the incorrect credentials (wrong username/password)",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "chromium",
-              "projectName": "chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 29203,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2025-11-14T11:08:58.677Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "127cc4662846fb327025-90f5c35b507d69b46ebe",
-          "file": "01_Login/tc_05_invalid_login.spec.js",
+          "id": "3bfedb0a1ad72e4bc595-8f00031bb83b2cab831f",
+          "file": "Automation_Sanity_Suite/tc_02_invalid_login_suite.spec.js",
           "line": 4,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_03_new_SLA.spec.js",
+      "file": "Automation_Sanity_Suite/tc_03_new_SLA.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_3 SLA: Create new SLA via Service Hub ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "interrupted",
+                  "duration": 10043,
+                  "error": {
+                    "message": "Error: locator.click: Test ended.\nCall log:\n\u001b[2m  - waiting for getByRole('combobox', { name: 'Active' })\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"combobox\" aria-expanded=\"false\" aria-haspopup=\"listbox\" id=\"mui-component-select-flags\" aria-labelledby=\"mui-component-select-flags\" class=\"MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall css-1khaj6b\">Active</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <path d=\"M1280,720H0V0H1280V720ZM0,0a0,0,0,0,0-0,0V0a0,0,0,0,0,0,0H0a0,0,0,0,0,0-0V0a0,0,0,0,0-0-0Z\"></path> from <svg class=\"shepherd-modal-is-visible shepherd-modal-overlay-container\">…</svg> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <path d=\"M1280,720H0V0H1280V720ZM0,0a0,0,0,0,0-0,0V0a0,0,0,0,0,0,0H0a0,0,0,0,0,0-0V0a0,0,0,0,0-0-0Z\"></path> from <svg class=\"shepherd-modal-is-visible shepherd-modal-overlay-container\">…</svg> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 100ms\u001b[22m\n",
+                    "stack": "Error: locator.click: Test ended.\nCall log:\n\u001b[2m  - waiting for getByRole('combobox', { name: 'Active' })\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"combobox\" aria-expanded=\"false\" aria-haspopup=\"listbox\" id=\"mui-component-select-flags\" aria-labelledby=\"mui-component-select-flags\" class=\"MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall css-1khaj6b\">Active</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <path d=\"M1280,720H0V0H1280V720ZM0,0a0,0,0,0,0-0,0V0a0,0,0,0,0,0,0H0a0,0,0,0,0,0-0V0a0,0,0,0,0-0-0Z\"></path> from <svg class=\"shepherd-modal-is-visible shepherd-modal-overlay-container\">…</svg> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <path d=\"M1280,720H0V0H1280V720ZM0,0a0,0,0,0,0-0,0V0a0,0,0,0,0,0,0H0a0,0,0,0,0,0-0V0a0,0,0,0,0-0-0Z\"></path> from <svg class=\"shepherd-modal-is-visible shepherd-modal-overlay-container\">…</svg> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 100ms\u001b[22m\n\n    at SLAPage.selectDropdown (C:\\Users\\aftabalim_ithena\\iSERV-QA-Automation\\pages\\SLAPage.js:19:20)\n    at SLAPage.fillSLAForm (C:\\Users\\aftabalim_ithena\\iSERV-QA-Automation\\pages\\SLAPage.js:31:16)\n    at C:\\Users\\aftabalim_ithena\\iSERV-QA-Automation\\tests\\Automation_Sanity_Suite\\tc_03_new_SLA.spec.js:20:3",
+                    "location": {
+                      "file": "C:\\Users\\aftabalim_ithena\\iSERV-QA-Automation\\pages\\SLAPage.js",
+                      "column": 20,
+                      "line": 19
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m..\\pages\\SLAPage.js:19\n\n\u001b[0m \u001b[90m 17 |\u001b[39m   \u001b[90m// --- Common Helper ---\u001b[39m\n \u001b[90m 18 |\u001b[39m   \u001b[36masync\u001b[39m selectDropdown(dropdown\u001b[33m,\u001b[39m optionName) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 19 |\u001b[39m     \u001b[36mawait\u001b[39m dropdown\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'option'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m optionName })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 21 |\u001b[39m   }\n \u001b[90m 22 |\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aftabalim_ithena\\iSERV-QA-Automation\\pages\\SLAPage.js",
+                        "column": 20,
+                        "line": 19
+                      },
+                      "message": "Error: locator.click: Test ended.\nCall log:\n\u001b[2m  - waiting for getByRole('combobox', { name: 'Active' })\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"combobox\" aria-expanded=\"false\" aria-haspopup=\"listbox\" id=\"mui-component-select-flags\" aria-labelledby=\"mui-component-select-flags\" class=\"MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall css-1khaj6b\">Active</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <path d=\"M1280,720H0V0H1280V720ZM0,0a0,0,0,0,0-0,0V0a0,0,0,0,0,0,0H0a0,0,0,0,0,0-0V0a0,0,0,0,0-0-0Z\"></path> from <svg class=\"shepherd-modal-is-visible shepherd-modal-overlay-container\">…</svg> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <path d=\"M1280,720H0V0H1280V720ZM0,0a0,0,0,0,0-0,0V0a0,0,0,0,0,0,0H0a0,0,0,0,0,0-0V0a0,0,0,0,0-0-0Z\"></path> from <svg class=\"shepherd-modal-is-visible shepherd-modal-overlay-container\">…</svg> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 100ms\u001b[22m\n\n\n\u001b[90m   at \u001b[39m..\\pages\\SLAPage.js:19\n\n\u001b[0m \u001b[90m 17 |\u001b[39m   \u001b[90m// --- Common Helper ---\u001b[39m\n \u001b[90m 18 |\u001b[39m   \u001b[36masync\u001b[39m selectDropdown(dropdown\u001b[33m,\u001b[39m optionName) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 19 |\u001b[39m     \u001b[36mawait\u001b[39m dropdown\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'option'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m optionName })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 21 |\u001b[39m   }\n \u001b[90m 22 |\u001b[39m\u001b[0m\n\u001b[2m    at SLAPage.selectDropdown (C:\\Users\\aftabalim_ithena\\iSERV-QA-Automation\\pages\\SLAPage.js:19:20)\u001b[22m\n\u001b[2m    at SLAPage.fillSLAForm (C:\\Users\\aftabalim_ithena\\iSERV-QA-Automation\\pages\\SLAPage.js:31:16)\u001b[22m\n\u001b[2m    at C:\\Users\\aftabalim_ithena\\iSERV-QA-Automation\\tests\\Automation_Sanity_Suite\\tc_03_new_SLA.spec.js:20:3\u001b[22m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-03-31T07:37:58.540Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aftabalim_ithena\\iSERV-QA-Automation\\test-results\\Automation_Sanity_Suite-tc-826f4-te-new-SLA-via-Service-Hub--Google-Chrome\\test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Users\\aftabalim_ithena\\iSERV-QA-Automation\\test-results\\Automation_Sanity_Suite-tc-826f4-te-new-SLA-via-Service-Hub--Google-Chrome\\video.webm"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aftabalim_ithena\\iSERV-QA-Automation\\test-results\\Automation_Sanity_Suite-tc-826f4-te-new-SLA-via-Service-Hub--Google-Chrome\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aftabalim_ithena\\iSERV-QA-Automation\\pages\\SLAPage.js",
+                    "column": 20,
+                    "line": 19
+                  }
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "aa5c742648a15ed94415-eefa8d14b13063528132",
+          "file": "Automation_Sanity_Suite/tc_03_new_SLA.spec.js",
+          "line": 7,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_04_edit_sla.spec.js",
+      "file": "Automation_Sanity_Suite/tc_04_edit_sla.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_4 SLA: Edit existing SLA via Service Hub (POM, data-driven, direct row click)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "298ad4d6d2b7eb8decc4-40ec1238fcd4fbc4d996",
+          "file": "Automation_Sanity_Suite/tc_04_edit_sla.spec.js",
+          "line": 7,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_05_create_new_role.spec.js",
+      "file": "Automation_Sanity_Suite/tc_05_create_new_role.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_5 Create new Role via Service Hub",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "c64f16dac39d83772be6-82e87fb187d73193a749",
+          "file": "Automation_Sanity_Suite/tc_05_create_new_role.spec.js",
+          "line": 7,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_06_role_permission.spec.js",
+      "file": "Automation_Sanity_Suite/tc_06_role_permission.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_6 Verify role permissions visibility by clicking role row",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "54d14afdf8a46fccc8c4-110269e87f2c7d1410b8",
+          "file": "Automation_Sanity_Suite/tc_06_role_permission.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_07_create_department.spec.js",
+      "file": "Automation_Sanity_Suite/tc_07_create_department.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_7 Create Department via Service Hub",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1df676a9ee19bef7753c-ec31e0821f46f82c8d5d",
+          "file": "Automation_Sanity_Suite/tc_07_create_department.spec.js",
+          "line": 7,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_08_add_member_to_department.spec.js",
+      "file": "Automation_Sanity_Suite/tc_08_add_member_to_department.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_8 Add members to department",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "23bb04b7ecb01b3335e3-3ae8248d3d320df4d720",
+          "file": "Automation_Sanity_Suite/tc_08_add_member_to_department.spec.js",
+          "line": 7,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_09_create_new_agent.spec.js",
+      "file": "Automation_Sanity_Suite/tc_09_create_new_agent.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_9 Create new agent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "f1e3b6ab5ef5308c8a22-e274cf6968431361a109",
+          "file": "Automation_Sanity_Suite/tc_09_create_new_agent.spec.js",
+          "line": 7,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_11_create_billing_profile.spec.js",
+      "file": "Automation_Sanity_Suite/tc_11_create_billing_profile.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_11 Create billing profile",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "cd7611ee4f17c9efe5ad-de599d0f6c2a5ecba3b9",
+          "file": "Automation_Sanity_Suite/tc_11_create_billing_profile.spec.js",
+          "line": 7,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_12_assign_BP_agent.spec.js",
+      "file": "Automation_Sanity_Suite/tc_12_assign_BP_agent.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_12 Assign billing profile to agent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "fb3c6296cc8bc1f9cd42-68f46ea5a7dc9eb6f074",
+          "file": "Automation_Sanity_Suite/tc_12_assign_BP_agent.spec.js",
+          "line": 7,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_13_add_scope_item.spec.js",
+      "file": "Automation_Sanity_Suite/tc_13_add_scope_item.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_13 Add scope item",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "481c4d45b5b65a485752-a586195dd4b0b3db6fcd",
+          "file": "Automation_Sanity_Suite/tc_13_add_scope_item.spec.js",
+          "line": 7,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_14_add_material.spec.js",
+      "file": "Automation_Sanity_Suite/tc_14_add_material.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_14 Add material item",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "be3ae8bcb42284333488-adf07f240196f4011def",
+          "file": "Automation_Sanity_Suite/tc_14_add_material.spec.js",
+          "line": 7,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_15_add_expense.spec.js",
+      "file": "Automation_Sanity_Suite/tc_15_add_expense.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_15 Add expense item",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "99f06fe6ebdef385f573-3e97eb630c8c3efde3b6",
+          "file": "Automation_Sanity_Suite/tc_15_add_expense.spec.js",
+          "line": 7,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_16_create_service_type.spec.js",
+      "file": "Automation_Sanity_Suite/tc_16_create_service_type.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_16 Create new Service Type via Service Hub",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "52ac110cb4bbee05284b-3ab9ac80548de271dd6e",
+          "file": "Automation_Sanity_Suite/tc_16_create_service_type.spec.js",
+          "line": 7,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_17_create_checklist.spec.js",
+      "file": "Automation_Sanity_Suite/tc_17_create_checklist.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_17 Create checklist form",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2099bcec1c8898aadf7a-98c0bc9b591e0d55afcf",
+          "file": "Automation_Sanity_Suite/tc_17_create_checklist.spec.js",
+          "line": 7,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_18_add_field.spec.js",
+      "file": "Automation_Sanity_Suite/tc_18_add_field.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_18 Update checklist form - Add field",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "db3cb9278998a513190b-4a38d9e199c1461313f9",
+          "file": "Automation_Sanity_Suite/tc_18_add_field.spec.js",
+          "line": 7,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_19_add_new_customer.spec.js",
+      "file": "Automation_Sanity_Suite/tc_19_add_new_customer.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_19 Add new customer",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5893a1c96aae8df21255-eea41f734ee5ce8472bf",
+          "file": "Automation_Sanity_Suite/tc_19_add_new_customer.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_20_edit_customer_details.spec.js",
+      "file": "Automation_Sanity_Suite/tc_20_edit_customer_details.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_20 Edit customer details",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "9c9cc4740c66298800f4-c15968137bd127603c75",
+          "file": "Automation_Sanity_Suite/tc_20_edit_customer_details.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_21_add_customer_site.spec.js",
+      "file": "Automation_Sanity_Suite/tc_21_add_customer_site.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_21 Add customer site",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "da526c7e11f7672ca88a-b4abebb129c006fac5d7",
+          "file": "Automation_Sanity_Suite/tc_21_add_customer_site.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_22_add_customer_user.spec.js",
+      "file": "Automation_Sanity_Suite/tc_22_add_customer_user.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_22 Add customer user",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d02105ebb35bc00e1896-ebb6f75b969f837cfef2",
+          "file": "Automation_Sanity_Suite/tc_22_add_customer_user.spec.js",
+          "line": 7,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_23_validate_unique_username.spec.js",
+      "file": "Automation_Sanity_Suite/tc_23_validate_unique_username.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_23 Validate unique username",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "fc954f3bb2f2dd8b6a5a-c65e0978d4dd885f0b57",
+          "file": "Automation_Sanity_Suite/tc_23_validate_unique_username.spec.js",
+          "line": 7,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_24_add_new_equipment.spec.js",
+      "file": "Automation_Sanity_Suite/tc_24_add_new_equipment.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_24  add new equipment with valid inputs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "de88d838f2c7d84f1a4f-55a41d780bb77fa4ab21",
+          "file": "Automation_Sanity_Suite/tc_24_add_new_equipment.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_25_provision_equipment.spec.js",
+      "file": "Automation_Sanity_Suite/tc_25_provision_equipment.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_29 Verify Save & New and Save buttons on Add New Provision form",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "47b9e2fd866446ed6568-9160037b5ac7100d6cca",
+          "file": "Automation_Sanity_Suite/tc_25_provision_equipment.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_26_download_QR_code.spec.js",
+      "file": "Automation_Sanity_Suite/tc_26_download_QR_code.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Download QR Code for Provision",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "77a6cf88df35be1671d7-783617c7adfdfe4c1ee7",
+          "file": "Automation_Sanity_Suite/tc_26_download_QR_code.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_27_create_doc_category.spec.js",
+      "file": "Automation_Sanity_Suite/tc_27_create_doc_category.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Add Knowledgebase Category",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "b6635485955bc08afa62-823d1f87509ddd170598",
+          "file": "Automation_Sanity_Suite/tc_27_create_doc_category.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_28_upload_doc_in_category.spec.js",
+      "file": "Automation_Sanity_Suite/tc_28_upload_doc_in_category.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Upload Document to Knowledgebase Category",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e2d53fbfc1d1a8f56097-30b4a39c0d4ffde987cf",
+          "file": "Automation_Sanity_Suite/tc_28_upload_doc_in_category.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_29_update_timezone.spec.js",
+      "file": "Automation_Sanity_Suite/tc_29_update_timezone.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Update Timezone in System Settings",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8231942032af4105dc5e-2db13d9af0cf2619df46",
+          "file": "Automation_Sanity_Suite/tc_29_update_timezone.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_30_upload_company_logo.spec.js",
+      "file": "Automation_Sanity_Suite/tc_30_upload_company_logo.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_30 Upload company logo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "f99a3421125949a8d3f5-911a5dacfe376a135718",
+          "file": "Automation_Sanity_Suite/tc_30_upload_company_logo.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_31_new_ticket.spec.js",
+      "file": "Automation_Sanity_Suite/tc_31_new_ticket.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Create Ticket",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32a27cba6ef627e6ba46-6dae880f243ad71a678a",
+          "file": "Automation_Sanity_Suite/tc_31_new_ticket.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_32_validate_mandatory_fields.spec.js",
+      "file": "Automation_Sanity_Suite/tc_32_validate_mandatory_fields.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Create Ticket Required Fields Validation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d0be6a095cd39e234ce5-a067249c8601db29beb6",
+          "file": "Automation_Sanity_Suite/tc_32_validate_mandatory_fields.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_33_update_ticket_status.spec.js",
+      "file": "Automation_Sanity_Suite/tc_33_update_ticket_status.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Update Ticket Status",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "beb0aabb759594a610a1-a3023eef16a10993fbe7",
+          "file": "Automation_Sanity_Suite/tc_33_update_ticket_status.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_34_assign_ticket_agent.spec.js",
+      "file": "Automation_Sanity_Suite/tc_34_assign_ticket_agent.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Edit Ticket Assignee",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "329afaae14e524bd7fdd-30bc72228290182c2ab5",
+          "file": "Automation_Sanity_Suite/tc_34_assign_ticket_agent.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_35_ticket_filters.spec.js",
+      "file": "Automation_Sanity_Suite/tc_35_ticket_filters.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Filter Ticket Customer Column",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "95b153d58ba2690e2035-f3eb78cd94c572d03ba5",
+          "file": "Automation_Sanity_Suite/tc_35_ticket_filters.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_36_modify_visible_columns.spec.js",
+      "file": "Automation_Sanity_Suite/tc_36_modify_visible_columns.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Manage View Toggle Columns",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "484bf14bd9fc540653da-6617a14941d779bd0826",
+          "file": "Automation_Sanity_Suite/tc_36_modify_visible_columns.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_37_group_tickets.spec.js",
+      "file": "Automation_Sanity_Suite/tc_37_group_tickets.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Manage View Group By Status",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "de8dbd432214b0ed0c58-fdea198e3bde458b2447",
+          "file": "Automation_Sanity_Suite/tc_37_group_tickets.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_38_add-attachment_to_ticket.spec.js",
+      "file": "Automation_Sanity_Suite/tc_38_add-attachment_to_ticket.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Upload Ticket Attachment",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "22cc798b94b8388f102a-fae5fdf71b590d15f9d4",
+          "file": "Automation_Sanity_Suite/tc_38_add-attachment_to_ticket.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_39_thread.spec.js",
+      "file": "Automation_Sanity_Suite/tc_39_thread.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Post Internal Notes and Verify Notification",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "68eb26d32694ec6bdf5a-6fa1b351884eb35ca1a1",
+          "file": "Automation_Sanity_Suite/tc_39_thread.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_41_new_schedule.spec.js",
+      "file": "Automation_Sanity_Suite/tc_41_new_schedule.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Create new schedule",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "f0f4d9b2852dcc107085-5ab3439059548f3b37e1",
+          "file": "Automation_Sanity_Suite/tc_41_new_schedule.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_42_create_fixed_fee_quote.spec.js",
+      "file": "Automation_Sanity_Suite/tc_42_create_fixed_fee_quote.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Create Quote",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d6e8bfb832d1f902cc84-8c2841630769e68efd12",
+          "file": "Automation_Sanity_Suite/tc_42_create_fixed_fee_quote.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_43_time_and_material_quote.spec.js",
+      "file": "Automation_Sanity_Suite/tc_43_time_and_material_quote.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Create Time & Material Quote With Resource",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "6860ab40a3cc94531455-4ec569224cfd40906f8f",
+          "file": "Automation_Sanity_Suite/tc_43_time_and_material_quote.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_44_review_and_sign_quote.spec.js",
+      "file": "Automation_Sanity_Suite/tc_44_review_and_sign_quote.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Quote Override Approval",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "ed4dcd7f6939c0e54328-d6d60acd947166995445",
+          "file": "Automation_Sanity_Suite/tc_44_review_and_sign_quote.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_45_create_service_report.spec.js",
+      "file": "Automation_Sanity_Suite/tc_45_create_service_report.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Create Time & Material Service Report",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e6680ee037616e0ef9df-3b09b5ab4fd7c67f086b",
+          "file": "Automation_Sanity_Suite/tc_45_create_service_report.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_46_log_service_hours.spec.js",
+      "file": "Automation_Sanity_Suite/tc_46_log_service_hours.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Add Work Log Hours",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "69ae43a45278836157eb-53c8884caafec7b0b74d",
+          "file": "Automation_Sanity_Suite/tc_46_log_service_hours.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_47_log_material_or_expenses.spec.js",
+      "file": "Automation_Sanity_Suite/tc_47_log_material_or_expenses.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Add Materials To Existing Service Report",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5973458bc8403b3a7428-7131db43683468bd6663",
+          "file": "Automation_Sanity_Suite/tc_47_log_material_or_expenses.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_48_and_49_submit_for_approval_and_se_sign.spec.js",
+      "file": "Automation_Sanity_Suite/tc_48_and_49_submit_for_approval_and_se_sign.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Submit Service Report for Approval",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "96028ec2c6eaedbb4a8e-ac528237dc06a91dfd0a",
+          "file": "Automation_Sanity_Suite/tc_48_and_49_submit_for_approval_and_se_sign.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_50_create_invoice.spec.js",
+      "file": "Automation_Sanity_Suite/tc_50_create_invoice.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Create Invoice",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "782853af873fa7685268-dfbf9f70ed2e641a8d83",
+          "file": "Automation_Sanity_Suite/tc_50_create_invoice.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_52_save_and_send_invoice.spec.js",
+      "file": "Automation_Sanity_Suite/tc_52_save_and_send_invoice.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Send Invoice with Supporting Documents",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "968be08a1ebaf6fb3415-8f4523d17dc3d8efda82",
+          "file": "Automation_Sanity_Suite/tc_52_save_and_send_invoice.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_53_create_task.spec.js",
+      "file": "Automation_Sanity_Suite/tc_53_create_task.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_53 Create new task",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8a6c12ee005e7f9b8213-3e6b5159061a40b0e085",
+          "file": "Automation_Sanity_Suite/tc_53_create_task.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_54_reassign_task.spec.js",
+      "file": "Automation_Sanity_Suite/tc_54_reassign_task.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Update Task Assignee",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4aa6369e1954bcb06151-9505cc1106edf2b99c4b",
+          "file": "Automation_Sanity_Suite/tc_54_reassign_task.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_55_create_appointment.spec.js",
+      "file": "Automation_Sanity_Suite/tc_55_create_appointment.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Create a new appointment",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1614ed0b830d9b10962d-30d4d9abe167a65da248",
+          "file": "Automation_Sanity_Suite/tc_55_create_appointment.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_56_edit_appointment.spec.js",
+      "file": "Automation_Sanity_Suite/tc_56_edit_appointment.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Edit an existing appointment",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "eeb116f02a64633a1dee-c45626a03deb630189ce",
+          "file": "Automation_Sanity_Suite/tc_56_edit_appointment.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_57_validate_unavailability_block.spec.js",
+      "file": "Automation_Sanity_Suite/tc_57_validate_unavailability_block.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Create a new appointment - negative (agent not available)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bd5bd7c29535aeb3a21e-325f5c02a0f40b8a07fe",
+          "file": "Automation_Sanity_Suite/tc_57_validate_unavailability_block.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_58_dashboard_widgets.spec.js",
+      "file": "Automation_Sanity_Suite/tc_58_dashboard_widgets.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Notifications Menu Open/Close",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3e6413bff7ca32144044-ea29c488c04221f3a275",
+          "file": "Automation_Sanity_Suite/tc_58_dashboard_widgets.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_59_dashboard_my_tickets.spec.js",
+      "file": "Automation_Sanity_Suite/tc_59_dashboard_my_tickets.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Navigate to My Tickets",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4f76c5f8b8769c997738-da8791ade8a288dbdf56",
+          "file": "Automation_Sanity_Suite/tc_59_dashboard_my_tickets.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_60_ticket_analytics_load.spec.js",
+      "file": "Automation_Sanity_Suite/tc_60_ticket_analytics_load.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Ticket analytics load",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d370836e13945cf8a54a-4ff754fe2680cd650962",
+          "file": "Automation_Sanity_Suite/tc_60_ticket_analytics_load.spec.js",
+          "line": 5,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_61_analytics_date_filters.spec.js",
+      "file": "Automation_Sanity_Suite/tc_61_analytics_date_filters.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_Analytics Date Filter Basic",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "723513ee576383b21a56-b3a381f5b985b92a97ae",
+          "file": "Automation_Sanity_Suite/tc_61_analytics_date_filters.spec.js",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "Automation_Sanity_Suite\\tc_62_update_profile.spec.js",
+      "file": "Automation_Sanity_Suite/tc_62_update_profile.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Profile update success",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Google Chrome",
+              "projectName": "Google Chrome",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "195d603860ee2a3ce4e9-ab3a029c642dfff30d40",
+          "file": "Automation_Sanity_Suite/tc_62_update_profile.spec.js",
+          "line": 6,
           "column": 5
         }
       ]
@@ -286,11 +1819,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2025-11-14T11:06:55.521Z",
-    "duration": 153020.618,
-    "expected": 5,
-    "skipped": 0,
-    "unexpected": 0,
+    "startTime": "2026-03-31T07:36:40.274Z",
+    "duration": 89652.276,
+    "expected": 1,
+    "skipped": 56,
+    "unexpected": 1,
     "flaky": 0
   }
 }
