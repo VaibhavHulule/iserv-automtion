@@ -10,12 +10,14 @@ test('TC_Create Ticket', async ({ page }) => {
   // 1. Login
   await login.gotoLoginPage();
   await login.loginSE(process.env.SEUSERNAME, process.env.PASSWORD);
+  await login.closeShepherdIfPresent();
 
   // 2. Tickets Menu
   await ticket.openTicketsMenu(
     ticketData.createTicket.menuLabel,
     ticketData.createTicket.menuText
   );
+  await login.closeShepherdIfPresent();
 
   // 3. New Ticket
   await ticket.clickNewTicket(ticketData.createTicket.newTicketButton);
@@ -63,11 +65,17 @@ test('TC_Create Ticket', async ({ page }) => {
 
   // 11. Submit form
   await ticket.submit(ticketData.createTicket.submitButton);
+  await login.closeShepherdIfPresent();
 
   // 12. Assert success message
-  await expect(
-    ticket.getSuccessMessage(ticketData.createTicket.alertRole)
-  ).toContainText(ticketData.createTicket.successMessage);
+  // await expect(
+  //   ticket.getSuccessMessage(ticketData.createTicket.alertRole)
+  // ).toContainText(ticketData.createTicket.successMessage);
+
+  // 13. Assert ticket
+  await expect((page.getByRole('alert'))).toContainText(ticketData.createTicket.successMessage);
+  await expect(page.locator('h5')).toContainText(ticketData.createTicket.ticketTitle);
+  await expect(page.getByRole('heading', {name: ticketData.createTicket.ticketTitle })).toBeVisible();
 
   
 });

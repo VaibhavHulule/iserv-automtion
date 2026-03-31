@@ -20,7 +20,7 @@
     "ticketDescription": "data failure issue",
     "submitButton": "Submit",
     "alertRole": "alert",
-    "successMessage": "Ticket created successfully!",
+    "successMessage": "The ticket has been created successfully",
     "okButton": "OK"
   },
   

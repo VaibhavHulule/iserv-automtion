@@ -1,6 +1,9 @@
 export class CustomersPage {
     constructor(page) {
         this.page = page;
+        this.customerSideBarMenu = "div[aria-label='Organizations']";
+        this.usersSideBarMenu = "div[aria-label='Users']";
+        this.addCustomerUserBtn = "//button[normalize-space()='Customer User']";
 
         // Common locators
         this.addCustomerBtn = 'button:has-text("Customer")';
@@ -9,10 +12,11 @@ export class CustomersPage {
     }
 
     // Navigate to Customers (Left Menu → Customers)
-    async gotoCustomers() {
-        await this.page.getByLabel('Customers').getByText('Customers').click();
-        await this.page.getByText('Customers').nth(1).click();  // Click the submenu
-    }
+    async gotoUsersTab() {
+        await this.page.locator(this.customerSideBarMenu).click();
+        await this.page.locator(this.usersSideBarMenu).click();
+    };
+
 
     // Begin adding a new Customer
     async startAddCustomer() {

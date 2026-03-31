@@ -10,6 +10,10 @@ class LoginPage {
         //this.cuUserInput = `//input[@name='email']`;
         this.loginButton = "//button[normalize-space()='Login']";
         this.forgotPassworLink = "//a[normalize-space()='Forgot Password?']";
+        this.shephardCloseButton = '[class="shepherd-cancel-icon"]';
+        // if above one shephard js button doesn't work, try below options
+        // this.shephardCloseButton = '//button[@class="shepherd-cancel-icon"]';
+        // this.shephardCloseButton = page.getByRole('button', { name: 'Close Tour' });
     }
 
     async gotoLoginPage() {
@@ -41,4 +45,21 @@ class LoginPage {
         await this.page.locator(this.loginButton).click();
     };
 
-}
+    // async shephardJsClose() {
+    //     if (await this.page.locator('[class="shepherd-cancel-icon"]').isVisible()) {
+    //         await this.page.locator('[class="shepherd-cancel-icon"]').click();
+    //     };
+
+    // };
+
+    async closeShepherdIfPresent() {
+        await this.page
+          .locator(this.shephardCloseButton)
+          .first()
+          .click({ timeout: 5000 })
+          .catch(() => {});
+      };
+
+    
+
+};
