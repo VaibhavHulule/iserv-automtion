@@ -1,7 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { entity } from '../../utils/entity/entity.js';
+import { resolveTestData } from '../../utils/entity/resolveTestData.js';
 import { LoginPage } from '../../pages/LoginPage.js';
 import { QuotesPage } from '../../pages/QuotesPage.js';
-import quotesData from '../../test-data/QA/quotesData.json' assert { type: "json" };
+import quotesDataRaw from '../../test-data/QA/quotesData.json';
+const quotesData = resolveTestData(quotesDataRaw);
 
 test('TC_Create Quote', async ({ page }) => {
   const login = new LoginPage(page);
@@ -10,8 +13,8 @@ test('TC_Create Quote', async ({ page }) => {
   await login.gotoLoginPage();
   await login.loginSE(process.env.SEUSERNAME, process.env.PASSWORD);
 
-  await quotes.openQuotesMenu(quotesData.createQuote.menuLabel);
-  await quotes.clickAddQuote(quotesData.createQuote.addQuoteButton);
+  await quotes.openQuotesMenu(entity('quote'));
+  await quotes.clickAddQuote(entity('quote', 'createButton'));
   await quotes.selectQuoteType(
     quotesData.createQuote.quoteTypeCombobox,
     quotesData.createQuote.quoteTypeOption

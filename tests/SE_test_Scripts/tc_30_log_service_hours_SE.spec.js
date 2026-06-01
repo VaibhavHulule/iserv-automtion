@@ -1,7 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { entity } from '../../utils/entity/entity.js';
+import { resolveTestData } from '../../utils/entity/resolveTestData.js';
 import { LoginPage } from '../../pages/LoginPage.js';
 import { ServiceReportsPage } from '../../pages/ServiceReportsPage.js';
-import serviceReportsData from '../../test-data/QA/ServiceReportData.json' assert { type: "json" };
+import serviceReportsDataRaw from '../../test-data/QA/ServiceReportData.json';
+const serviceReportsData = resolveTestData(serviceReportsDataRaw);
 
 test('TC_30 Add Work Log Hours to Service Report', async ({ page }) => {
   const login = new LoginPage(page);
@@ -11,7 +14,7 @@ test('TC_30 Add Work Log Hours to Service Report', async ({ page }) => {
   await login.loginSE(process.env.SERVICEENGINEERUSERNAME, process.env.PASSWORD);
 
   // Open Service Reports and filter
-  await sr.openServiceReportsMenu(serviceReportsData.addWorkLog.menuLabel);
+  await sr.openServiceReportsMenu(entity('serviceReport'));
   await sr.clickFilterByText(serviceReportsData.addWorkLog.filterLocator, serviceReportsData.addWorkLog.filterText);
 
   // Open the relevant report

@@ -1,7 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { entity } from '../../utils/entity/entity.js';
+import { resolveTestData } from '../../utils/entity/resolveTestData.js';
 import { LoginPage } from '../../pages/LoginPage.js';
 import { TicketPage } from '../../pages/TicketPage.js';
-import ticketData from '../../test-data/QA/ticketData.json';
+import ticketDataRaw from '../../test-data/QA/ticketData.json';
+const ticketData = resolveTestData(ticketDataRaw);
 
 test('TC 03 View Newly added Ticket ', async ({ page }) => {
 
@@ -13,7 +16,7 @@ test('TC 03 View Newly added Ticket ', async ({ page }) => {
   await login.loginSE(process.env.ADMINUSERNAME, process.env.PASSWORD);
 
   // 2. Open Tickets Menu
-  await ticket.openTicketsMenu(ticketData.createTicket.menuLabel);
+  await ticket.openTicketsMenu(entity('ticket'));
   await page.waitForTimeout(1000);
   await page.getByRole('combobox').click();
   await expect(page.getByRole('option', { name: 'Create New View' })).toBeVisible(); 

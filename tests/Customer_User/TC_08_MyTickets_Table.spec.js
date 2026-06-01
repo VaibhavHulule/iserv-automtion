@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { entity } from '../../utils/entity/entity.js';
 import { LoginPage } from '../../pages/LoginPage';
 
 test("TC_08_CU Verify My Tickets table loads", async({page}) => {
@@ -16,9 +17,9 @@ test("TC_08_CU Verify My Tickets table loads", async({page}) => {
         console.log("Total Tickets present: "+(rowCount = await rowsLocator.count()));
     } catch (e) {
         // No rows appeared → verify "No Tickets" message
-        await expect(page.locator("//div[contains(text(),'No Tickets')]"))
+        await expect(page.locator(`//div[contains(text(),'${entity('ticket', 'noItemsMessage')}')]`))
             .toBeVisible();
-        console.log("No Tickets present under My Tickets section");
+        console.log(`No ${entity('ticket')} present under ${entity('ticket', 'myTicketsHeading')} section`);
     }
 
 });

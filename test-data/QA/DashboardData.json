@@ -6,7 +6,6 @@
     "closeButton": "Close Notifications"
   },
   "dashboard": {
-    "ticketsTab": "My tickets"
+    "ticketsTab": "{{ticket.myTicketsTab}}"
   }
-
 }

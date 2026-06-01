@@ -1,21 +1,18 @@
 {
-    "createTimeMaterialServiceReport": {
-      "menuLabel": "Service Reports",
-      "createButton": "Service Report",
-      "reportTypeCombobox": "Time & Material Service Report",
-      "reportTypeOption": "Time & Material Service Report",
-      "nameTextbox": "Please enter name for the",
-      "reportName": "SR for data issue",
-      "chooseDateButton": "Choose date, selected date is",
-      "dateGridcell": "21",
-      "ticketCombobox": "Select Project",
-      "ticketOption": "data failure issue",
-      "descriptionTextbox": "Please enter description...",
-      "description": "SR for data issue ",
-      "saveButton": "Save"
-    },
-    "addWorkLog": {
-    "menuLabel": "Service Reports",
+  "createTimeMaterialServiceReport": {
+    "reportTypeCombobox": "{{serviceReport.timeAndMaterial}}",
+    "reportTypeOption": "{{serviceReport.timeAndMaterial}}",
+    "nameTextbox": "Please enter name for the",
+    "reportName": "SR for data issue",
+    "chooseDateButton": "Choose date, selected date is",
+    "dateGridcell": "21",
+    "ticketCombobox": "{{ticket.selectCombobox}}",
+    "ticketOption": "data failure issue",
+    "descriptionTextbox": "Please enter description...",
+    "description": "SR for data issue ",
+    "saveButton": "Save"
+  },
+  "addWorkLog": {
     "filterText": "^All2$",
     "filterLocator": "div",
     "reportTitle": "SR for data issue",
@@ -30,7 +27,6 @@
     "successMessage": "Work Log added successfully!"
   },
   "addMaterialsLog": {
-    "menuLabel": "Service Reports",
     "filterText": "^All2$",
     "filterLocator": "div",
     "reportTitle": "SR for data issue",
@@ -45,17 +41,18 @@
     "successSelector": "#root",
     "successMessage": "Work Log added successfully!"
   },
-    "submitServiceReport": {
-      "menuLabel": "Service Reports",
-     "filterText": "^All2$",
+  "addMaterialsToExistingReport": {
+    "filterText": "^All2$",
     "filterLocator": "div",
-      "reportTitle": "SR for data issue",
-      "canvasClicks": [
-        { "x": 143, "y": 18 }
-      ],
-      "submitButton": "Submit For Approval",
-      "alertRole": "alert",
-      "successMessage": "Report Submitted Successfully!"
-    }
+    "reportTitle": "SR for data issue"
+  },
+  "submitServiceReport": {
+    "filterText": "^All2$",
+    "filterLocator": "div",
+    "reportTitle": "SR for data issue",
+    "canvasClicks": [{ "x": 143, "y": 18 }],
+    "submitButton": "Submit For Approval",
+    "alertRole": "alert",
+    "successMessage": "Report Submitted Successfully!"
   }
-  
+}

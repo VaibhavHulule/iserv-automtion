@@ -1,9 +1,5 @@
 import {test, expect} from '@playwright/test';
-import { LoginPage } from "./LoginPage";
-import { name } from '../playwright.config';
-import {ProjectNameData} from '../test-data/QA/addProjectDescription.json';
-import {ProjectDescriptionData} from '../test-data/QA/addProjectDescription.json';
-
+import { entity } from '../utils/entity/entity.js';
 
 exports.ProjectsPage =
 class ProjectsPage {
@@ -11,10 +7,12 @@ class ProjectsPage {
     constructor(page){
 
         this.page = page;
-        this.projectsMenuSidebar = "//p[normalize-space()='Projects']";
-        this.projectsMenuHeader = "//h4[normalize-space()='Projects']";
-        this.createProjectButton = "//button[normalize-space()='Create Project']";
-        this.createNewProjectPopUpHeader = "//h3[normalize-space()='Create New Project']";
+        const ticketPlural = () => entity('ticket');
+        const ticketSingular = () => entity('ticket', 'singular');
+        this.projectsMenuSidebar = () => `//p[normalize-space()='${ticketPlural()}']`;
+        this.projectsMenuHeader = () => `//h4[normalize-space()='${ticketPlural()}']`;
+        this.createProjectButton = () => `//button[normalize-space()='Create ${ticketSingular()}']`;
+        this.createNewProjectPopUpHeader = () => `//h3[normalize-space()='Create New ${ticketSingular()}']`;
         this.moreButton = "//button[normalize-space()='More']";
         this.selectAllProjectsCheckbox = "input[name='select_all_rows']";
         this.selectFirstRowProject = "div[role='rowgroup'] div:nth-child(1) div:nth-child(4)";
@@ -37,10 +35,10 @@ class ProjectsPage {
     };
 
     async createNewProject(name, description){
-        await this.page.locator(this.projectsMenuSidebar).click();
-        await expect.soft(this.page.locator(this.projectsMenuHeader)).toBeVisible();
-        await expect.soft(this.page.locator(this.projectsMenuHeader)).toContainText('Projects');
-        await this.page.locator(this.createProjectButton).click();
+        await this.page.locator(this.projectsMenuSidebar()).click();
+        await expect.soft(this.page.locator(this.projectsMenuHeader())).toBeVisible();
+        await expect.soft(this.page.locator(this.projectsMenuHeader())).toContainText(entity('ticket'));
+        await this.page.locator(this.createProjectButton()).click();
         await this.page.getByPlaceholder(this.selectCustomerDd).fill('Acme');
         await this.page.getByRole('option', { name: 'Acme Corp' }).click();
         await this.page.getByPlaceholder(this.selectUserDd).fill('Alice');

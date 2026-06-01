@@ -1,9 +1,11 @@
 import { test, expect } from '@playwright/test';
+import { resolveTestData } from '../../utils/entity/resolveTestData.js';
 import { LoginPage } from '../../pages/LoginPage.js';
 import { AppointmentsPage } from '../../pages/AppointmentsPage.js';
 import { ServiceReportsPage } from '../../pages/ServiceReportsPage.js';
 import data from '../../test-data/QA/AppointmentData.json' assert { type: "json" };
-import serviceReportsData from '../../test-data/QA/ServiceReportData.json' assert { type: "json" };
+import serviceReportsDataRaw from '../../test-data/QA/ServiceReportData.json';
+const serviceReportsData = resolveTestData(serviceReportsDataRaw);
 
 
 test('TC 21 Create a new appointment', async ({ page }) => {

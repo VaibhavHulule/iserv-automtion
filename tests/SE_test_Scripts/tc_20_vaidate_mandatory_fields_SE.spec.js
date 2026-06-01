@@ -1,7 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { entity } from '../../utils/entity/entity.js';
+import { resolveTestData } from '../../utils/entity/resolveTestData.js';
 import { LoginPage } from '../../pages/LoginPage.js';
 import { TicketPage } from '../../pages/TicketPage.js';
-import ticketData from '../../test-data/QA/ticketData.json' assert { type: "json" };
+import ticketDataRaw from '../../test-data/QA/ticketData.json';
+const ticketData = resolveTestData(ticketDataRaw);
 
 test('TC_Create Ticket Required Fields Validation', async ({ page }) => {
   const login = new LoginPage(page);
@@ -11,10 +14,10 @@ test('TC_Create Ticket Required Fields Validation', async ({ page }) => {
   await login.gotoLoginPage();
   await login.loginSE(process.env.SERVICEENGINEERUSERNAME, process.env.PASSWORD);
   // 2. Open Tickets
-  await ticket.openTicketsMenu(ticketData.createTicketRequiredFields.menuLabel);
+  await ticket.openTicketsMenu(entity('ticket'));
 
   // 3. Click New Ticket
-  await ticket.clickNewTicket(ticketData.createTicketRequiredFields.newTicketButton);
+  await ticket.clickNewTicket(entity('ticket', 'newButton'));
 
   // 4. Click Submit WITHOUT filling fields
   await ticket.submit(ticketData.createTicketRequiredFields.submitButton);

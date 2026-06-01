@@ -1,10 +1,8 @@
 {
   "createInvoice": {
-    "menuLabel": "Invoices",
-    "createInvoiceButton": "Invoice",
-    "ticketCombobox": "Select Project",
+    "ticketCombobox": "{{ticket.selectCombobox}}",
     "ticketOption": "1125400000 - Data failure issue",
-    "serviceReportCombobox": "Select Service Reports to Bill",
+    "serviceReportCombobox": "{{serviceReport.selectPluralToBill}}",
     "serviceReportOption": "SR1125100000: SR for data",
     "chooseDateButton": "Choose date, selected date is",
     "dateGridcell": "23",
@@ -15,19 +13,16 @@
     "notesTextbox": "Please enter notes for the",
     "notes": "invoice for conveyor repair issue",
     "nextButton": "Next",
-    "canvasClicks": [
-      { "x": 65, "y": 34 }
-    ],
+    "canvasClicks": [{ "x": 65, "y": 34 }],
     "saveAndSendButton": "Save & Send",
     "confirmSendButton": "Yes, Send",
     "rowgroupRole": "rowgroup",
-    "successText": "Invoice For Ticket #1125400000"
+    "successText": "{{invoice.singular}} For {{ticket.singular}} #1125400000"
   },
   "sendInvoice": {
-    "menuLabel": "Invoices",
     "invoiceTitle": "Invoice For Ticket #1125400001 - 12:56 PM",
-    "sendInvoiceButton": "Send Invoice",
+    "sendInvoiceButton": "{{invoice.sendInvoice}}",
     "sendWithSupportingOption": "Send Invoice with Supporting",
-    "successMessage": "Invoice Sent to the Customer"
+    "successMessage": "{{invoice.sentToCustomer}}"
   }
 }

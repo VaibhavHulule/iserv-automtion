@@ -1,7 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { entity } from '../../utils/entity/entity.js';
+import { resolveTestData } from '../../utils/entity/resolveTestData.js';
 import { LoginPage } from '../../pages/LoginPage.js';
 import { ServiceReportsPage } from '../../pages/ServiceReportsPage.js';
-import serviceReportsData from '../../test-data/QA/ServiceReportData.json' assert { type: "json" };
+import serviceReportsDataRaw from '../../test-data/QA/ServiceReportData.json';
+const serviceReportsData = resolveTestData(serviceReportsDataRaw);
 
 test('TC 09 Create Time & Material Service Report', async ({ page }) => {
   const login = new LoginPage(page);
@@ -10,8 +13,8 @@ test('TC 09 Create Time & Material Service Report', async ({ page }) => {
   await login.gotoLoginPage();
   await login.loginSE(process.env.ADMINUSERNAME, process.env.PASSWORD);
 
-  await sr.openServiceReportsMenu(serviceReportsData.createTimeMaterialServiceReport.menuLabel);
-  await sr.clickCreateServiceReport(serviceReportsData.createTimeMaterialServiceReport.createButton);
+  await sr.openServiceReportsMenu(entity('serviceReport'));
+  await sr.clickCreateServiceReport(entity('serviceReport', 'createButton'));
 
   await sr.selectReportType(
     serviceReportsData.createTimeMaterialServiceReport.reportTypeCombobox,

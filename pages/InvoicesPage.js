@@ -1,3 +1,5 @@
+import { entity } from '../utils/entity/entity.js';
+
 export class InvoicesPage {
   constructor(page) {
     this.page = page;
@@ -36,7 +38,7 @@ export class InvoicesPage {
   }
 
   // ---------- MENU ----------
-  async openInvoicesMenu(menuLabel) {
+  async openInvoicesMenu(menuLabel = entity('invoice')) {
     await this.menuLabel(menuLabel).click();
   }
 
@@ -45,7 +47,7 @@ export class InvoicesPage {
     await this.textByContent(invoiceTitle).click();
   }
 
-  async clickCreateInvoice(createInvoiceButton) {
+  async clickCreateInvoice(createInvoiceButton = entity('invoice', 'createButton')) {
     await this.roleButton(createInvoiceButton).click();
   }
 

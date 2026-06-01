@@ -1,11 +1,13 @@
+import { entity } from '../utils/entity/entity.js';
+
 export class ServiceReportsPage {
   constructor(page) { this.page = page; }
 
-  async openServiceReportsMenu(menuLabel) {
+  async openServiceReportsMenu(menuLabel = entity('serviceReport')) {
     await this.page.getByLabel(menuLabel, { exact: true }).click();
   }
 
-  async clickCreateServiceReport(createButton) {
+  async clickCreateServiceReport(createButton = entity('serviceReport', 'createButton')) {
     await this.page.getByRole('button', { name: createButton, exact: true }).click();
   }
 
@@ -125,16 +127,16 @@ async searchAndEditServiceReport(searchText, updatedName) {
   await searchBox.fill(searchText);
  
   // Click edit
-  await this.page.getByRole('button', { name: 'Edit Service Report Name' }).click();
+  await this.page.getByRole('button', { name: entity('serviceReport', 'editNameButton') }).click();
 
-  const nameTextbox = this.page.getByRole('textbox', { name: 'Service Report Name' });
+  const nameTextbox = this.page.getByRole('textbox', { name: entity('serviceReport', 'nameTextbox') });
 
   // Clear + update (cleaner than ArrowRight spam)
   await nameTextbox.click();
   await nameTextbox.fill(updatedName);
 
   // Save
-  await this.page.getByRole('button', { name: 'Save Service Report Name' }).click();
+  await this.page.getByRole('button', { name: entity('serviceReport', 'saveNameButton') }).click();
 }
 
 async searchAndDeleteServiceReport(updatedName) {
@@ -145,7 +147,7 @@ async searchAndDeleteServiceReport(updatedName) {
   await searchBox.fill(updatedName);
  await this.page.waitForTimeout(1000); // Wait for search results to update
   // Click delete 
-  await this.page.getByRole('button', { name: 'Delete Service Report' }).click();
+  await this.page.getByRole('button', { name: entity('serviceReport', 'deleteButton') }).click();
   // await expect(page.getByRole('dialog', { name: 'Delete Service Report?' })).toBeVisible();
 
   await this.page.getByRole('button', { name: 'Delete' }).click();

@@ -1,7 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { entity } from '../../utils/entity/entity.js';
+import { resolveTestData } from '../../utils/entity/resolveTestData.js';
 import { LoginPage } from '../../pages/LoginPage.js';
 import { QuotesPage } from '../../pages/QuotesPage.js';
-import quotesData from '../../test-data/QA/quotesData.json' assert { type: "json" };
+import quotesDataRaw from '../../test-data/QA/quotesData.json';
+const quotesData = resolveTestData(quotesDataRaw);
 
 test('TC 07 Create Time & Material Quote With Resource', async ({ page }) => {
   const login = new LoginPage(page);
@@ -12,14 +15,14 @@ test('TC 07 Create Time & Material Quote With Resource', async ({ page }) => {
   await login.loginSE(process.env.ADMINUSERNAME, process.env.PASSWORD);
 
   // Navigate to Quotes
-  await quotes.openQuotesMenu(quotesData.createQuoteWithResource.menuLabel);
+  await quotes.openQuotesMenu(entity('quote'));
 
   // Sometimes menu may appear twice, add this if needed:
-  if (quotesData.createQuoteWithResource.primaryQuotesMenu)
-    await quotes.openQuotesMenu(quotesData.createQuoteWithResource.primaryQuotesMenu);
+  if (entity('quote'))
+    await quotes.openQuotesMenu(entity('quote'));
 
   // Add Quote
-  await quotes.clickAddQuote(quotesData.createQuoteWithResource.addQuoteButton);
+  await quotes.clickAddQuote(entity('quote', 'createButton'));
 
   // Select Quote Type
   await quotes.selectQuoteType(

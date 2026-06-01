@@ -1,3 +1,5 @@
+import { entity } from '../utils/entity/entity.js';
+
 export class QuotesPage {
   constructor(page) {
     this.page=page;
@@ -47,12 +49,12 @@ export class QuotesPage {
   
 
   // ---------- MENU ----------
-  async openQuotesMenu(menuLabel) {
+  async openQuotesMenu(menuLabel = entity('quote')) {
     await this.menuLabel(menuLabel).click();
   }
 
   // ---------- CREATE QUOTE ----------
-  async clickAddQuote(addQuoteButton) {
+  async clickAddQuote(addQuoteButton = entity('quote', 'createButton')) {
     await this.roleButton(addQuoteButton).click();
   }
 

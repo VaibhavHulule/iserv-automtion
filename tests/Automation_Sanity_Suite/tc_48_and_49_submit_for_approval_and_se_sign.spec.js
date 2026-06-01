@@ -1,7 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { entity } from '../../utils/entity/entity.js';
+import { resolveTestData } from '../../utils/entity/resolveTestData.js';
 import { LoginPage } from '../../pages/LoginPage.js';
 import { ServiceReportsPage } from '../../pages/ServiceReportsPage.js';
-import serviceReportsData from '../../test-data/QA/ServiceReportData.json' assert { type: "json" };
+import serviceReportsDataRaw from '../../test-data/QA/ServiceReportData.json';
+const serviceReportsData = resolveTestData(serviceReportsDataRaw);
 
 test('TC_Submit Service Report for Approval', async ({ page }) => {
   const login = new LoginPage(page);
@@ -11,7 +14,7 @@ test('TC_Submit Service Report for Approval', async ({ page }) => {
   await login.loginSE(process.env.SEUSERNAME, process.env.PASSWORD);
 
   // Open menu and filter
-  await sr.openServiceReportsMenu(serviceReportsData.submitServiceReport.menuLabel);
+  await sr.openServiceReportsMenu(entity('serviceReport'));
   await sr.clickFilterByText(
     serviceReportsData.submitServiceReport.filterLocator,
     serviceReportsData.submitServiceReport.filterText

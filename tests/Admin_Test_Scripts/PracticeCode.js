@@ -1,7 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { entity } from '../../utils/entity/entity.js';
+import { resolveTestData } from '../../utils/entity/resolveTestData.js';
 import { LoginPage } from '../../pages/LoginPage.js';
 import { TicketPage } from '../../pages/TicketPage.js'; // ✅ FIX
-import ticketData from '../../test-data/QA/ticketData.json' assert { type: "json" }; // ✅ FIX
+import ticketDataRaw from '../../test-data/QA/ticketData.json';
+const ticketData = resolveTestData(ticketDataRaw); // ✅ FIX
 
 //test('TC 02 Create 10 Tickets', async ({ page }) => {
 test('TC 22 Create 10 Tickets', async ({ page }) => {
@@ -13,12 +16,9 @@ test('TC 22 Create 10 Tickets', async ({ page }) => {
 
   for (let i = 1; i <= 10; i++) {
 
-    await ticket.openTicketsMenu(
-      ticketData.createTicket.menuLabel,
-      ticketData.createTicket.menuText
-    );
+    await ticket.openTicketsMenu();
 
-    await ticket.clickNewTicket(ticketData.createTicket.newTicketButton);
+    await ticket.clickNewTicket(entity('ticket', 'newButton'));
 
     await ticket.selectCustomer(
       ticketData.createTicket.customerCombo,

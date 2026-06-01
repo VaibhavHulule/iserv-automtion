@@ -19,6 +19,7 @@ dotenv.config({ path: path.resolve(__dirname, '..', '.env') });
  * @see https://playwright.dev/docs/test-configuration
  */
 export default defineConfig({
+  globalSetup: require.resolve('./global-setup.mjs'),
   testDir: './tests',
   /* Global timeout for all tests */
   timeout: 60000, // 60 seconds default

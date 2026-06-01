@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test';
+import { resolveTestData } from '../../utils/entity/resolveTestData.js';
 import { LoginPage } from '../../pages/LoginPage.js';
 import { DashboardPage } from '../../pages/DashboardPage.js';
-import dashboardData from '../../test-data/QA/DashboardData.json' assert { type: "json" };
+import dashboardDataRaw from '../../test-data/QA/DashboardData.json';
+const dashboardData = resolveTestData(dashboardDataRaw);
 
 test('TC_Navigate to My Tickets', async ({ page }) => {
   const login = new LoginPage(page);

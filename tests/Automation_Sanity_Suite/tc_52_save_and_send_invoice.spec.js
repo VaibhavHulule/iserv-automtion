@@ -1,7 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { entity } from '../../utils/entity/entity.js';
+import { resolveTestData } from '../../utils/entity/resolveTestData.js';
 import { LoginPage } from '../../pages/LoginPage.js';
 import { InvoicesPage } from '../../pages/InvoicesPage.js';
-import invoicesData from '../../test-data/QA/InvoiceData.json' assert { type: "json" };
+import invoicesDataRaw from '../../test-data/QA/InvoiceData.json';
+const invoicesData = resolveTestData(invoicesDataRaw);
 
 test('TC_Send Invoice with Supporting Documents', async ({ page }) => {
   const login = new LoginPage(page);
@@ -12,7 +15,7 @@ test('TC_Send Invoice with Supporting Documents', async ({ page }) => {
   await login.loginSE(process.env.SEUSERNAME, process.env.PASSWORD);
 
   // Open Invoices menu
-  await invoices.openInvoicesMenu(invoicesData.sendInvoice.menuLabel);
+  await invoices.openInvoicesMenu(entity('invoice'));
 
   // Open specific invoice by title
   await invoices.openInvoiceByTitle(invoicesData.sendInvoice.invoiceTitle);

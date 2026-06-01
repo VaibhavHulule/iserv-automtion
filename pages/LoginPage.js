@@ -17,6 +17,8 @@ class LoginPage {
     }
 
     async gotoLoginPage() {
+        const { reloadEntityStoreFromCache } = await import('../utils/entity/syncEntityStore.js');
+        reloadEntityStoreFromCache();
         await this.page.goto(process.env.URL);
 
     };
@@ -59,7 +61,5 @@ class LoginPage {
           .click({ timeout: 5000 })
           .catch(() => {});
       };
-
-    
 
 };

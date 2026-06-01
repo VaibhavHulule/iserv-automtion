@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test';
+import { resolveTestData } from '../../utils/entity/resolveTestData.js';
 import { LoginPage } from '../../pages/LoginPage.js';
 import { TicketPage } from '../../pages/TicketPage.js';
-import ticketData from '../../test-data/QA/ticketData.json' assert { type: "json" };
+import ticketDataRaw from '../../test-data/QA/ticketData.json';
+const ticketData = resolveTestData(ticketDataRaw);
 
 test('TC_Update Ticket Status', async ({ page }) => {
   const login = new LoginPage(page);
@@ -12,10 +14,7 @@ test('TC_Update Ticket Status', async ({ page }) => {
   await login.loginSE(process.env.SEUSERNAME, process.env.PASSWORD);
 
   // 2. Open ticket menu (sidebar and landing page)
-  await ticket.openTicketsMenu(
-    ticketData.updateTicketStatus.menuLabel,
-    ticketData.updateTicketStatus.menuText
-  );
+  await ticket.openTicketsMenu();
 
   // 3. Open the ticket by its title
   await ticket.openTicketByTitle(ticketData.updateTicketStatus.ticketTitle);

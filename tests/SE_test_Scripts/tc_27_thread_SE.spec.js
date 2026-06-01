@@ -1,7 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { entity } from '../../utils/entity/entity.js';
+import { resolveTestData } from '../../utils/entity/resolveTestData.js';
 import { LoginPage } from '../../pages/LoginPage.js';
 import { TicketPage } from '../../pages/TicketPage.js';
-import ticketData from '../../test-data/QA/ticketData.json' assert { type: "json" };
+import ticketDataRaw from '../../test-data/QA/ticketData.json';
+const ticketData = resolveTestData(ticketDataRaw);
 
 test('TC_Post Internal Notes and Verify Notification', async ({ page }) => {
   const login = new LoginPage(page);
@@ -12,7 +15,7 @@ test('TC_Post Internal Notes and Verify Notification', async ({ page }) => {
   await login.loginSE(process.env.SERVICEENGINEERUSERNAME, process.env.PASSWORD);
 
   // Navigate to Tickets and open specific ticket
-  await ticket.openTicketsMenu(ticketData.postInternalNotes.menuLabel);
+  await ticket.openTicketsMenu(entity('ticket'));
   await ticket.switchToTableView(ticketData.postInternalNotes.tableViewButton);
   await ticket.openTicketByNumber(ticketData.postInternalNotes.ticketNumber);
 

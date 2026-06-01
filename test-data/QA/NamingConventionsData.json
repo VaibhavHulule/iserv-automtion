@@ -1,0 +1,37 @@
+{
+  "navigation": {
+    "userMenuText": "JD",
+    "systemSettingsText": "System Settings",
+    "applicationSettingsLabel": "Application Settings",
+    "namingConventionsTab": "Naming Conventions"
+  },
+  "readStrategy": "namingTable",
+  "tableColumns": {
+    "namespaceIndex": 0,
+    "descriptionIndex": 1,
+    "displayNameIndex": 2
+  },
+  "entityOverrides": {},
+  "fieldLabels": {
+    "ticket": {
+      "rowLabel": "Ticket",
+      "rowLabels": ["Ticket"],
+      "namespacePlaceholder": "e.g., ticket"
+    },
+    "quote": {
+      "rowLabel": "Quote",
+      "rowLabels": ["Quote"],
+      "namespacePlaceholder": "e.g., quote"
+    },
+    "invoice": {
+      "rowLabel": "Invoice",
+      "rowLabels": ["Invoice", "Invoices", "Billing"],
+      "namespacePlaceholder": "e.g., invoice"
+    },
+    "serviceReport": {
+      "rowLabel": "Service Report",
+      "rowLabels": ["Service Report", "Service report"],
+      "namespacePlaceholder": "e.g., service report"
+    }
+  }
+}

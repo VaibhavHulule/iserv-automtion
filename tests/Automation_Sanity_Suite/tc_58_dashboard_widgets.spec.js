@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test';
+import { resolveTestData } from '../../utils/entity/resolveTestData.js';
 import { LoginPage } from '../../pages/LoginPage.js';
 import { DashboardPage } from '../../pages/DashboardPage.js';
-import notificationsData from '../../test-data/QA/DashboardData.json' assert { type: "json" };
+import notificationsDataRaw from '../../test-data/QA/DashboardData.json';
+const notificationsData = resolveTestData(notificationsDataRaw);
 
 test('TC_Notifications Menu Open/Close', async ({ page }) => {
   const login = new LoginPage(page);

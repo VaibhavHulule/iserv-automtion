@@ -1,3 +1,5 @@
+import { entity } from '../utils/entity/entity.js';
+
 export class DashboardPage {
   constructor(page) {
     this.page=page;
@@ -27,7 +29,7 @@ export class DashboardPage {
     await this.closeNotificationsBtn(closeButtonName).click();
   }
 
-  async goToMyTickets(ticketsTabText) {
+  async goToMyTickets(ticketsTabText = entity('ticket', 'myTicketsTab')) {
     await this.myTicketsTab(ticketsTabText).click();
   }
 }

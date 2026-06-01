@@ -1,9 +1,11 @@
 import { test, expect } from '@playwright/test';
+import { resolveTestData } from '../../utils/entity/resolveTestData.js';
 import { LoginPage } from '../../pages/LoginPage.js';
 import { AppointmentsPage } from '../../pages/AppointmentsPage.js';
 import data from '../../test-data/QA/AppointmentData.json' assert { type: "json" };
 import { QuotesPage } from '../../pages/QuotesPage.js';
-import quotesData from '../../test-data/QA/quotesData.json' assert { type: "json" };
+import quotesDataRaw from '../../test-data/QA/quotesData.json';
+const quotesData = resolveTestData(quotesDataRaw);
 
 test('TC 22 Validate unavailable time', async ({ page }) => {
   const login = new LoginPage(page);

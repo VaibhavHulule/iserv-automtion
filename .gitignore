@@ -19,3 +19,6 @@ debug.log
 
 # Environment
 .env
+
+# Dynamic entity names (fetched per customer / tenant)
+entity-cache.json

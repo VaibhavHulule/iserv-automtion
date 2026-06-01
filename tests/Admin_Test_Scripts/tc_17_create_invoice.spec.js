@@ -1,7 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { entity } from '../../utils/entity/entity.js';
+import { resolveTestData } from '../../utils/entity/resolveTestData.js';
 import { LoginPage } from '../../pages/LoginPage.js';
 import { InvoicesPage } from '../../pages/InvoicesPage.js';
-import invoicesData from '../../test-data/QA/InvoiceData.json' assert { type: "json" };
+import invoicesDataRaw from '../../test-data/QA/InvoiceData.json';
+const invoicesData = resolveTestData(invoicesDataRaw);
 
 test('TC 17 Create Invoice', async ({ page }) => {
   const login = new LoginPage(page);
@@ -12,10 +15,10 @@ test('TC 17 Create Invoice', async ({ page }) => {
   await login.loginSE(process.env.SEUSERNAME, process.env.PASSWORD);
 
   // Open Invoices menu
-  await invoices.openInvoicesMenu(invoicesData.createInvoice.menuLabel);
+  await invoices.openInvoicesMenu(entity('invoice'));
 
   // Create Invoice
-  await invoices.clickCreateInvoice(invoicesData.createInvoice.createInvoiceButton);
+  await invoices.clickCreateInvoice(entity('invoice', 'createButton'));
 
   // Select Ticket
   await invoices.selectTicket(

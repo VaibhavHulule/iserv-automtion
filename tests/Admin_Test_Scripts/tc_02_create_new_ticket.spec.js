@@ -1,7 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { entity } from '../../utils/entity/entity.js';
+import { resolveTestData } from '../../utils/entity/resolveTestData.js';
 import { LoginPage } from '../../pages/LoginPage.js';
 import { TicketPage } from '../../pages/TicketPage.js';
-import ticketData from '../../test-data/QA/ticketData.json' ;
+import ticketDataRaw from '../../test-data/QA/ticketData.json';
+const ticketData = resolveTestData(ticketDataRaw);
 
 test('TC 02 Create Ticket', async ({ page }) => {
   const login = new LoginPage(page);
@@ -12,13 +15,10 @@ test('TC 02 Create Ticket', async ({ page }) => {
   await login.loginSE(process.env.ADMINUSERNAME, process.env.PASSWORD);
 
   // 2. Tickets Menu
-  await ticket.openTicketsMenu(
-    ticketData.createTicket.menuLabel,
-    ticketData.createTicket.menuText
-  );
+  await ticket.openTicketsMenu();
 
   // 3. New Ticket
-  await ticket.clickNewTicket(ticketData.createTicket.newTicketButton);
+  await ticket.clickNewTicket(entity('ticket', 'newButton'));
 
   // 4. Select Customer
   await ticket.selectCustomer(
