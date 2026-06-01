@@ -1,0 +1,78 @@
+{
+  "appointmentsMenu": "Appointments",
+  "addAppointmentButton": "Appointment",
+  "titleInput": "Please specify the title for",
+  "titleFirst": "A",
+  "titleFinal": "Apponitment for data quality checking",
+  "descriptionEditor": ".jodit-wysiwyg",
+  "descriptionFirst": "A",
+  "descriptionFinal": "Appointment quality checking",
+
+  "startDateButton": "Choose date, selected date is",
+  "startDateGridcell": "28",
+  "startMinutesOption": "05 minutes",
+  "startOkButton": "OK",
+
+  "endDateButton": "Choose date, selected date is",
+  "endHoursOption": "10 hours",
+  "endMinutesOption": "0 minutes",
+  "endPeriodOption": "PM",
+  "endOkButton": "OK",
+
+  "timeZoneCombo": "Select Time Zone",
+  "timeZoneFill": "asia/ca",
+  "timeZoneOption": "Asia/Calcutta - UTC+05:",
+
+  "ticketCombo": "Select Ticket",
+  "ticketOption": "1125400001 - ticket for data issue",
+
+  "serviceReportDiv": "Select Service Report",
+  "serviceReportOption": "SR1125100001: SR for data failure issue",
+
+  "customerLocationCombo": "Select Customer Location",
+  "customerLocationOption": "Acme HQ : 144 Main St,",
+
+  "assigneeDiv": "Select Assignee",
+  "assigneeOption": "John Doe",
+
+  "submitButton": "Submit",
+  "successMsgSelector": "#swal2-html-container",
+  "successMessage": "Appointment has been updated successfully",
+  "okButton": "OK",
+
+  
+
+  "listViewLabel": "List View",
+  "editAppointmentLabel": "Edit Appointment",
+  "updatedTitle": "Appointment for data quality and management checking",
+  "updateLocationOption": "-- Default -- : 123 Main St,",
+  "updateButton": "Update",
+  "successUpdateMessage": "Appointment has been updated successfully",
+
+  "negativeAppointment": {
+    "title": "appointment for data leak",
+    "description": "data leak",
+    "startDateButton": "Choose date, selected date is",
+  "startDateGridcell": "27",
+  "startMinutesOption": "05 minutes",
+  "startOkButton": "OK",
+
+  "endDateButton": "Choose date, selected date is",
+  "endHoursOption": "10 hours",
+  "endMinutesOption": "0 minutes",
+  "endPeriodOption": "PM",
+  "endOkButton": "OK",
+    "timeZoneCombo": "Select Time Zone",
+    "timeZoneFill": "asia/ca",
+    "timeZoneOption": "Asia/Calcutta - UTC+05:",
+    "ticketDiv": "Select Ticket",
+    "ticketOption": "1125400001 - ticket for data issue",
+    "customerLocationCombo": "Select Customer Location",
+    "customerLocationOption": "Acme HQ : 144 Main St,",
+    "assigneeCombo": "Select Assignee",
+    "assigneeOption": "JD John Doe",
+    "submitButton": "Submit",
+    "errorDialogRole": "alert",
+    "errorMessage": "Agent not available during requested time"
+  }
+}

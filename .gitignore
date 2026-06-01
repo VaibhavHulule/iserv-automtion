@@ -8,3 +8,14 @@ node_modules/
 /playwright/.auth/
 /allure-results/
 /screenshots/
+
+# Reports
+results.json
+results.xml
+
+# Logs
+debug.log
+*.log
+
+# Environment
+.env

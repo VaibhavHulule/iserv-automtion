@@ -17,7 +17,20 @@ export class EquipmentPage {
         await this.searchBox.press('Enter');
         await this.page.waitForTimeout(1000); // Allow grid to refresh
     }
+ // Edit equipment
+    async editEquipment(updatedName) {
+        await this.page.getByRole('button', { name: 'Actions' }).nth(1).click();
+        await this.page.locator('input[name="equipmentName"]').fill(updatedName);
 
+        await this.page.getByRole('button', { name: 'Next' }).click();
+  await this.page.getByRole('button', { name: 'Next' }).click();
+  await this.page.getByRole('button', { name: 'Update Equipment' }).click();
+    }
+    // Delete equipment
+    async deleteEquipment() {
+        await this.page.getByRole('button', { name: 'Actions' }).nth(3).click();
+        await this.page.getByRole('button', { name: 'Delete', exact: true }).click();  
+    }
     // Clear search field
     async clearSearch() {
         await this.searchBox.click();

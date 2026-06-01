@@ -27,7 +27,11 @@ export class ServiceReportsPage {
 
   async selectTicket(ticketCombobox, ticketOption) {
     await this.page.getByRole('combobox', { name: ticketCombobox }).click();
-    await this.page.getByRole('option', { name: ticketOption }).click();
+    const option = this.page
+      .getByRole('option')
+      .filter({ hasText: ticketOption })
+      .first();
+    await option.click();
   }
 
   async fillDescription(descriptionTextbox, description) {
@@ -108,5 +112,48 @@ getMaterialsLogSuccessMessage(successSelector) {
   return this.page.locator(successSelector);
 }
 
+async saveServiceReport(saveButton) {
+  await this.page.getByRole('button', { name: saveButton }).click();
+}
+
+// ✅ NEW METHOD ( code refactored)
+async searchAndEditServiceReport(searchText, updatedName) {
+  const searchBox = this.page.getByRole('textbox', { name: 'Search...' });
+
+  // Search
+  await searchBox.click();
+  await searchBox.fill(searchText);
+ 
+  // Click edit
+  await this.page.getByRole('button', { name: 'Edit Service Report Name' }).click();
+
+  const nameTextbox = this.page.getByRole('textbox', { name: 'Service Report Name' });
+
+  // Clear + update (cleaner than ArrowRight spam)
+  await nameTextbox.click();
+  await nameTextbox.fill(updatedName);
+
+  // Save
+  await this.page.getByRole('button', { name: 'Save Service Report Name' }).click();
+}
+
+async searchAndDeleteServiceReport(updatedName) {
+  const searchBox = this.page.getByRole('textbox', { name: 'Search...' });
+
+  // Search
+  await searchBox.click();
+  await searchBox.fill(updatedName);
+ await this.page.waitForTimeout(1000); // Wait for search results to update
+  // Click delete 
+  await this.page.getByRole('button', { name: 'Delete Service Report' }).click();
+  // await expect(page.getByRole('dialog', { name: 'Delete Service Report?' })).toBeVisible();
+
+  await this.page.getByRole('button', { name: 'Delete' }).click();
+  
+  await searchBox.click();
+  await searchBox.fill(updatedName);
+
+  
+}
 
 }

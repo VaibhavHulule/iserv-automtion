@@ -12,10 +12,15 @@ class KnowledgebasePage {
     this.visibilityCombobox = "//div[@role='combobox']";
     this.internalNotesTextarea = "textarea[name='internalNotes']";
     this.saveButton = "//button[normalize-space()='Save']";
-
+    this.searchBox = page.getByRole('textbox', { name: 'Search...' });
     // Success / Popups
     this.successMessageContainer = "#swal2-html-container";
     this.okButton = "//button[normalize-space()='OK']";
+    // ---------- DELETE CONFIRMATION ----------
+  this.confirmDeleteBtn = page
+  .getByRole('dialog')
+  .getByRole('button', { name: 'Delete' });
+
   }
 
   // -------------------------
@@ -132,5 +137,11 @@ class KnowledgebasePage {
 async navigateToDocuments() {
   await this.page.getByLabel('Documents').getByText('Documents').click();
 }
-
+async confirmDelete() {
+  await this.page.getByRole('dialog').waitFor();
+  await this.confirmDeleteBtn.click();
+}
+async searchCategory(categoryTitle) {
+  await this.searchBox.fill(categoryTitle);
+}
 };

@@ -40,4 +40,25 @@ class ProvisionsPage {
     async clickOKButton() {
         await this.page.getByRole('button', { name: 'OK' }).click();
     }
+    // Navigate to Provision page and wait for grid
+    async navigateToProvision() {
+        const provision = this.page.getByLabel('Provisions').getByText('Provisions');
+      
+        await provision.scrollIntoViewIfNeeded();
+        await provision.click();
+      }
+      // Edit provision
+    async editProvision() {//Decommissioned
+        await this.page.getByRole('button', { name: 'Actions' }).nth(1).click();
+        await this.page.getByRole('combobox', { name: 'Commissioned' }).click();
+        await this.page.getByRole('option', { name: 'Decommissioned' }).click();
+        await this.page.waitForTimeout(2000); 
+        await this.page.getByRole('button', { name: 'Update' }).click();
+    }
+    //Delete Provision
+    async deleteProvision() {
+        await this.page.getByRole('button', { name: 'Actions' }).nth(3).click();
+        await this.page.getByRole('button', { name: 'Delete', exact: true }).click();  
+
+}
 }

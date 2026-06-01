@@ -2,8 +2,8 @@ export class CustomersPage {
     constructor(page) {
         this.page = page;
         this.customerSideBarMenu = "div[aria-label='Organizations']";
-        this.usersSideBarMenu = "div[aria-label='Users']";
-        this.addCustomerUserBtn = "//button[normalize-space()='Customer User']";
+        this.usersSideBarMenu = "div[aria-label='Customers']";
+        this.addCustomerUserBtn = "//button[normalize-space()='Users']";
 
         // Common locators
         this.addCustomerBtn = 'button:has-text("Customer")';
@@ -16,11 +16,14 @@ export class CustomersPage {
         await this.page.locator(this.customerSideBarMenu).click();
         await this.page.locator(this.usersSideBarMenu).click();
     };
-
-
+// Navigate to Customers (Left Menu → Customers) - alternate method
+    async gotoCustomers() {
+        await this.page.locator('div:nth-child(5) > div > .MuiBox-root.css-112n4bi > .MuiBox-root.css-al6ceu > .MuiSvgIcon-root').click();
+        await this.page.getByText('Business Units').nth(1).click();
+    }
     // Begin adding a new Customer
     async startAddCustomer() {
-        await this.page.getByRole('button', { name: 'Customer' }).click();
+        await this.page.getByRole('button', { name: 'Business Unit' }).click();
         await this.page.locator('input[name="customer_name"]').waitFor({ state: 'visible', timeout: 7000 });
     }
 

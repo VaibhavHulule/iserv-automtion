@@ -8,14 +8,14 @@
     "state": "Maharashtra",
     "city": "Hadapsar Pune",
     "zip": "415120",
-    "successMessage": "Organization created successfully"
+    "successMessage": "Business Unit created successfully"
   },
  "EditCustomer": {
     "name": "Apex Logistics Data",
     "website": "www.apexlogistics.datacom",
     "street1": "Balewadi High street baner pimpari chinchwad",
     "status": "Inactive",
-    "successMessage": "Organization updated successfully"
+    "successMessage": "Business Unit updated successfully"
   },
    "AddCustomerSite": {
     "site_name": "balewadi site",

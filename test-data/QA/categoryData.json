@@ -1,0 +1,10 @@
+{
+    "addCategory": {
+        "categoryTitle": "Test Category",
+        "categoryDescription": "Category created for testing purposes",
+        "visibilityOption": "Public",
+        "internalNotes": "New category added for testing",
+        "okButtonName": "OK",
+        "successMessage": "The document category has been created successfully"
+      }
+}

@@ -1,59 +1,61 @@
 {
-  "createTimeMaterialServiceReport": {
+    "createTimeMaterialServiceReport": {
+      "menuLabel": "Service Reports",
+      "createButton": "Service Report",
+      "reportTypeCombobox": "Time & Material Service Report",
+      "reportTypeOption": "Time & Material Service Report",
+      "nameTextbox": "Please enter name for the",
+      "reportName": "SR for data issue",
+      "chooseDateButton": "Choose date, selected date is",
+      "dateGridcell": "21",
+      "ticketCombobox": "Select Project",
+      "ticketOption": "data failure issue",
+      "descriptionTextbox": "Please enter description...",
+      "description": "SR for data issue ",
+      "saveButton": "Save"
+    },
+    "addWorkLog": {
     "menuLabel": "Service Reports",
-    "createButton": "Service Report",
-    "reportTypeCombobox": "Time & Material Service Report",
-    "reportTypeOption": "Time & Material Service Report",
-    "nameTextbox": "Please enter name for the",
-    "reportName": "SR for data issue",
-    "chooseDateButton": "Choose date, selected date is",
-    "dateGridcell": "21",
-    "ticketCombobox": "Select Ticket",
-    "ticketOption": "1125400000 - Data failure issue",
-    "descriptionTextbox": "Please enter description...",
-    "description": "SR for data issue ",
-    "saveButton": "Save"
-  },
-  "addWorkLog": {
-  "menuLabel": "Service Reports",
-  "filterText": "^All2$",
-  "filterLocator": "div",
-  "reportTitle": "SR for data issue",
-  "addWorkLogButton": "Add Work Log Hours",
-  "hoursPlaceholder": "Please enter hours for the",
-  "workHours": "200",
-  "descriptionTextbox": "Please enter description...",
-  "workLogDescription": "200 hours are required",
-  "saveButton": "Save & Close",
-  "successSelector": "#root",
-  "successMessage": "Work Log added successfully!"
-},
-"addMaterialsLog": {
-  "menuLabel": "Service Reports",
-  "filterText": "^All2$",
-  "filterLocator": "div",
-  "reportTitle": "SR for data issue",
-  "addMaterialsLogButton": "Add Materials / Expenses Log",
-  "materialCombobox": "select an item",
-  "materialOption": "Conveyor Assembly",
-  "quantityPlaceholder": "Please enter quantity for the",
-  "materialQuantity": "10",
-  "descriptionTextbox": "Please enter description...",
-  "logDescription": "10 hours are required",
-  "saveButton": "Save & Close",
-  "successSelector": "#root",
-  "successMessage": "Work Log added successfully!"
-},
-  "submitServiceReport": {
-    "menuLabel": "Service Reports",
-   "filterText": "^All2$",
-  "filterLocator": "div",
+    "filterText": "^All2$",
+    "filterLocator": "div",
     "reportTitle": "SR for data issue",
-    "canvasClicks": [
-      { "x": 143, "y": 18 }
-    ],
-    "submitButton": "Submit For Approval",
-    "alertRole": "alert",
-    "successMessage": "Report Submitted Successfully!"
+    "updatedTitle": "SR for data issue 1",
+    "addWorkLogButton": "Add Work Log Hours",
+    "hoursPlaceholder": "Please enter hours for the",
+    "workHours": "200",
+    "descriptionTextbox": "Please enter description...",
+    "workLogDescription": "200 hours are required",
+    "saveButton": "Save & Close",
+    "successSelector": "#root",
+    "successMessage": "Work Log added successfully!"
+  },
+  "addMaterialsLog": {
+    "menuLabel": "Service Reports",
+    "filterText": "^All2$",
+    "filterLocator": "div",
+    "reportTitle": "SR for data issue",
+    "addMaterialsLogButton": "Add Materials / Expenses Log",
+    "materialCombobox": "select an item",
+    "materialOption": "Conveyor Assembly",
+    "quantityPlaceholder": "Please enter quantity for the",
+    "materialQuantity": "10",
+    "descriptionTextbox": "Please enter description...",
+    "logDescription": "10 hours are required",
+    "saveButton": "Save & Close",
+    "successSelector": "#root",
+    "successMessage": "Work Log added successfully!"
+  },
+    "submitServiceReport": {
+      "menuLabel": "Service Reports",
+     "filterText": "^All2$",
+    "filterLocator": "div",
+      "reportTitle": "SR for data issue",
+      "canvasClicks": [
+        { "x": 143, "y": 18 }
+      ],
+      "submitButton": "Submit For Approval",
+      "alertRole": "alert",
+      "successMessage": "Report Submitted Successfully!"
+    }
   }
-}
+  

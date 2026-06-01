@@ -8,10 +8,18 @@
     "status": "Active",
     "notes": "New customer user",
     "username": "charlie123",
-    "successMsg": "User \"Jonny Bob\" has been created successfully.",
-    "uniqueUsernameErrorMsg": "A record with the same jonny123@gmail.com-active () already exists."
+    "successMsg": "User \"Charlie Bob\" has been created successfully.",
+    "uniqueUsernameErrorMsg": "A record with the same email (charlie123@gmail.com) already exists."
   },
   
-    "expectedUserFullName": "Charlie Brown"
+    "expectedUserFullName": "Charlie Brown",
+  "editCustomerUser": {
+    "customer": "Acme Corp",
+    "first_name": "Charlie",
+    "last_name": "Bob",
+    "email": "charlie1234@gmail.com",
+    "successMsg": "User \"Charlie Bob\" has been updated successfully.",
+  "searchUser": "Charlie Bob"
+  }
   
 }

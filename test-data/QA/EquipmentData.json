@@ -1,6 +1,8 @@
 {
   "welcomeMessage": "Welcome back, John Doe",
   "newEquipmentName": "ITH / New Conveyor",
+  "searchEquipment": "Conveyor New",
+  "updatedEquipmentName": "Conveyor Updated",
   "equipmentHeading": "New Conveyor",
   "searchKeyword": "ITH",
   "paginationOptions": {
@@ -72,10 +74,10 @@
   "provisionForm": {
     "dialogTitle": "Add New Equipment Provision",
     "buttonLabel": "New Provision",
-    "customerDropdown": "Select customer",
+    "customerDropdown": "Select Business Unit",
     "expectedCustomers": ["Acme Corp", "Beta LLC", "Gamma iNC","Test Customer", "RTest"],
      "validSerialNumber": "SR5621378",
-    "provisionStatus": "Commission",              
+    "provisionStatus": "Commissioned",              
     "saveButton": "Save",                         
     "saveAndNewButton": "Save & New"              
   },

@@ -1,0 +1,18 @@
+{
+    "uploadDocument": {
+      "documentTitle": "Document for invoice",
+      "documentDescription": "invoice document",
+      "visibilityOption": "Public",
+      "attachmentCombobox": "-- No Attachment --",
+      "attachmentOption": "File",
+      "fileUploadPlaceholder": "Drag and drop a file here, or click to select",
+      "filePath": "test-data/files/invoice_IN1125100002.pdf",
+      "uploadButtonName": "Upload",
+      "successDialogSelector": "#swal2-html-container",
+      "successMessage": "Document \"Document for invoice\" has been added to the category. It will be saved when you save the category.",
+      "successMessage1":"The Document \"Upload Documents\" has been added to the category. It will be saved when you save the category.",
+      "okButtonName": "OK",
+      "categoryTitle": "Test Category"
+    }
+  }
+  

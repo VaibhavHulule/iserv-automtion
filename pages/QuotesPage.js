@@ -21,6 +21,7 @@ export class QuotesPage {
     // ---------- TEXTBOXES & PLACEHOLDERS ----------
     this.textbox=(name)=>page.getByRole('textbox',{name});
     this.placeholder=(ph)=>page.getByPlaceholder(ph);
+    this.searchQuote=(sq)=>page.getByRole('textbox', { name: 'Search...' });
 
     // ---------- GRID & DIALOGS ----------
     this.gridcell=(cell)=>page.getByRole('gridcell',{name:cell});
@@ -29,13 +30,21 @@ export class QuotesPage {
 
     // ---------- SUCCESS MSG ----------
     this.successMsg=(role)=>page.getByRole(role);
+    this.sucessQuote=(text)=>page.getByText('Quote for data supply');
 
     // ---------- OTHER LOCATORS ----------
     this.canvas=page.locator('canvas');
 
     // ---------- QUOTE OPEN ----------
     this.quoteById=(id)=>page.getByText(id);
+    //Confirm send 
+    this.confirmSendBtn = page
+  .getByRole('dialog')
+  .getByRole('button', { name: 'Send' });
+
+  this.quoteById = (id) => page.getByText(id);
   }
+  
 
   // ---------- MENU ----------
   async openQuotesMenu(menuLabel) {
@@ -64,7 +73,13 @@ export class QuotesPage {
 
   async selectTicket(ticketCombobox, ticketOption) {
     await this.combobox(ticketCombobox).click();
-    await this.option(ticketOption).click();
+  
+    const option = this.page
+      .getByRole('option')
+      .filter({ hasText: ticketOption })
+      .first();
+  
+    await option.click();
   }
 
   async fillDescription(descriptionTextbox, description) {
@@ -126,6 +141,7 @@ export class QuotesPage {
     await this.roleButton(openButton).click();
     await this.listboxText(resourceListText).click();
     await this.roleButton(resourceSaveButton).click();
+
   }
 
   // ---------- ADD ITEM DIALOG ----------
@@ -137,7 +153,10 @@ export class QuotesPage {
   }
 
   async openQuoteById(quoteIdText) {
-    await this.quoteById(quoteIdText).click();
+    const quote = this.page
+      .getByText(quoteIdText, { exact: false }) 
+  
+    await quote.click();
   }
 
   async clickOverrideApproval(overrideApprovalButton) {
@@ -146,5 +165,12 @@ export class QuotesPage {
 
   async clickApprove(approveButton) {
     await this.approveButton(approveButton).click();
+  }
+  async confirmSend() {
+    await this.page.getByRole('dialog').waitFor();
+    await this.confirmSendBtn.click();
+  }
+  async searchQuote( quoteName) {
+    await this.searchQuote.fill(quoteName);
   }
 }

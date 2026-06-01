@@ -1,0 +1,128 @@
+{
+  "createTicket": {
+    "menuLabel": "Projects",
+    "menuText": "Projects",
+    "newTicketButton": "New Project",
+    "customerCombo": "Select Business Unit",
+    "customer": "Acme Corp",
+    "userCombo": "Select User",
+    "userOption": "Alice Smith",
+    "equipmentCombo": "Select Provisioned Equipment",
+    "equipmentOption": "Conveyor: Serial # ACME-1001",
+    "assigneeCombo": "Select Assignee",
+    "assigneeOption": "Carlos Silva",
+    "dateButton": "Choose date, selected date is",
+    "dateToPick": "28",
+    "priorityCombo": "Normal",
+    "priorityOption": "Emergency",
+    "ticketTitle": "Ticket for data failure issue 1",
+    "ticketDescriptionSelector": ".jodit-wysiwyg",
+    "ticketDescription": "data failure issue",
+    "submitButton": "Submit",
+    "alertRole": "alert",
+    "successMessage": "The ticket has been created successfully",
+    "okButton": "OK"
+  },
+  
+ 
+  "updateTicketStatus": {
+    "loginEngineerButton": "I am Service Engineer /",
+    "loginHereButton": "Login Here",
+    "menuLabel": "Tickets",
+    "menuText": "Tickets",
+    "ticketTitle": "Ticket for data failure issue 1",
+    "statusLabel": "Status: Open",
+    "statusOption": "Finalized state",
+    "alertRole": "alert",
+    "successMessage": "Ticket Status updated to Closed"
+  },
+  "editTicketAssignee": {
+    "menuLabel": "Tickets",
+    "ticketTitle": "Ticket for data failure issue",
+    "editButtonIndex": 3,
+    "assigneeCombobox": "Select",
+    "assigneeOption": "John Doe",
+    "saveButton": "Save",
+    "alertRole": "alert",
+    "successMessage": "Assignee updated successfully!"
+  },
+
+  
+  "createTicketRequiredFields": {
+    "menuLabel": "Tickets",
+    "newTicketButton": "New Ticket",
+    "submitButton": "Submit",
+    "alertRole": "alert",
+    "errorMessage": "Please fill all the required fields."
+  },
+
+   "manageViewGroupByStatus": {
+    "menuLabel": "Tickets",
+    "manageViewButton": "Manage View",
+    "groupByCombobox": "Group By",
+    "groupByOption": "Ticket Status",
+    "saveButton": "Save",
+    "alertRole": "alert",
+    "successMessage": "View Updated Successfully!"
+  },
+  "manageViewToggleColumns": {
+    "menuLabel": "Tickets",
+    "manageViewButton": "Manage View",
+    "columnsCombobox": "Columns",
+    "ticketNumberOption": "Ticket Number",
+    "statusOption": "Status",
+    "saveButton": "Save",
+    "alertRole": "alert",
+    "successMessage": "View Updated Successfully!",
+    "boardViewButton": "Board View",
+    "tableViewButton": "Table View"
+  },
+  "filterCustomerColumn": {
+    "menuLabel": "Tickets",
+    "tableViewButton": "Table View",
+    "customerColumnHeaderText": "Customer",
+    "customerColumnHeaderIndex": 2,
+    "customerColumnMenuButton": "Customer column menu",
+    "filterText": "Filter",
+    "filterValueTextbox": "Value",
+    "filterValue": "data",
+    "gridRole": "grid",
+    "noResultsText": "No results found."
+  },
+  "uploadAttachment": {
+    "menuLabel": "Tickets",
+    "tableViewButton": "Table View",
+    "ticketNumber": "1125400009",
+    "attachmentsTabLabel": "Attachments",
+    "attachmentsTabText": "Attachments",
+    "attachmentButton": "Attachment",
+    "dropText": "Drag and drop files here, or",
+    "filePath": "test-data/files/machine.jpg",
+    "uploadButton": "Upload Attachments",
+    "successMessage": "Successfully uploaded 1 attachment"
+  },
+  "postInternalNotes": {
+    "menuLabel": "Tickets",
+    "tableViewButton": "Table View",
+    "ticketNumber": "1125400001",
+    "threadsTabLabel": "Threads",
+    "threadsTabText": "Threads",
+    "editorSelector": ".jodit-wysiwyg",
+    "firstNote": "Hi user",
+    "secondNote": "I will schedule appointment with u today itself so feel free to reach out to me.",
+    "postButton": "Post Internal Note"
+  },
+
+  "deleteTicket": {
+    "loginEngineerButton": "I am Service Engineer /",
+    "loginHereButton": "Login Here",
+    "menuLabel": "Tickets",
+    "menuText": "Tickets",
+    "ticketTitle": "Ticket for data failure issue1",
+    "statusLabel": "Status: Open",
+    "statusOption": "Finalized state",
+    "alertRole": "alert",
+    "successMessage": "Ticket Status updated to Closed"
+  }
+  
+}

@@ -1,9 +1,9 @@
 export class CustomerUsersPage {
     constructor(page) {
         this.page = page;
-        this.customerSideBarMenu = page.getByLabel('Customers').first();
-        this.usersSideBarMenu = page.getByLabel('Users').first();
-        this.addCustomerUserBtn = "//button[normalize-space()='Customer User']";
+        this.customerSideBarMenu = page.getByLabel('Business Units').first();
+        this.usersSideBarMenu = page.getByLabel('Operators').first();
+        this.addCustomerUserBtn = "//button[normalize-space()='Operator']";
 
     }
 
@@ -28,6 +28,14 @@ export class CustomerUsersPage {
 
     };
 
+    async EditCustomerUser(searchUser,) {
+        await this.page.getByRole('textbox', { name: 'Search...' }).fill(searchUser);
+        await this.page.getByRole('button', { name: 'Actions' }).nth(1).click();
+    };
+    async deleteCustomerUser(searchUser,) {
+        await this.page.getByRole('textbox', { name: 'Search...' }).fill(searchUser);
+        await this.page.getByRole('button', { name: 'Actions' }).nth(3).click();
+    };
     // Navigate to Users tab inside Customers
     async gotoUsersTab() {
         await this.customerSideBarMenu.waitFor({ state: 'visible' });
@@ -35,7 +43,7 @@ export class CustomerUsersPage {
 
         await this.usersSideBarMenu.waitFor({ state: 'visible' });
         await this.usersSideBarMenu.click();
-    };
+    }
 
     // Begin the "Add Customer User" process
     async startAddCustomerUser() {
@@ -44,7 +52,7 @@ export class CustomerUsersPage {
 
     // Select customer from dropdown
     async selectCustomer(name) {
-        await this.page.getByRole('combobox', { name: 'Select Customer' }).click();
+        await this.page.getByRole('combobox', { name: 'Select Business Unit' }).click();
         await this.page.getByRole('option', { name }).click();
     }
 
@@ -88,7 +96,10 @@ export class CustomerUsersPage {
     async saveCustomerUser() {
         await this.page.getByRole('button', { name: 'Save', exact: true }).click();
     }
-
+    // Click Update button to save changes when editing a customer user
+async updateCustomerUser() {
+    await this.page.getByRole('button', { name: 'Update', exact: true }).click();
+}
     // Wait until success popup (SweetAlert) appears
     async waitForUserCreated() {
         // await this.page.locator('#swal2-html-container')

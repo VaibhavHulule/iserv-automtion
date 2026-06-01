@@ -37,6 +37,9 @@ export class TicketPage {
     this.groupByOption=(optionName)=>page.getByRole('option',{name:optionName});
     this.saveManageViewBtn=(buttonName)=>page.getByRole('button',{name:buttonName,exact:true});
 
+    //---------Active View----------
+    this.activeViewCombo=(comboName)=>page.getByRole('combobox',{name:comboName});
+    this.activeViewOption=(optionText)=>page.getByRole('option',{name:optionText,exact:true});
     // ---------- MANAGE COLUMNS ----------
     this.columnsCombo=(columnsCombobox)=>page.getByRole('combobox',{name:columnsCombobox});
     this.columnOption=(optionName)=>page.getByRole('option',{name:optionName});
@@ -67,8 +70,22 @@ export class TicketPage {
     this.threadsTab=(tabLabel,tabText)=>page.getByLabel(tabLabel).getByText(tabText);
     this.noteEditor=(selector)=>page.locator(selector);
     this.postNoteBtn=(postButton)=>page.getByRole('button',{name:postButton});
-  }
+  
+  //----------View Ticket Details----------
+  this.searchBox = page.getByRole('textbox', { name: 'Search...' });
+  // this.viewTicketBtn = page.getByLabel('View Ticket Details');
+  this.viewTicketBtn = page.getByLabel('View Project Details');
 
+  // ---------DELETE TICKET----------
+  this.moreMenuBtn = page.getByRole('button', { name: 'More Menu' });
+  this.deleteOption = page.getByText('Delete');
+  // ---------- DELETE CONFIRMATION ----------
+  this.confirmDeleteBtn = page
+  .getByRole('dialog')
+  .getByRole('button', { name: 'Delete' });
+this.deleteSuccessDialog = page.getByRole('dialog', { name: 'Delete Successful' });
+this.okayBtn = page.getByRole('button', { name: 'Okay' });
+}
   // ---------- MENU ----------
   async openTicketsMenu(menuLabel) {
     await this.ticketsMenu(menuLabel).click();
@@ -78,6 +95,7 @@ export class TicketPage {
   async clickNewTicket(buttonName) {
     await this.newTicketBtn(buttonName).click();
   }
+ 
 
   async selectCustomer(customerCombo,customer) {
     await this.customerCombo(customerCombo).click();
@@ -145,8 +163,8 @@ export class TicketPage {
 
   // ---------- UPDATE STATUS ----------
   async changeStatus(statusLabel,statusOption) {
-    await this.statusLabel(statusLabel).click();
-    await this.statusOption(statusOption).click();
+    await this.statusLabel(statusLabel).first().click();
+    await this.statusOption(statusOption).nth(3).click();
   }
 
   // ---------- EDIT ASSIGNEE ----------
@@ -256,5 +274,38 @@ export class TicketPage {
 
   async postInternalNote(postButton) {
     await this.postNoteBtn(postButton).click();
+  }
+
+  async searchTicket(ticketName) {
+    await this.searchBox.fill(ticketName);
+  }
+  
+  async openFirstTicket() {
+    await this.viewTicketBtn.first().click();
+  }
+  async openMoreMenu() {
+    await this.moreMenuBtn.click();
+  }
+  
+  async deleteTicket() {
+    await this.deleteOption.click();
+  }
+  async confirmDelete() {
+    await this.page.getByRole('dialog').waitFor();
+    await this.confirmDeleteBtn.click();
+  }
+  
+  async verifyDeleteSuccess() {
+    await this.deleteSuccessDialog.waitFor();
+  }
+  
+  async closeDeleteDialog() {
+    await this.okayBtn.click();
+  }
+  async deleteTicketFlow() {
+    await this.clickDeleteOption();
+    await this.confirmDelete();
+    await this.verifyDeleteSuccess();
+    await this.closeDeleteDialog();
   }
 }

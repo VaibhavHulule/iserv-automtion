@@ -2,7 +2,7 @@
   "createInvoice": {
     "menuLabel": "Invoices",
     "createInvoiceButton": "Invoice",
-    "ticketCombobox": "Select Ticket",
+    "ticketCombobox": "Select Project",
     "ticketOption": "1125400000 - Data failure issue",
     "serviceReportCombobox": "Select Service Reports to Bill",
     "serviceReportOption": "SR1125100000: SR for data",
